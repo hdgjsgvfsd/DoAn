@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title></title>
+  </head>
+  <body>
+    <h1>Users from SQL Server</h1>
+    <button onclick="getUser()">test</button>
+    <button onclick="deleteUser()">delete</button>
+    <button onclick="insertUser()">Insert</button>
+    <button onclick="updateUser()">Update</button>
+    <ul id="user-list">
+      Loading...
+    </ul>
+
+    <script>
+      function fillList(users) {
+        const ul = document.getElementById("user-list");
+        ul.innerHTML = "";
+        users.map((user) => {
+          Object.entries(user).map(([key, value]) => {
+            if (key == "Email") {
+              const li = document.createElement("li");
+              li.innerText = value;
+              ul.append(li);
+            }
+          });
+        });
+      }
+      async function deleteUser() {
+        const ul = document.getElementById("user-list");
+        await fetch(`http://localhost:3000/api/users/${ul.childElementCount}`, {
+          method: "DELETE",
+        });
+      }
+      async function updateUser() {
+        await fetch("http://localhost:3000/api/users/3", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            Email: "test4@gmail.com",
+            Pass: "test4@gmail.com",
+          }),
+        });
+      }
+      async function insertUser() {
+        await fetch("http://localhost:3000/api/users", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            Email: "test3@gmail.com",
+            Pass: "test3@gmail.com",
+          }),
+        });
+      }
+      async function getUser() {
+        const usersJson = await fetch("http://localhost:3000/api/users");
+        const users = await usersJson.json();
+        fillList(users);
+      }
+    </script>
+  </body>
+</html>
