@@ -10,32 +10,38 @@
     <button onclick="deleteUser()">delete</button>
     <button onclick="insertUser()">Insert</button>
     <button onclick="updateUser()">Update</button>
+    <textarea placeholder="id" id="txtID"></textarea>
     <ul id="user-list">
       Loading...
     </ul>
 
     <script>
+      const txtid = document.getElementById("txtID");
       function fillList(users) {
         const ul = document.getElementById("user-list");
         ul.innerHTML = "";
         users.map((user) => {
+          const li = document.createElement("li");
+          console.log(user);
           Object.entries(user).map(([key, value]) => {
+            if (key == "ID") {
+              li.innerText += `id=${value} `;
+            }
             if (key == "Email") {
-              const li = document.createElement("li");
-              li.innerText = value;
-              ul.append(li);
+              li.innerText += `email=${value} `;
             }
           });
+          ul.append(li);
         });
       }
       async function deleteUser() {
         const ul = document.getElementById("user-list");
-        await fetch(`http://localhost:3000/api/users/${ul.childElementCount}`, {
+        await fetch(`http://localhost:3000/api/users/${txtid.value}`, {
           method: "DELETE",
         });
       }
       async function updateUser() {
-        await fetch("http://localhost:3000/api/users/3", {
+        await fetch(`http://localhost:3000/api/users/${txtid.value}`, {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
