@@ -1,0 +1,2 @@
+localStorage.setItem("User", JSON.stringify(users[0]));
+JSON.parse(localStorage.getItem("User"))

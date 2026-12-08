@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title></title>
+  </head>
+  <link rel="stylesheet" type="text/css" href="../Css/Auth.css" />
+  <body>
+    <div id="container">
+      <button onclick="goBack()" class="back-btn">&larr;</button>
+      <div class="form-container">
+        <div class="form-title">DANG NHAP</div>
+        <div
+          style="
+            background: lightcoral;
+            margin: 10px;
+            padding: 10px;
+            opacity: 0;
+          "
+          id="login-error"
+        ></div>
+        <form id="form" novalidate>
+          <div class="section">
+            <label for="Email"> Email </label>
+
+            <input type="email" class="text-input" id="Email" />
+          </div>
+          <div class="section">
+            <label for="MatKhau"> Mat khau </label>
+
+            <input type="password" class="text-input" id="MatKhau" />
+          </div>
+          <div style="display: flex; justify-content: center; margin: 10px">
+            <button class="form-btn" type="submit" id="submit-btn">
+              Dang nhap
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <script>
+      const form = document.getElementById("form");
+      const Email = document.getElementById("Email");
+      const MatKhau = document.getElementById("MatKhau");
+      const Error = document.getElementById("login-error");
+      async function GetUser(Email, MatKhau) {
+        try {
+          const usersJson = await fetch("http://localhost:3000/api/GetUsers", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              Email: Email,
+              MatKhau: MatKhau,
+            }),
+          });
+          const users = await usersJson.json();
+          return users;
+        } catch (e) {
+          window.alert(e.message);
+          return null;
+        }
+      }
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const users = await GetUser(Email.value, MatKhau.value);
+        localStorage.setItem("User", JSON.stringify(users[0]));
+        window.location.href = "../index.html";
+      });
+    </script>
+  </body>
+</html>
