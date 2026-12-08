@@ -46,6 +46,7 @@ app.post("/api/InsertUsers", async (req, res) => {
       .query(
         "Insert into Users values (@HoTen,@GioiTinh,@NgaySinh,@Email,@MatKhau)",
       );
+    res.status(200).json({ message: "Success" });
   } catch (e) {
     console.error(e);
     res.status(500).send(e.message);

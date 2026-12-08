@@ -10,6 +10,16 @@
       <button onclick="goBack()" class="back-btn">&larr;</button>
       <div class="form-container">
         <div class="form-title">DANG KY</div>
+        <div
+          style="
+            background: red;
+            margin: 10px;
+            padding: 10px;
+            opacity: 0;
+            color: white;
+          "
+          id="user-error"
+        ></div>
         <form id="form" novalidate>
           <div class="section">
             <label for="HoTen"> Ho ten </label>
@@ -69,6 +79,7 @@
       const ReMatKhau = document.getElementById("ReMatKhau");
       const inputs = document.querySelectorAll(".text-input");
       const errorTexts = document.querySelectorAll(".error-section");
+      const UserError = document.getElementById("user-error");
       function goBack() {
         window.location.href = "../index.html";
       }
@@ -81,6 +92,7 @@
       }
       function checkForm() {
         let valid = true;
+        UserError.style.opacity = "0";
         inputs.forEach((input) => {
           input.className = "text-input";
         });
@@ -132,6 +144,17 @@
       });
       async function InsertUser(User) {
         try {
+          const usersJson = await fetch("http://localhost:3000/api/GetUsers", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ Email: User.Email, MatKhau: User.MatKhau }),
+          });
+          const users = await usersJson.json();
+          if (users.length > 0) {
+            UserError.innerText = "Nguoi dung da ton tai";
+            UserError.style.opacity = "0.8";
+            return;
+          }
           await fetch(`http://localhost:3000/api/InsertUsers`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
