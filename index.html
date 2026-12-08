@@ -8,19 +8,41 @@
     <style>
       a {
         padding: 10px;
+        border: 1px solid black;
+      }
+      .content {
+        width: 100px;
+        height: 100px;
+        border: 1px solid black;
+        overflow: hidden; /*Giấu những phần bị tràn ra ngoài cái div content*/
+        transition:
+          width 0.3s ease,
+          /*làm cho việc thay đổi chiều rộng và chiều dài của div content nó mượt*/
+          height 0.3s ease;
+      }
+
+      .content:hover {
+        width: 250px;
+        height: 25vh;
+      }
+
+      .content .content-img {
+        float: left; /* làm cho hình dính ở bên trái khi mở rộng và cho phép phần chữ chiếm phần bên dưới của hình  */
+        width: 100px;
+        height: 100px;
+        object-fit: cover; /*Giữ cho hình không bị kéo dãn*/
+        margin-right: 8px; /* thêm một khoảng bên phải của hình để nó không dính với phần chữ */
+        margin-bottom: 4px; /* thêm một khoảng bên dưới của hình để nó không dính với phần chữ */
+      }
+
+      .content .content-text {
+        height: 100%; /* Làm cho phần chữ chiếm hết phần dư trong div content */
+        overflow-wrap: break-word; /*Khi chữ quá dài sẽ tự động xuống hàng*/
       }
     </style>
   </head>
   <body>
-    <div style="overflow-y: auto">
-      <button onclick="test()">test</button>
-      <div>
-        <img
-          alt=""
-          src="./Images/test.png"
-          style="padding: 0px; margin: 0px; width: 100%; height: 30vh"
-        />
-      </div>
+    <div style="overflow: hidden">
       <div
         style="
           display: flex;
@@ -35,13 +57,73 @@
         <a>Am nhac</a>
         <a>Le hoi va phong tuc</a>
       </div>
-
-      <chu-de side="left"></chu-de>
-      <chu-de side="right"></chu-de>
-      <chu-de side="left"></chu-de>
-      <chu-de side="right"></chu-de>
-      <chu-de side="left"></chu-de>
-      <chu-de side="right"></chu-de>
+      <div>
+        <img
+          alt=""
+          src="./Images/test.png"
+          style="padding: 0px; margin: 0px; width: 100%; height: 30vh"
+        />
+      </div>
+      <div style="width: 100%">
+        <marquee>CÙNG TÌM HIỂU VIỆT NAM VỚI CHÚNG MÌNH NHÉ</marquee>
+      </div>
+      <div style="display: flex; justify-content: space-around">
+        <div class="content">
+          <img src="./Images/test.png" class="content-img" />
+          <div class="content-text">
+            <div>
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Corrupti
+              cum sit dolores deserunt porro reprehenderit vitae quam, dolore
+              sint consectetur!
+            </div>
+            <button>Khám phá ngay</button>
+          </div>
+        </div>
+        <div class="content">
+          <img src="./Images/test.png" class="content-img" />
+          <div class="content-text">
+            <div>
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Corrupti
+              cum sit dolores deserunt porro reprehenderit vitae quam, dolore
+              sint consectetur!
+            </div>
+            <button>Kham pha</button>
+          </div>
+        </div>
+        <div class="content">
+          <img src="./Images/test.png" class="content-img" />
+          <div class="content-text">
+            <div>
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Corrupti
+              cum sit dolores deserunt porro reprehenderit vitae quam, dolore
+              sint consectetur!
+            </div>
+            <button>Kham pha</button>
+          </div>
+        </div>
+        <div class="content">
+          <img src="./Images/test.png" class="content-img" />
+          <div class="content-text">
+            <div>
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Corrupti
+              cum sit dolores deserunt porro reprehenderit vitae quam, dolore
+              sint consectetur!
+            </div>
+            <button>Kham pha</button>
+          </div>
+        </div>
+        <div class="content">
+          <img src="./Images/test.png" class="content-img" />
+          <div class="content-text">
+            <div>
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Corrupti
+              cum sit dolores deserunt porro reprehenderit vitae quam, dolore
+              sint consectetur!
+            </div>
+            <button>Kham pha</button>
+          </div>
+        </div>
+      </div>
     </div>
     <script>
       function test() {

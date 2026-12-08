@@ -5,7 +5,7 @@ class Content extends HTMLElement {
       this.innerHTML = `
       <div>
         <div style="display: flex; width: 100%;padding-top:10px;padding-bottom:10px; justify-content: space-between">
-           <img
+           <img src="./Images/logo.jpg"
             alt=""
             style="
               padding: 0px;
