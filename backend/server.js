@@ -16,25 +16,36 @@ const dbConfig = {
     trustedConnection: true,
   },
 };
-app.get("/api/users", async (req, res) => {
+app.post("/api/GetUsers", async (req, res) => {
+  const { Email, MatKhau } = req.body;
   try {
     const pool = await sql.connect(dbConfig);
-    const data = await pool.request().query("Select * from Users");
+    const data = await pool
+      .request()
+      .input("Email", sql.VarChar, Email)
+      .input("MatKhau", sql.VarChar, MatKhau)
+      .query("Select * from Users where Email = @Email and MatKhau = @MatKhau");
     res.json(data.recordset);
   } catch (e) {
     console.error(e);
     res.status(500).send(e.message);
   }
 });
-app.post("/api/users", async (req, res) => {
-  const { Email, Pass } = req.body;
+app.post("/api/InsertUsers", async (req, res) => {
+  const { HoTen, GioiTinh, NgaySinh, Email, MatKhau } = req.body;
+
   try {
     const pool = await sql.connect(dbConfig);
     await pool
       .request()
-      .input("Email", sql.NVarChar, Email)
-      .input("Pass", sql.NVarChar, Pass)
-      .query("Insert into Users values (@Email,@Pass)");
+      .input("HoTen", sql.NVarChar, HoTen)
+      .input("GioiTinh", sql.Bit, GioiTinh)
+      .input("NgaySinh", sql.Date, NgaySinh)
+      .input("Email", sql.VarChar, Email)
+      .input("MatKhau", sql.VarChar, MatKhau)
+      .query(
+        "Insert into Users values (@HoTen,@GioiTinh,@NgaySinh,@Email,@MatKhau)",
+      );
   } catch (e) {
     console.error(e);
     res.status(500).send(e.message);

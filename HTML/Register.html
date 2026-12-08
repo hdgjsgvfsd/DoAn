@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title></title>
+  </head>
+  <link rel="stylesheet" type="text/css" href="../Css/Auth.css" />
+  <body>
+    <div id="container">
+      <button onclick="goBack()" class="back-btn">&larr;</button>
+      <div class="form-container">
+        <div class="form-title">DANG KY</div>
+        <form id="form" novalidate>
+          <div class="section">
+            <label for="HoTen"> Ho ten </label>
+            <section id="error-HoTen" class="error-section"></section>
+            <input type="text" class="text-input" id="HoTen" />
+          </div>
+          <div class="section">
+            <div>Gioi tinh</div>
+            <div>
+              <label
+                ><input
+                  name="GioiTinh"
+                  type="radio"
+                  id="radNam"
+                  checked
+                />Nam</label
+              >
+              <label><input name="GioiTinh" type="radio" id="radNu" />Nu</label>
+            </div>
+          </div>
+          <div class="section">
+            <label for="NgaySinh"> Ngay thang nam sinh </label>
+            <section id="error-NgaySinh" class="error-section"></section>
+            <input type="date" class="text-input" id="NgaySinh" />
+          </div>
+          <div class="section">
+            <label for="Email"> Email </label>
+            <section id="error-Email" class="error-section"></section>
+            <input type="email" class="text-input" id="Email" />
+          </div>
+          <div class="section">
+            <label for="MatKhau"> Mat khau </label>
+            <section id="error-MatKhau" class="error-section"></section>
+            <input type="password" class="text-input" id="MatKhau" />
+          </div>
+          <div class="section">
+            <label for="ReMatKhau"> Nhap lai Mat khau </label>
+            <section id="error-ReMatKhau" class="error-section"></section>
+            <input type="password" class="text-input" id="ReMatKhau" />
+          </div>
+          <div style="display: flex; justify-content: center; margin: 10px">
+            <button class="form-btn" type="submit" id="submit-btn">
+              Dang ky
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <script>
+      const form = document.getElementById("form");
+      const HoTen = document.getElementById("HoTen");
+      const GTNam = document.getElementById("radNam");
+      const GTNu = document.getElementById("radNu");
+      const NgaySinh = document.getElementById("NgaySinh");
+      const Email = document.getElementById("Email");
+      const MatKhau = document.getElementById("MatKhau");
+      const ReMatKhau = document.getElementById("ReMatKhau");
+      const inputs = document.querySelectorAll(".text-input");
+      const errorTexts = document.querySelectorAll(".error-section");
+      function goBack() {
+        window.location.href = "../index.html";
+      }
+      function errorCase(element, errorText) {
+        const errorSection = document.getElementById(`error-${element.id}`);
+        errorSection.innerText = errorText;
+        element.classList.add("error-input");
+        element.focus();
+        element.blur();
+      }
+      function checkForm() {
+        let valid = true;
+        inputs.forEach((input) => {
+          input.className = "text-input";
+        });
+        errorTexts.forEach((errorText) => {
+          errorText.innerText = "";
+        });
+        if (HoTen.value == "") {
+          errorCase(HoTen, "Yeu cau nhap");
+          valid = false;
+        }
+        if (NgaySinh.value == "") {
+          errorCase(NgaySinh, "Yeu cau nhap");
+          valid = false;
+        }
+        if (Email.value == "") {
+          errorCase(Email, "Yeu cau nhap");
+          valid = false;
+        } else if (!Email.checkValidity()) {
+          errorCase(Email, "Yeu cau nhap dung email");
+          valid = false;
+        }
+        if (MatKhau.value == "") {
+          errorCase(MatKhau, "Yeu cau nhap");
+          valid = false;
+        }
+        if (ReMatKhau.value == "") {
+          errorCase(ReMatKhau, "Yeu cau nhap");
+          valid = false;
+        }
+        if (MatKhau.value != ReMatKhau.value) {
+          errorCase(ReMatKhau, "Mat khau nhap lai sai");
+          valid = false;
+        }
+        return valid;
+      }
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (checkForm()) {
+          const [year, month, day] = NgaySinh.value.split("-");
+          const user = {
+            HoTen: HoTen.value,
+            GioiTinh: GTNam.checked,
+            NgaySinh: `${year}-${month}-${day}`,
+            Email: Email.value,
+            MatKhau: MatKhau.value,
+          };
+          InsertUser(user);
+        }
+      });
+      async function InsertUser(User) {
+        try {
+          await fetch(`http://localhost:3000/api/InsertUsers`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(User),
+          });
+          goBack();
+        } catch (e) {
+          window.alert(e.message);
+        }
+      }
+    </script>
+  </body>
+</html>
