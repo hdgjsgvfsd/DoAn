@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Đố vui Âm thanh &amp; Góp ý - Trang 8</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- KHỐI MÃ JAVASCRIPT XỬ LÝ KIỂM TRA DỮ LIỆU FORM VÀ CHẤM ĐIỂM CÂU ĐỐ -->
+    <script language="JavaScript">
+        function processData() {
+            // 1. Lấy giá trị người dùng nhập vào từ các ô input thông qua thuộc tính id
+            // .trim() dùng để xóa khoảng trắng thừa ở đầu và cuối chuỗi
+            var name = document.getElementById("name").value.trim();
+            var email = document.getElementById("email").value.trim();
+            // parseInt() chuyển chuỗi số tuổi sang dạng số nguyên để so sánh
+            var age = parseInt(document.getElementById("age").value);
+            
+            // Lấy nút radio câu đố đã được người dùng tích chọn
+            var cau1 = document.querySelector('input[name="cau1"]:checked');
+            // Lấy danh sách tất cả các ô checkbox sở thích âm nhạc đã được tích
+            var hobbies = document.querySelectorAll('input[name="hobby"]:checked');
+            
+            // Biến lưu trữ các thông báo lỗi nếu người dùng nhập sai
+            var error = "";
+
+            // 2. VALIDATE (KIỂM TRA TÍNH HỢP LỆ CỦA DỮ LIỆU)
+            if (name.length < 5) error += "Họ tên phải từ 5 ký tự trở lên.<br>";
+            // Kiểm tra định dạng email chuẩn (có ký tự @ và dấu chấm tên miền)
+            if (!email.match(/^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/)) error += "Email không hợp lệ.<br>";
+            // isNaN(age) kiểm tra xem ô tuổi có bị bỏ trống hoặc nhập chữ hay không
+            if (isNaN(age) || age < 18 || age > 60) error += "Tuổi phải từ 18 đến 60.<br>";
+            if (!cau1) error += "Vui lòng chọn đáp án cho câu đố âm thanh.<br>";
+            if (hobbies.length === 0) error += "Hãy chọn ít nhất 1 dòng nhạc yêu thích.<br>";
+
+            // Nếu phát hiện có lỗi -> In toàn bộ lỗi màu đỏ ra khung #result và dừng hàm (return)
+            if (error !== "") {
+                document.getElementById("result").innerHTML = "<span style='color:red'>" + error + "</span>";
+                return;
+            }
+
+            // 3. XỬ LÝ DỮ LIỆU KHI HỢP LỆ
+            // Gom các dòng nhạc đã chọn vào mảng hobbyList
+            var hobbyList = [];
+            hobbies.forEach(function(h) { hobbyList.push(h.value); });
+
+            // Phân loại nhóm tuổi dựa trên số tuổi đã nhập
+            var group = "";
+            if (age <= 25) group = "Thanh niên";
+            else if (age <= 40) group = "Trung niên trẻ";
+            else group = "Trung niên";
+
+            // Chấm điểm câu đố: So sánh giá trị radio đã chọn với đáp án "Đàn Bầu"
+            var ketQuaDo = (cau1.value == "Đàn Bầu")
+                ? "<font color='green'><b>Chính xác! Đàn Bầu là nhạc cụ chỉ có 1 dây.</b></font>"
+                : "<font color='red'><b>Chưa đúng! Đáp án chính xác là Đàn Bầu.</b></font>";
+
+            // 4. HIỂN THỊ KẾT QUẢ RA KHUNG BÊN PHẢI (<div id="result">)
+            document.getElementById("result").innerHTML =
+                "<b>Họ tên:</b> " + name + "<br>" +
+                "<b>Email:</b> " + email + "<br>" +
+                "<b>Tuổi:</b> " + age + " (" + group + ")<br>" +
+                "<b>Kết quả đố vui:</b> " + ketQuaDo + "<br>" +
+                "<b>Dòng nhạc yêu thích:</b> " + hobbyList.join(", ");
+        }
+    </script>
+</head>
+<body>
+
+<table width="1280" align="center" border="0" cellspacing="0" cellpadding="0">
+    <!-- HEADER CHUNG -->
+    <tr class="header-chinh">
+        <td>
+            <table width="100%" border="0" cellspacing="0" cellpadding="14">
+                <tr>
+                    <td width="30%" class="logo-nhom">&#9835; HỒN VIỆT</td>
+                    <td width="70%" align="right" class="menu-tren">
+                        <a href="index.html">TRANG CHỦ</a>
+                        <a href="van-hoa.html">VĂN HÓA</a>
+                        <a href="amnhactrang1.html" class="dang-chon">ÂM NHẠC</a>
+                        <a href="am-thuc.html">ẨM THỰC</a>
+                        <a href="dia-danh.html">ĐỊA DANH</a>
+                        <a href="trang-phuc.html">TRANG PHỤC</a>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+
+    <!-- THANH MENU NGANG 8 TRANG -->
+    <tr>
+        <td class="thanh-menu-con">
+            <a href="amnhactrang1.html">1. Tổng quan</a>
+            <a href="amnhactrang2.html">2. Di sản UNESCO</a>
+            <a href="amnhactrang3.html">3. Kho tàng Nhạc cụ</a>
+            <a href="amnhactrang4.html">4. Chi tiết Đàn Bầu</a>
+            <a href="amnhactrang5.html">5. Âm nhạc 3 Miền</a>
+            <a href="amnhactrang6.html">6. Giai điệu Đương đại</a>
+            <a href="amnhactrang7.html">7. Nghệ nhân &amp; Sân khấu</a>
+            <a href="amnhactrang8.html" class="trang-hien-tai">8. Đố vui &amp; Góp ý</a>
+        </td>
+    </tr>
+
+    <tr><td height="12"></td></tr>
+
+    <!-- NỘI DUNG LAYOUT 3: CHIA ĐÔI 2 CỘT SONG SONG (55% TRÁI - 45% PHẢI) -->
+    <tr>
+        <td>
+            <div class="khung-noi-dung">
+                <div class="banner-am-nhac">
+                    <h1>GÓC TRẢI NGHIỆM &amp; ĐỐ VUI ÂM THANH</h1>
+                    <p>Nghe đoạn nhạc gợi ý bên phải và điền phiếu trả lời bên trái</p>
+                </div>
+
+                <table width="100%" border="0" cellspacing="15" cellpadding="0">
+                    <tr valign="top">
+                        <!-- CỘT TRÁI (55%): FORM NHẬP THÔNG TIN -->
+                        <td width="55%">
+                            <h2>PHIẾU TRẢ LỜI &amp; KHẢO SÁT</h2>
+                            <!-- Sự kiện onreset: Khi bấm nút Làm mới Form sẽ đặt lại chữ mặc định cho khung #result -->
+                            <form id="myForm" onreset="document.getElementById('result').innerHTML = 'Thông tin và điểm số của bạn sẽ hiển thị tại đây.';">
+                                <table align="center" cellpadding="8" width="100%">
+                                    <tr>
+                                        <td width="32%"><b>Họ và tên:</b></td>
+                                        <td><input type="text" id="name" placeholder="Nhập họ và tên (từ 5 ký tự)"></td>
+                                    </tr>
+                                    <tr>
+                                        <td><b>Email:</b></td>
+                                        <td><input type="email" id="email" placeholder="Nhập email liên hệ"></td>
+                                    </tr>
+                                    <tr>
+                                        <td><b>Tuổi:</b></td>
+                                        <td><input type="number" id="age" placeholder="Nhập tuổi (18 - 60)"></td>
+                                    </tr>
+                                    <tr>
+                                        <td><b>Nhạc cụ 1 dây là đàn gì?</b></td>
+                                        <td>
+                                            <!-- Các nút radio cùng name="cau1" giúp người dùng chỉ chọn được 1 đáp án duy nhất -->
+                                            <input type="radio" name="cau1" value="Đàn Bầu"> Đàn Bầu
+                                            <input type="radio" name="cau1" value="Đàn Tranh"> Đàn Tranh
+                                            <input type="radio" name="cau1" value="Sáo Trúc"> Sáo Trúc
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td valign="top"><b>Dòng nhạc yêu thích:</b></td>
+                                        <td>
+                                            <!-- Các ô checkbox cho phép tích chọn nhiều dòng nhạc cùng lúc -->
+                                            <input type="checkbox" name="hobby" value="Nhã nhạc cung đình"> Nhã nhạc cung đình<br>
+                                            <input type="checkbox" name="hobby" value="Dân ca Quan họ"> Dân ca Quan họ<br>
+                                            <input type="checkbox" name="hobby" value="Nhạc cụ dân tộc"> Nhạc cụ dân tộc<br>
+                                            <input type="checkbox" name="hobby" value="Âm nhạc đương đại"> Âm nhạc đương đại
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="2" align="center">
+                                            <!-- onclick="processData()" gọi hàm JavaScript ở thẻ <head> khi bấm nút -->
+                                            <button type="button" onclick="processData()">Gửi dữ liệu</button>
+                                            <!-- type="reset" tự động xóa sạch dữ liệu đã nhập trong Form -->
+                                            <button type="reset">Làm mới Form</button>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </form>
+                        </td>
+
+                        <!-- CỘT PHẢI (45%): TRÌNH PHÁT ÂM THANH GỢI Ý & KHUNG HIỂN THỊ KẾT QUẢ -->
+                        <td width="45%">
+                            <h2>ÂM THANH GỢI Ý &amp; KẾT QUẢ</h2>
+                            <div class="the-nhac-cu">
+                                <img src="images/dan-bau.jpg" width="100%" height="150" alt="Gợi ý">
+                                <div class="ten-muc">Bấm Play để nghe gợi ý câu đố</div>
+                                <audio controls><source src="audio/dan-bau.mp3" type="audio/mpeg"></audio>
+                            </div>
+
+                            <br>
+                            <!-- Khung nhận dữ liệu trả về từ JavaScript -->
+                            <div id="result">Thông tin và điểm số của bạn sẽ hiển thị tại đây.</div>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </td>
+    </tr>
+
+    <tr><td class="footer-chinh"><b>Những Nét Đẹp Việt Nam</b> — Chuyên mục Âm nhạc</td></tr>
+</table>
+
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Di sản Âm nhạc UNESCO - Trang 2</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- BẢNG KHUNG CHÍNH 1280px -->
+<table width="1280" align="center" border="0" cellspacing="0" cellpadding="0">
+    <!-- HEADER: Dùng colspan="2" vì phần thân bên dưới chia thành 2 cột trái - phải -->
+    <tr class="header-chinh">
+        <td colspan="2">
+            <table width="100%" border="0" cellspacing="0" cellpadding="14">
+                <tr>
+                    <td width="30%" class="logo-nhom">&#9835; HỒN VIỆT</td>
+                    <td width="70%" align="right" class="menu-tren">
+                        <a href="index.html">TRANG CHỦ</a>
+                        <a href="van-hoa.html">VĂN HÓA</a>
+                        <a href="amnhactrang1.html" class="dang-chon">ÂM NHẠC</a>
+                        <a href="am-thuc.html">ẨM THỰC</a>
+                        <a href="dia-danh.html">ĐỊA DANH</a>
+                        <a href="trang-phuc.html">TRANG PHỤC</a>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+
+    <!-- THANH MENU NGANG 8 TRANG (colspan="2" để trải dài hết 2 cột) -->
+    <tr>
+        <td colspan="2" class="thanh-menu-con">
+            <a href="amnhactrang1.html">1. Tổng quan</a>
+            <a href="amnhactrang2.html" class="trang-hien-tai">2. Di sản UNESCO</a>
+            <a href="amnhactrang3.html">3. Kho tàng Nhạc cụ</a>
+            <a href="amnhactrang4.html">4. Chi tiết Đàn Bầu</a>
+            <a href="amnhactrang5.html">5. Âm nhạc 3 Miền</a>
+            <a href="amnhactrang6.html">6. Giai điệu Đương đại</a>
+            <a href="amnhactrang7.html">7. Nghệ nhân &amp; Sân khấu</a>
+            <a href="amnhactrang8.html">8. Đố vui &amp; Góp ý</a>
+        </td>
+    </tr>
+
+    <tr><td colspan="2" height="12"></td></tr>
+
+    <!-- NỘI DUNG LAYOUT 2: CHIA 2 CỘT LỆCH (22% BÊN TRÁI VÀ 78% BÊN PHẢI) -->
+    <tr valign="top">
+        <!-- CỘT TRÁI (22%): MỤC LỤC NHẢY NHANH ĐẾN TỪNG VÙNG MIỀN -->
+        <td width="22%">
+            <table width="100%" cellspacing="0" cellpadding="0" class="menu-trai">
+                <tr><td class="tieu-de-menu">DANH MỤC THEO VÙNG</td></tr>
+                <!-- href="#mien-bac" là liên kết neo (Anchor link), bấm vào sẽ cuộn tới thẻ có id="mien-bac" -->
+                <tr><td>&#9656; <a href="#mien-bac"><b>Di sản Miền Bắc</b></a></td></tr>
+                <tr><td>&#9656; <a href="#mien-trung"><b>Di sản Miền Trung &amp; Tây Nguyên</b></a></td></tr>
+                <tr><td>&#9656; <a href="#mien-nam"><b>Di sản Miền Nam</b></a></td></tr>
+            </table>
+            <br>
+            <!-- Hộp ghi chú bổ sung ở cột trái -->
+            <table width="100%" cellspacing="0" cellpadding="12" class="menu-trai">
+                <tr><td class="tieu-de-menu">THÔNG TIN DI SẢN</td></tr>
+                <tr>
+                    <td align="center">
+                        <font size="2">Việt Nam tự hào sở hữu nhiều loại hình nghệ thuật âm nhạc được UNESCO ghi danh là Di sản văn hóa phi vật thể đại diện của nhân loại.</font>
+                    </td>
+                </tr>
+            </table>
+        </td>
+
+        <!-- CỘT PHẢI (78%): LƯỚI THẺ TRƯNG BÀY 6 DI SẢN CHIA LÀM 2 HÀNG -->
+        <td width="78%">
+            <div class="khung-noi-dung">
+                <div class="banner-am-nhac">
+                    <h1>DI SẢN ÂM NHẠC UNESCO</h1>
+                    <p>Tinh hoa nghệ thuật trình diễn truyền thống Việt Nam được thế giới vinh danh</p>
+                </div>
+
+                <!-- HÀNG 1: 3 DI SẢN MIỀN BẮC -->
+                <h2 id="mien-bac">DI SẢN KHU VỰC MIỀN BẮC</h2>
+                <table width="100%" border="0" cellspacing="10" cellpadding="0">
+                    <tr valign="top">
+                        <td width="33%" class="the-nhac-cu">
+                            <img src="images/quan-ho.jpg" width="100%" height="145" alt="Quan họ Bắc Ninh">
+                            <div class="ten-muc">DÂN CA QUAN HỌ BẮC NINH</div>
+                            <p class="mo-ta-ngan">Lối hát giao duyên tinh tế của vùng Kinh Bắc (UNESCO 2009).</p>
+                            <audio controls><source src="audio/quan-ho.mp3" type="audio/mpeg"></audio>
+                        </td>
+
+                        <td width="33%" class="the-nhac-cu">
+                            <img src="images/ca-tru.jpg" width="100%" height="145" alt="Ca trù">
+                            <div class="ten-muc">NGHỆ THUẬT CA TRÙ</div>
+                            <p class="mo-ta-ngan">Sự kết hợp độc đáo giữa thi ca, tiếng phách, đàn đáy và trống chầu.</p>
+                            <audio controls><source src="audio/ca-tru.mp3" type="audio/mpeg"></audio>
+                        </td>
+
+                        <td width="33%" class="the-nhac-cu">
+                            <img src="images/hat-xoan.jpg" width="100%" height="145" alt="Hát Xoan">
+                            <div class="ten-muc">HÁT XOAN PHÚ THỌ</div>
+                            <p class="mo-ta-ngan">Di sản hát thờ gắn liền với tín ngưỡng thờ cúng Hùng Vương.</p>
+                            <audio controls><source src="audio/hat-xoan.mp3" type="audio/mpeg"></audio>
+                        </td>
+                    </tr>
+                </table>
+
+                <br>
+                <!-- HÀNG 2: 3 DI SẢN MIỀN TRUNG, TÂY NGUYÊN & MIỀN NAM -->
+                <h2 id="mien-trung">MIỀN TRUNG — TÂY NGUYÊN &amp; MIỀN NAM</h2>
+                <table width="100%" border="0" cellspacing="10" cellpadding="0" id="mien-nam">
+                    <tr valign="top">
+                        <td width="33%" class="the-nhac-cu">
+                            <img src="images/nha-nhac-hue.jpg" width="100%" height="145" alt="Nhã nhạc Huế">
+                            <div class="ten-muc">NHÃ NHẠC CUNG ĐÌNH HUẾ</div>
+                            <p class="mo-ta-ngan">Âm nhạc bác học triều Nguyễn (Di sản đầu tiên của Việt Nam, 2003).</p>
+                            <audio controls><source src="audio/nha-nhac.mp3" type="audio/mpeg"></audio>
+                        </td>
+
+                        <td width="33%" class="the-nhac-cu">
+                            <img src="images/cong-chieng.jpg" width="100%" height="145" alt="Cồng chiêng">
+                            <div class="ten-muc">CỒNG CHIÊNG TÂY NGUYÊN</div>
+                            <p class="mo-ta-ngan">Tiếng vọng đại ngàn linh thiêng trong đời sống đồng bào Tây Nguyên.</p>
+                            <audio controls><source src="audio/cong-chieng.mp3" type="audio/mpeg"></audio>
+                        </td>
+
+                        <td width="33%" class="the-nhac-cu">
+                            <img src="images/don-ca-tai-tu.jpg" width="100%" height="145" alt="Đờn ca tài tử">
+                            <div class="ten-muc">ĐỜN CA TÀI TỬ NAM BỘ</div>
+                            <p class="mo-ta-ngan">Loại hình nghệ thuật dân gian đặc trưng của vùng sông nước Phương Nam.</p>
+                            <audio controls><source src="audio/don-ca-tai-tu.mp3" type="audio/mpeg"></audio>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </td>
+    </tr>
+
+    <!-- FOOTER (colspan="2" trải dài toàn chiều ngang bảng) -->
+    <tr><td colspan="2" class="footer-chinh"><b>Những Nét Đẹp Việt Nam</b> — Chuyên mục Âm nhạc</td></tr>
+</table>
+
+</body>
+</html>

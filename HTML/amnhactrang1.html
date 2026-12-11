@@ -1,0 +1,128 @@
+<!DOCTYPE html> <!-- Khai báo chuẩn tài liệu HTML5 -->
+<html lang="vi"> <!-- Khai báo ngôn ngữ trang web là Tiếng Việt -->
+<head>
+    <meta charset="UTF-8"> <!-- Hỗ trợ hiển thị tiếng Việt có dấu không bị lỗi font -->
+    <title>Âm nhạc Việt Nam - Trang 1</title> <!-- Tiêu đề hiển thị trên tab trình duyệt -->
+    <link rel="stylesheet" href="style.css"> <!-- Liên kết tới file định dạng CSS dùng chung -->
+</head>
+<body>
+
+<!-- BẢNG KHUNG CHÍNH CỦA TOÀN TRANG: rộng 1280px, căn giữa màn hình (align="center") -->
+<table width="1280" align="center" border="0" cellspacing="0" cellpadding="0">
+    
+    <!-- PHẦN 1: HEADER (THANH ĐẦU TRANG CHỨA LOGO VÀ MENU CHÍNH CỦA NHÓM) -->
+    <tr class="header-chinh">
+        <td>
+            <!-- Bảng con bên trong Header để chia 2 bên: Logo bên trái (30%) và Menu bên phải (70%) -->
+            <table width="100%" border="0" cellspacing="0" cellpadding="14">
+                <tr>
+                    <!-- &#9835; là mã ký tự biểu tượng nốt nhạc -->
+                    <td width="30%" class="logo-nhom">&#9835; HỒN VIỆT</td>
+                    <td width="70%" align="right" class="menu-tren">
+                        <a href="index.html">TRANG CHỦ</a>
+                        <a href="van-hoa.html">VĂN HÓA</a>
+                        <!-- class="dang-chon" làm sáng nút ÂM NHẠC để biết đang ở chuyên mục này -->
+                        <a href="amnhactrang1.html" class="dang-chon">ÂM NHẠC</a>
+                        <a href="am-thuc.html">ẨM THỰC</a>
+                        <a href="dia-danh.html">ĐỊA DANH</a>
+                        <a href="trang-phuc.html">TRANG PHỤC</a>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+
+    <!-- PHẦN 2: THANH MENU NGANG CHUYỂN ĐỔI GIỮA 8 TRANG CON -->
+    <tr>
+        <td class="thanh-menu-con">
+            <!-- class="trang-hien-tai" tô màu vàng cho nút Trang 1 -->
+            <a href="amnhactrang1.html" class="trang-hien-tai">1. Tổng quan</a>
+            <a href="amnhactrang2.html">2. Di sản UNESCO</a>
+            <a href="amnhactrang3.html">3. Kho tàng Nhạc cụ</a>
+            <a href="amnhactrang4.html">4. Chi tiết Đàn Bầu</a>
+            <a href="amnhactrang5.html">5. Âm nhạc 3 Miền</a>
+            <a href="amnhactrang6.html">6. Giai điệu Đương đại</a>
+            <a href="amnhactrang7.html">7. Nghệ nhân &amp; Sân khấu</a>
+            <a href="amnhactrang8.html">8. Đố vui &amp; Góp ý</a>
+        </td>
+    </tr>
+
+    <!-- Dòng trống tạo khoảng cách 12px giữa thanh menu và nội dung bên dưới -->
+    <tr><td height="12"></td></tr>
+
+    <!-- PHẦN 3: NỘI DUNG CHÍNH (LAYOUT 1: TRÀN KHUNG 1 CỘT LỚN TOÀN MÀN HÌNH) -->
+    <tr>
+        <td>
+            <div class="khung-noi-dung">
+                <!-- Thẻ <marquee> tạo dòng chữ chạy ngang từ phải sang trái -->
+                <marquee direction="left" class="chu-chay">
+                    Chào mừng bạn đến với không gian Âm nhạc Truyền thống &amp; Đương đại Việt Nam!
+                </marquee>
+
+                <!-- KHỐI BANNER LỚN CHIA 2 CỘT: Chữ + Nhạc bên trái (55%), Ảnh sân khấu bên phải (45%) -->
+                <table width="100%" border="0" cellspacing="0" cellpadding="20" bgcolor="#0b2447" style="border-radius: 10px; border: 2px solid #d4a359;">
+                    <tr>
+                        <td width="55%" valign="middle">
+                            <h1 style="text-align: left;">ÂM NHẠC VIỆT NAM</h1>
+                            <p style="color: #cbd5e1; font-size: 16px;">
+                                Dòng chảy âm thanh nghìn năm từ nhã nhạc cung đình, làn điệu dân ca 3 miền 
+                                đến hơi thở giao thoa đương đại.
+                            </p>
+                            <br>
+                            <font color="#facc15"><b>Nghe thử bản hòa tấu dân tộc:</b></font>
+                            <!-- Thẻ <audio controls> hiển thị trình phát nhạc MP3 có nút Play/Pause -->
+                            <audio controls style="width: 90%;"><source src="audio/nhac-nen.mp3" type="audio/mpeg"></audio>
+                            <br><br>
+                            <!-- Nút bấm chuyển nhanh sang Trang 2 và Trang 8 -->
+                            <a href="amnhactrang2.html"><button type="button" class="nut-vang">KHÁM PHÁ DI SẢN &raquo;</button></a>
+                            <a href="amnhactrang8.html"><button type="button">THỬ TÀI ĐỐ VUI</button></a>
+                        </td>
+                        <td width="45%">
+                            <!-- Chèn hình ảnh banner từ thư mục images/ -->
+                            <img src="images/banner-am-nhac.jpg" width="100%" height="260" style="border-radius: 8px; border: 1px solid #d4a359;" alt="Dàn nhạc dân tộc">
+                        </td>
+                    </tr>
+                </table>
+
+                <br>
+                <h2>3 TRỤ CỘT DI SẢN ÂM NHẠC VIỆT NAM</h2>
+
+                <!-- BẢNG CHIA 3 CỘT ĐỀU NHAU (mỗi cột width="33%") GIỚI THIỆU 3 MẢNG LỚN -->
+                <table width="100%" border="0" cellspacing="14" cellpadding="0">
+                    <!-- valign="top" giúp nội dung trong cả 3 cột luôn căn thẳng hàng từ trên xuống -->
+                    <tr valign="top">
+                        <!-- Cột 1: Giới thiệu Di sản UNESCO -->
+                        <td width="33%" class="the-nhac-cu">
+                            <img src="images/quan-ho.jpg" width="100%" height="180" alt="Di sản UNESCO">
+                            <div class="ten-muc">1. DI SẢN ÂM NHẠC UNESCO</div>
+                            <p class="mo-ta-ngan">Nhã nhạc cung đình Huế, Dân ca Quan họ Bắc Ninh, Cồng chiêng Tây Nguyên, Đờn ca tài tử.</p>
+                            <a href="amnhactrang2.html"><button type="button">Xem danh mục &raquo;</button></a>
+                        </td>
+
+                        <!-- Cột 2: Giới thiệu Kho tàng Nhạc cụ -->
+                        <td width="33%" class="the-nhac-cu">
+                            <img src="images/dan-bau.jpg" width="100%" height="180" alt="Kho tàng nhạc cụ">
+                            <div class="ten-muc">2. KHO TÀNG NHẠC CỤ DÂN TỘC</div>
+                            <p class="mo-ta-ngan">Tìm hiểu cấu tạo và lắng nghe âm sắc Đàn bầu, Đàn tranh, Sáo trúc, Trống đồng.</p>
+                            <a href="amnhactrang3.html"><button type="button">Nghe thử nhạc cụ &raquo;</button></a>
+                        </td>
+
+                        <!-- Cột 3: Giới thiệu Âm nhạc Đương đại -->
+                        <td width="33%" class="the-nhac-cu">
+                            <img src="images/duong-dai.jpg" width="100%" height="180" alt="Âm nhạc đương đại">
+                            <div class="ten-muc">3. GIAI ĐIỆU ĐƯƠNG ĐẠI</div>
+                            <p class="mo-ta-ngan">Sự kết hợp bùng nổ giữa thang âm ngũ cung truyền thống với Pop, Rap và EDM hiện đại.</p>
+                            <a href="amnhactrang6.html"><button type="button">Đọc chuyên đề &raquo;</button></a>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </td>
+    </tr>
+
+    <!-- PHẦN 4: FOOTER (CHÂN TRANG) -->
+    <tr><td class="footer-chinh"><b>Những Nét Đẹp Việt Nam</b> — Chuyên mục Âm nhạc</td></tr>
+</table>
+
+</body>
+</html>
