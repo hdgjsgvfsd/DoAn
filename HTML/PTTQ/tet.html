@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tết Nguyên Đán - Phong tục Việt Nam</title>
+    <style>
+      /* --- CẤU HÌNH DARK MODE --- */
+      :root {
+        --bg-body: #121212;
+        --bg-card: #1e1e1e;
+        --bg-nav: #000000;
+        --text-main: #e0e0e0;
+        --text-muted: #a0a0a0;
+        --accent-red: #ff5252;
+        --accent-gold: #ffd700;
+        --border-color: #333333;
+        --img-bg: #2c2c2c;
+      }
+
+      body {
+        font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: var(--bg-body);
+        color: var(--text-main);
+        line-height: 1.7;
+      }
+
+      /* --- NAVBAR --- */
+      .nav {
+        background-color: var(--bg-nav);
+        padding: 15px 0;
+        text-align: center;
+        border-bottom: 1px solid var(--border-color);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .nav a {
+        margin: 0 10px;
+        color: var(--text-muted);
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 14px;
+        text-transform: uppercase;
+        transition: color 0.3s ease;
+        padding: 5px 8px;
+        border-radius: 4px;
+      }
+
+      .nav a:hover {
+        color: var(--accent-gold);
+        background-color: rgba(255, 215, 0, 0.1);
+      }
+
+      /* --- CONTAINER --- */
+      .container {
+        max-width: 900px;
+        margin: 40px auto;
+        background-color: var(--bg-card);
+        padding: 50px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 82, 82, 0.15);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        position: relative;
+      }
+
+      .container::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--accent-red),
+          transparent
+        );
+      }
+
+      /* --- TIÊU ĐỀ --- */
+      h1 {
+        color: var(--text-main);
+        text-align: center;
+        font-size: 2.8rem;
+        margin-bottom: 10px;
+        font-weight: 700;
+      }
+
+      .divider {
+        width: 60px;
+        height: 3px;
+        background-color: var(--accent-gold);
+        margin: 15px auto 30px;
+        border-radius: 2px;
+      }
+
+      h2 {
+        color: var(--accent-red);
+        font-size: 1.6rem;
+        margin-top: 40px;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--border-color);
+        display: flex;
+        align-items: center;
+      }
+
+      h2::before {
+        content: "🏮";
+        margin-right: 12px;
+        font-size: 1.4rem;
+      }
+
+      /* --- IMAGE PLACEHOLDER STYLE --- */
+      .img-wrapper {
+        position: relative;
+        display: inline-block;
+        width: 100%;
+        height: 200px;
+        background-color: var(--img-bg);
+        border: 1px dashed var(--border-color);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        margin: 15px 0 25px;
+        overflow: hidden;
+      }
+
+      .img-wrapper .base-img {
+        opacity: 1;
+      }
+      .img-wrapper .hover-img {
+        opacity: 0;
+        transition: opacity 0.3s ease-in-out;
+      }
+      .img-wrapper img {
+        position: absolute;
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+
+        transition: opacity 0.3s;
+      }
+      .img-wrapper .base-img:hover {
+        opacity: 0;
+      }
+
+      .img-wrapper .hover-img:hover {
+        opacity: 1;
+      }
+
+      /* --- CONTENT --- */
+      p {
+        font-size: 1.1rem;
+        color: #cccccc;
+        margin-bottom: 20px;
+        text-align: justify;
+      }
+
+      /* --- PHONG TỤC CARD GRID --- */
+      .customs-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+        margin-top: 20px;
+      }
+
+      .custom-card {
+        background: #252525;
+        border-radius: 10px;
+        overflow: hidden;
+        border-left: 3px solid var(--accent-red);
+        transition: all 0.3s ease;
+
+        display: flex;
+        flex-direction: column;
+      }
+
+      .custom-card:hover {
+        transform: translateY(-5px);
+        background: #2d2d2d;
+        box-shadow: 0 10px 20px rgba(255, 82, 82, 0.15);
+      }
+
+      .custom-card img {
+        width: 100%;
+        height: 160px;
+        object-fit: cover;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .custom-content {
+        padding: 20px;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .custom-content h3 {
+        margin: 0 0 10px 0;
+        color: var(--accent-gold);
+        font-size: 1.2rem;
+      }
+
+      .custom-content p {
+        font-size: 0.95rem;
+        color: #bbb;
+        margin: 0;
+        line-height: 1.5;
+      }
+
+      .footer-note {
+        margin-top: 60px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border-color);
+        text-align: center;
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        font-style: italic;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="nav">
+      <a href="../../index.html">Trang chủ</a>
+      <a href="./gioi-thieu.html">Giới thiệu</a>
+      <a href="./tet.html">Tết</a>
+      <a href="./cuoi-hoi.html">Cưới hỏi</a>
+      <a href="./ma-chay.html">Ma chay</a>
+      <a href="./tha-len.html">Thả lantern</a>
+      <a href="./lang-giang.html">Làng giang</a>
+      <a href="./tho-cung.html">Thờ cúng</a>
+    </div>
+
+    <div class="container">
+      <h1>Tết Nguyên Đán</h1>
+      <div class="divider"></div>
+
+      <p>
+        Tết Nguyên Đán hay Tết Cổ truyền, là dịp lễ lớn nhất trong năm của người
+        Việt, đánh dấu sự khởi đầu của một năm mới theo âm lịch. Đây là thời
+        gian để sum họp, tưởng nhớ tổ tiên và chào đón những điều tốt lành.
+      </p>
+
+      <h2>Ý nghĩa văn hóa</h2>
+      <p>
+        Tết là thời điểm gia đình đoàn viên, cùng nhau dọn dẹp nhà cửa, mua hoa
+        Tết (đào, mai) và chuẩn bị mâm cơm tất niên. Không khí Tết mang lại niềm
+        vui, sự mới mẻ và hy vọng cho tương lai.
+      </p>
+
+      <!-- Ảnh minh họa: Cành hoa Đào/Mai -->
+      <div class="img-wrapper">
+        <img
+          src="../../Images/hoa_mai.png"
+          alt="Hoa Mai Tết"
+          class="base-img"
+        />
+        <img
+          src="../../Images/hoa_mai_hover.jpg"
+          alt="Hoa Mai Tết hover"
+          class="hover-img"
+        />
+      </div>
+
+      <p>
+        Trong màn đêm tối của mùa đông, ánh đỏ của thiệp mừng và ánh vàng của
+        đèn lồng tạo nên sự ấm áp đặc biệt, xua tan cái lạnh của mùa xuân.
+      </p>
+
+      <h2>Phong tục đặc sắc</h2>
+
+      <!-- Lưới các thẻ phong tục -->
+      <div class="customs-grid">
+        <!-- Phong tục 1 -->
+        <div class="custom-card">
+          <img src="../../Images/li_xi.jpg" alt="Lì xì" />
+          <div class="custom-content">
+            <h3>Lì xì đầu năm</h3>
+            <p>
+              Người lớn trao phong bao đỏ chứa tiền mừng cho trẻ em và người cao
+              tuổi với lời chúc sức khỏe và may mắn.
+            </p>
+          </div>
+        </div>
+
+        <!-- Phong tục 2 -->
+        <div class="custom-card">
+          <img src="../../Images/cung_giao_thua.jpg" alt="Cúng giao thừa" />
+          <div class="custom-content">
+            <h3>Cúng Giao Thừa</h3>
+            <p>
+              Nghi lễ cúng bái ngoài trời lúc đúng 0h00 để tiễn năm cũ và đón
+              năm mới, cầu mong một năm bình an.
+            </p>
+          </div>
+        </div>
+
+        <!-- Phong tục 3 -->
+        <div class="custom-card">
+          <img src="../../Images/xong_dat.jpg" alt="Xông đất" />
+          <div class="custom-content">
+            <h3>Xông đất</h3>
+            <p>
+              Người đầu tiên bước chân vào nhà sau thời khắc giao thừa quyết
+              định vận hạn, tài lộc cho cả gia đình trong năm mới.
+            </p>
+          </div>
+        </div>
+
+        <!-- Phong tục 4 -->
+        <div class="custom-card">
+          <img src="../../Images/mam_ngu_qua.jpg" alt="Mâm ngũ quả" />
+          <div class="custom-content">
+            <h3>Bày mâm ngũ quả</h3>
+            <p>
+              Mâm quả với 5 loại trái cây tượng trưng cho 5 điều ước: Phú (Phú
+              quý), Quý (Giàu có), Thọ (Sống lâu), Khang (Khỏe mạnh), Ninh (Bình
+              yên).
+            </p>
+          </div>
+        </div>
+
+        <!-- Phong tục 5 -->
+        <div class="custom-card">
+          <img src="../../Images/chua.jpg" alt="Đi lễ chùa" />
+          <div class="custom-content">
+            <h3>Đi lễ chùa đầu năm</h3>
+            <p>
+              Nhiều người đi lễ chùa để xin lộc đầu năm, cầu mong một năm mới an
+              lành, gặp nhiều phước lành và xóa bỏ nghiệp chướng.
+            </p>
+          </div>
+        </div>
+
+        <!-- Phong tục 6 -->
+        <div class="custom-card">
+          <img src="../../Images/chuc_tho.jpg" alt="Chúc thọ" />
+          <div class="custom-content">
+            <h3>Chúc thọ ông bà</h3>
+            <p>
+              Nghi thức dâng trà, bánh và cúi lạy chúc thọ ông bà cha mẹ thể
+              hiện truyền thống "Uống nước nhớ nguồn" và lòng hiếu thảo.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <h2>Ẩm thực ngày Tết</h2>
+      <p>
+        Không khí Tết không thể thiếu những món ăn truyền thống. Mỗi vùng miền
+        có một nét riêng, nhưng đều chung tấm lòng hướng về nguồn cội.
+      </p>
+
+      <!-- Ảnh minh họa: Mâm ngũ quả hoặc Bánh Chưng -->
+      <div class="img-wrapper">
+        <img
+          src="../../Images/banh_chung.jpg"
+          alt="Bánh chưng"
+          class="base-img"
+        />
+        <img
+          src="../../Images/banh_chung_hover.jpg"
+          alt="Bánh chưng"
+          class="hover-img"
+        />
+      </div>
+
+      <p>
+        Từ miền Bắc với bánh chưng, giò chả, thịt đông, đến miền Nam với bánh
+        tét, thịt kho hột vịt, bánh tét, canh khổ qua... Tất cả tạo nên hương vị
+        Tết sum vầy.
+      </p>
+
+      <div class="footer-note">— Giữ gìn bản sắc văn hóa Việt —</div>
+    </div>
+  </body>
+</html>
