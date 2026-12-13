@@ -2,66 +2,89 @@
 <html lang="vi">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Lễ Cưới Hỏi - Phong tục Việt Nam</title>
+    <link rel="stylesheet" href="../../CSS/PTTQ.css" />
     <style>
-      body {
-        font-family: Arial, sans-serif;
-        margin: 0;
-        padding: 20px;
-        background: #fff5f5;
+      :root {
+        --primary-color: #ff80ab; /* Hồng sáng */
+        --secondary-color: #b39ddb; /* Tím nhạt */
+        --bg-accent: rgba(255, 128, 171, 0.1);
       }
-      .container {
-        max-width: 800px;
-        margin: auto;
-        background: white;
-        padding: 30px;
-        border-radius: 8px;
-        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-      }
-      h1 {
-        color: #c62828;
-        text-align: center;
-      }
-      h2 {
-        color: #b71c1c;
-        border-bottom: 2px solid #e53935;
-        padding-bottom: 5px;
-      }
-      .nav {
-        text-align: center;
-        margin-bottom: 20px;
-      }
-      .nav a {
-        margin: 0 10px;
-        color: #c62828;
-        text-decoration: none;
-        font-weight: bold;
+      .custom-grid{
+        grid-template-columns: repeat(3, 1fr);
       }
     </style>
   </head>
   <body>
+    <div class="nav">
+      <a href="../../index.html">Trang chủ</a>
+      <a href="./gioi-thieu.html">Giới thiệu</a>
+      <a href="./tet.html">Tết</a>
+      <a href="./cuoi-hoi.html">Cưới hỏi</a>
+      <a href="./ma-chay.html">Ma chay</a>
+      <a href="./tha-len.html">Thả lantern</a>
+      <a href="./lang-giang.html">Làng giang</a>
+      <a href="./tho-cung.html">Thờ cúng</a>
+    </div>
     <div class="container">
-      <div class="nav">
-        <a href="../../index.html">Trang chủ</a>
-        <a href="./gioi-thieu.html">Giới thiệu</a>
-        <a href="./tet.html">Tết</a>
-        <a href="./cuoi-hoi.html">Cưới hỏi</a>
-        <a href="./ma-chay.html">Ma chay</a>
-        <a href="./tha-len.html">Thả lantern</a>
-        <a href="./lang-giang.html">Làng giang</a>
-        <a href="./tho-cung.html">Thờ cúng</a>
-      </div>
-      <h1>Lễ Cưới Hỏi</h1>
-      <p>
-        Lễ cưới hỏi là một trong những nghi thức quan trọng nhất trong đời
-        người...
+      <h1>💒 Lễ Cưới Hỏi</h1>
+      <div class="divider"></div>
+      <p style="text-align: center; font-size: 1.2rem">
+        Hôn nhân là kết tinh của tình yêu, gắn kết hai tâm hồn và hai gia đình
+        làm một.
       </p>
-      <h2>Nghi thức ăn hỏi</h2>
-      <p>Đám hỏi mang trầu cau, chè, rượu, bánh...</p>
-      <h2>Nghi thức lễ cưới</h2>
-      <p>Lễ rước dâu, lễ拜bái堂堂, uống rượu...</p>
-      <h2>Ý nghĩa</h2>
-      <p>Lễ cưới là sự kết nối hai gia đình, hai dòng họ...</p>
+
+      <div class="img-wrapper">
+        <img
+          src="../../Images/ket_hon.jpg"
+          alt="Kết hôn"
+        />
+      </div>
+
+      <h2>Nghi thức trang trọng</h2>
+      <div class="custom-grid">
+        <div class="custom-card">
+          <img
+            src="../../Images/trau_cau.jpg"
+            alt="Trầu cau"
+          />
+          <div class="custom-content">
+            <h3>Trầu Cau</h3>
+            <p>
+              Trầu cau là biểu tượng của sự gắn kết, tình yêu và lòng hiếu
+              thảo. Trong lễ cưới, trầu cau được chuẩn bị để thể hiện sự
+              kính trọng và chúc phúc cho đôi uyên ương.
+            </p>
+        </div>
+      </div>
+      <div class="custom-card">
+          <img
+            src="../../Images/ban_trang_tri.jpeg"
+            alt="Bàn trang trí"
+          />
+          <div class="custom-content">
+            <h3>Bàn Trang Trí</h3>
+            <p>
+              Bàn cưới được trang trí với hoa tươi, nến và các vật phẩm may mắn,
+              tạo không gian ấm cúng và lãng mạn.
+            </p>
+          </div>
+        </div>
+      <div class="custom-card">
+          <img
+            src="../../Images/ke_co_vat.jpg"
+            alt="Kệ cổ vật"
+          />
+          <div class="custom-content">
+            <h3>Kệ Cổ Vật</h3>
+            <p>
+              Chậu chè lam, lọ hoa đồng tiền, quả phật thủ tượng trưng cho sự
+              sung túc, ấm no và trường tồn.
+            </p>
+          </div>
+        </div>
+     <div class="footer-note">— Giữ gìn bản sắc văn hóa Việt —</div>
     </div>
   </body>
 </html>

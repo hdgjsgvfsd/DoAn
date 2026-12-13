@@ -3,66 +3,89 @@
   <head>
     <meta charset="UTF-8" />
     <title>Lễ Thả Lân - Phong tục Việt Nam</title>
+    <link rel="stylesheet" href="../../CSS/PTTQ.css" />
     <style>
-      body {
-        font-family: Arial, sans-serif;
-        margin: 0;
-        padding: 20px;
-        background: #f5f5dc;
+      :root {
+        --primary-color: #ff9800; /* Cam lửa */
+        --secondary-color: #ffeb3b; /* Vàng rực */
+        --bg-accent: rgba(255, 152, 0, 0.12);
       }
-      .container {
-        max-width: 800px;
-        margin: auto;
-        background: white;
-        padding: 30px;
-        border-radius: 8px;
-        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-      }
-      h1 {
-        color: #ff6f00;
-        text-align: center;
-      }
-      h2 {
-        color: #e65100;
-        border-bottom: 2px solid #ff9800;
-        padding-bottom: 5px;
-      }
-      .nav {
-        text-align: center;
-        margin-bottom: 20px;
-      }
-      .nav a {
-        margin: 0 10px;
-        color: #ff6f00;
-        text-decoration: none;
-        font-weight: bold;
+      .custom-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
     </style>
   </head>
   <body>
+    <div class="nav">
+      <a href="../../index.html">Trang chủ</a>
+      <a href="./gioi-thieu.html">Giới thiệu</a>
+      <a href="./tet.html">Tết</a>
+      <a href="./cuoi-hoi.html">Cưới hỏi</a>
+      <a href="./ma-chay.html">Ma chay</a>
+      <a href="./tha-len.html">Thả lantern</a>
+      <a href="./lang-giang.html">Làng giang</a>
+      <a href="./tho-cung.html">Thờ cúng</a>
+    </div>
     <div class="container">
-      <div class="nav">
-        <a href="../../index.html">Trang chủ</a>
-        <a href="./gioi-thieu.html">Giới thiệu</a>
-        <a href="./tet.html">Tết</a>
-        <a href="./cuoi-hoi.html">Cưới hỏi</a>
-        <a href="./ma-chay.html">Ma chay</a>
-        <a href="./tha-len.html">Thả lantern</a>
-        <a href="./lang-giang.html">Làng giang</a>
-        <a href="./tho-cung.html">Thờ cúng</a>
-      </div>
       <h1>Lễ Thả Lân</h1>
       <p>Lễ thả lantern là một nét đẹp văn hóa đặc trưng của người Việt...</p>
-      <h2>Ý nghĩa</h2>
-      <p>Thả lantern để cầu mong điều tốt lành, bình an...</p>
+
       <h2>Thời điểm</h2>
       <p>Thường diễn ra vào đêm rằm, lễ hội mùa xuân...</p>
       <h2>Quy trình</h2>
-      <ul>
-        <li>Chuẩn bị lantern bằng giấy</li>
-        <li>Cầu nguyện trước khi thả</li>
-        <li>Thả lantern trên sông, hồ</li>
-      </ul>
+      <div class="custom-grid">
+        <div class="custom-card">
+          <img src="../../Images/nguyen_uoc.jpg" />
+          <div class="custom-content">
+            <h3>Viết Nguyện Ước</h3>
+            <p>
+              Trước khi thả đèn, du khách và người dân thường dùng bút lông viết
+              những lời cầu nguyện, mong muốn bình an, tình yêu hoặc thành công
+              lên những tấm giấy hồng nhỏ. Những điều ước này được đặt cẩn thận
+              vào đáy đèn, gửi gắm hy vọng vào ánh sáng lung linh.
+            </p>
+          </div>
+        </div>
+        <div class="custom-card">
+          <img src="../../Images/thap_nen.jpg" />
+          <div class="custom-content">
+            <h3>Thắp Nến & Gắn Đèn</h3>
+            <p>
+              Nến được đặt vào khung đèn bằng tre hoặc giấy mỏng. Ngọn lửa nhỏ
+              bé bên trong tượng trưng cho trí tuệ, sự giác ngộ và hy vọng xuyên
+              suốt bóng tối. Việc gắn đèn vào khung sao cho vững chãi nhưng vẫn
+              đảm bảo gió có thể thổi nhẹ nhàng.
+            </p>
+          </div>
+        </div>
+        <div class="custom-card">
+          <img src="../../Images/den_song.jpg" />
+          <div class="custom-content">
+            <h3>Thả Đèn Trên Sông</h3>
+            <p>
+              Khoảnh khắc thiêng liêng nhất khi hàng trăm chiếc đèn hoa đăng
+              cùng lúc được thả trôi theo dòng nước. Ánh sáng vàng óng hòa quyện
+              với mặt sông đêm tối, tạo nên một bức tranh huyền ảo, mang ý nghĩa
+              xua tan điều xui xẻo và đón nhận tài lộc.
+            </p>
+          </div>
+        </div>
+        <div class="custom-card">
+          <img src="../../Images/ngam_den.jpg" />
+          <div class="custom-content">
+            <h3>Ngắm Cảnh & Cảm Nhận</h3>
+            <p>
+              Không chỉ là nghi thức, thả đèn còn là trải nghiệm tâm hồn. Ngắm
+              nhìn hàng ngàn ánh sáng trôi xa, con người cảm thấy bình yên, tĩnh
+              tại và kết nối sâu sắc hơn với thiên nhiên, với cộng đồng và với
+              những giá trị văn hóa truyền thống.
+            </p>
+          </div>
+        </div>
+      </div>
+      <h2>Ý nghĩa</h2>
+      <p>Thả lantern để cầu mong điều tốt lành, bình an...</p>
+      <div class="footer-note">— Giữ gìn bản sắc văn hóa Việt —</div>
     </div>
   </body>
 </html>

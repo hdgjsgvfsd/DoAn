@@ -1,0 +1,237 @@
+/* =========================================
+   1. GLOBAL THEME CONFIGURATION (DYNAMIC)
+   Mỗi trang sẽ Override các biến này
+   ========================================= */
+:root {
+  /* --- MÀU SẮC CHỦ ĐẠO --- */
+  /* Trang chủ: Nâu đất (Ấm áp) */
+  /* Tết: Đỏ/Vàng (Tưng bừng) */
+  /* Cưới: Hồng/Tím (Lãng mạn) */
+  /* Ma chay: Xám/Xanh rêu (Trầm mặc) */
+  --primary-color: #ff5252; /* Màu chủ đạo (Tiêu đề, Icon) */
+  --secondary-color: #ffd700; /* Màu phụ (Đường viền, Điểm nhấn) */
+  --bg-accent: rgba(255, 82, 82, 0.1); /* Màu nền mờ cho hiệu ứng */
+
+  /* --- NỀN & VĂN BẢN --- */
+  --bg-body: #121212; /* Nền trang chính */
+  --bg-card: #1e1e1e; /* Nền khung nội dung */
+  --bg-nav: #000000; /* Nền thanh menu */
+  --text-main: #e0e0e0; /* Chữ chính */
+  --text-muted: #a0a0a0; /* Chữ phụ */
+
+  /* --- CHI TIẾT --- */
+  --border-color: #333333; /* Viền khung */
+  --card-hover-shadow: 0 10px 20px rgba(0, 0, 0, 0.4); /* Bóng khi hover */
+}
+
+/* =========================================
+   2. BASE STYLES (KHÔNG THAY ĐỔI)
+   ========================================= */
+body {
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  line-height: 1.7;
+  transition: background-color 0.3s; /* Smooth transition when theme changes */
+}
+
+/* =========================================
+   3. NAVBAR (STATIC)
+   ========================================= */
+.nav {
+  background-color: var(--bg-nav);
+  padding: 15px 0;
+  text-align: center;
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.nav a {
+  margin: 0 10px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 14px;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+  padding: 5px 8px;
+  border-radius: 4px;
+}
+
+.nav a:hover {
+  color: var(--secondary-color); /* Dùng màu phụ khi hover */
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* =========================================
+   4. CONTAINER & HEADER (DYNAMIC COLORS)
+   ========================================= */
+.container {
+  max-width: 900px;
+  margin: 40px auto;
+  background-color: var(--bg-card);
+  padding: 50px;
+  border-radius: 12px;
+  border: 1px solid var(--bg-accent); /* Dùng màu accent mờ làm viền */
+  box-shadow: var(--card-hover-shadow);
+  position: relative;
+}
+
+/* Hiệu ứng "Glow" phía trên cùng */
+.container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--primary-color),
+    transparent
+  );
+}
+
+h1 {
+  color: var(--text-main);
+  text-align: center;
+  font-size: 2.8rem;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.divider {
+  width: 60px;
+  height: 3px;
+  background-color: var(--secondary-color);
+  margin: 15px auto 30px;
+  border-radius: 2px;
+}
+
+h2 {
+  color: var(--primary-color);
+  font-size: 1.6rem;
+  margin-top: 40px;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+}
+
+h2::before {
+  content: ""; /* Có thể thay đổi icon tùy trang */
+  margin-right: 12px;
+  font-size: 1.4rem;
+}
+
+/* =========================================
+   5. IMAGE STYLES (STATIC)
+   ========================================= */
+.img-wrapper {
+  position: relative;
+  display: block; /* Changed to block for better centering */
+  width: 100%;
+  height: 200px;
+  background-color: var(--bg-accent); /* Dùng màu nền accent */
+  border: 1px dashed var(--border-color);
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 15px 0 25px;
+}
+
+.img-wrapper img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.7;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.img-wrapper:hover img {
+  opacity: 1;
+}
+
+/* =========================================
+   6. CONTENT & CARDS (DYNAMIC COLORS)
+   ========================================= */
+p {
+  font-size: 1.1rem;
+  color: #cccccc;
+  margin-bottom: 20px;
+  text-align: justify;
+}
+
+.custom-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+  margin-top: 20px;
+}
+
+.custom-card {
+  background: #252525;
+  border-radius: 10px;
+  overflow: hidden;
+  border-left: 4px solid var(--primary-color); /* Dùng màu chủ đạo */
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.custom-card:hover {
+  transform: translateY(-5px);
+  background: #2d2d2d;
+  box-shadow: 0 10px 20px rgba(var(--primary-color-rgb), 0.2); /* Giả sử có biến rgb */
+  border-left-color: var(--secondary-color);
+}
+
+.custom-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.custom-content {
+  padding: 20px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.custom-content h3 {
+  margin: 0 0 10px 0;
+  color: var(--secondary-color); /* Tiêu đề card dùng màu phụ */
+  font-size: 1.2rem;
+}
+
+.custom-content p {
+  font-size: 0.95rem;
+  color: #bbb;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* =========================================
+   7. FOOTER (STATIC)
+   ========================================= */
+.footer-note {
+  margin-top: 60px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-color);
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-style: italic;
+}

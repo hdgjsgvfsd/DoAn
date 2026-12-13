@@ -3,71 +3,92 @@
   <head>
     <meta charset="UTF-8" />
     <title>Lễ Ma Chay - Phong tục Việt Nam</title>
+    <link rel="stylesheet" href="../../CSS/PTTQ.css" />
     <style>
-      body {
-        font-family: Arial, sans-serif;
-        margin: 0;
-        padding: 20px;
-        background: #f0f0f0;
+      :root {
+        --primary-color: #81c784; /* Xanh lá nhạt */
+        --secondary-color: #d6cbff; /* Xám */
+        --bg-accent: rgba(129, 199, 132, 0.1);
       }
-      .container {
-        max-width: 800px;
-        margin: auto;
-        background: white;
-        padding: 30px;
-        border-radius: 8px;
-        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-      }
-      h1 {
-        color: #424242;
-        text-align: center;
-      }
-      h2 {
-        color: #616161;
-        border-bottom: 2px solid #9e9e9e;
-        padding-bottom: 5px;
-      }
-      .nav {
-        text-align: center;
-        margin-bottom: 20px;
-      }
-      .nav a {
-        margin: 0 10px;
-        color: #424242;
-        text-decoration: none;
-        font-weight: bold;
+      .custom-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
     </style>
   </head>
   <body>
+    <div class="nav">
+      <a href="../../index.html">Trang chủ</a>
+      <a href="./gioi-thieu.html">Giới thiệu</a>
+      <a href="./tet.html">Tết</a>
+      <a href="./cuoi-hoi.html">Cưới hỏi</a>
+      <a href="./ma-chay.html">Ma chay</a>
+      <a href="./tha-len.html">Thả lantern</a>
+      <a href="./lang-giang.html">Làng giang</a>
+      <a href="./tho-cung.html">Thờ cúng</a>
+    </div>
     <div class="container">
-      <div class="nav">
-        <a href="../../index.html">Trang chủ</a>
-        <a href="./gioi-thieu.html">Giới thiệu</a>
-        <a href="./tet.html">Tết</a>
-        <a href="./cuoi-hoi.html">Cưới hỏi</a>
-        <a href="./ma-chay.html">Ma chay</a>
-        <a href="./tha-len.html">Thả lantern</a>
-        <a href="./lang-giang.html">Làng giang</a>
-        <a href="./tho-cung.html">Thờ cúng</a>
-      </div>
       <h1>Lễ Ma Chay</h1>
       <p>
         Lễ ma chay là nghi thức tiễn biệt người đã khuất về với thế giới bên
         kia...
       </p>
+      <div class="divider"></div>
       <h2>Các bước chính</h2>
-      <ul>
-        <li>Nghĩa tử là nghĩa tận</li>
-        <li>Tắm rửa, quần áo mới</li>
-        <li>Lễ khâm liệm</li>
-        <li>Lễ phát tang</li>
-        <li>Lễ cúng 49 ngày</li>
-      </ul>
+      <div class="custom-grid">
+        <div class="custom-card">
+          <img src="../../Images/tam_ma.jpg" />
+          <div class="custom-content">
+            <h3>Dọn dẹp & Tắm rửa</h3>
+            <p>
+              Nghi thức đầu tiên và quan trọng nhất. Người thân dùng nước lá
+              thảo dược thơm để tắm rửa cho người đã khuất, thay quần áo mới
+              sạch sẽ. Điều này thể hiện sự tôn kính, tạo cho người ra đi sự
+              thanh thản, sạch sẽ trước khi về với thế giới bên kia.
+            </p>
+          </div>
+        </div>
+        <div class="custom-card">
+          <img src="../../Images/kham_liem.jpg" />
+          <div class="custom-content">
+            <h3>Lễ Khâm Liệm & Đặt Quan Tài</h3>
+            <p>
+              Sau khi tắm rửa, người thân mặc đồ tang (áo trắng, khăn đay) thực
+              hiện nghi thức khâm liệm. Thi thể được đặt vào quan tài (quan tài)
+              cùng với những vật dụng cá nhân yêu thích, giấy tiền vàng bạc và
+              ảnh chân dung, chuẩn bị cho chặng đường cuối cùng.
+            </p>
+          </div>
+        </div>
+        <div class="custom-card">
+          <img src="../../Images/phat_tang.jpg" />
+          <div class="custom-content">
+            <h3>Lễ Phát Tang & Khóc Viếng</h3>
+            <p>
+              Nghi thức thông báo cho bà con lối xóm và mời khách đến viếng.
+              Tiếng khóc viếng (khóc ma) là biểu hiện của nỗi đau xót, tiếc
+              thương tột cùng. Người trong gia đình mặc đồ tang nghiêm chỉnh,
+              tiếp đón khách và cảm ơn họ đã đến chia sẻ.
+            </p>
+          </div>
+        </div>
+        <div class="custom-card">
+          <img src="../../Images/an_tang.jpg" />
+          <div class="custom-content">
+            <h3>Lễ An Táng</h3>
+            <p>
+              Đoàn rước tang đưa người đã khuất đến nghĩa trang. Nghi thức hạ
+              huyệt được thực hiện theo phong thủy và tuổi tác. Sau khi chôn
+              cất, gia đình làm lễ tạ đất và về nhà làm lễ cáo giỗ, đánh dấu sự
+              chuyển giao từ tang chế sang nghi lễ tưởng nhớ thường nhật.
+            </p>
+          </div>
+        </div>
+      </div>
       <h2>Ý nghĩa</h2>
       <p>
         Lễ ma chay thể hiện lòng hiếu thảo, sự tôn kính với người đã khuất...
       </p>
+      <div class="footer-note">— Giữ gìn bản sắc văn hóa Việt —</div>
     </div>
   </body>
 </html>
