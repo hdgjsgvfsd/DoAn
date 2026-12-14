@@ -80,7 +80,10 @@
         padding: 5px 8px;
         border-radius: 4px;
       }
-
+      .nav .selected {
+        color: var(--accent-primary);
+        font-weight: 700;
+      }
       .nav a:hover {
         color: var(--accent-secondary);
       }
@@ -187,23 +190,12 @@
         border-top: 1px solid var(--border-color);
         margin-top: 60px;
       }
-
-      @media (max-width: 768px) {
-        .hero h1 {
-          font-size: 2.2rem;
-        }
-        .nav {
-          display: flex;
-          flex-wrap: wrap;
-          justify-content: center;
-        }
-      }
     </style>
   </head>
   <body>
     <div class="nav">
       <a href="../../index.html">Trang chủ</a>
-      <a href="./gioi-thieu.html">Giới Thiệu</a>
+      <a href="./gioi-thieu.html" class="selected">Giới Thiệu</a>
       <a href="./tet.html">Tết</a>
       <a href="./cuoi-hoi.html">Cưới hỏi</a>
       <a href="./ma-chay.html">Ma chay</a>

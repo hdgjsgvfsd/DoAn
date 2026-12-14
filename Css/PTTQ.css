@@ -22,6 +22,8 @@
   /* --- CHI TIẾT --- */
   --border-color: #333333; /* Viền khung */
   --card-hover-shadow: 0 10px 20px rgba(0, 0, 0, 0.4); /* Bóng khi hover */
+  --selected-primary: #ff5252;
+  --selected-secondary: #ff9800;
 }
 
 /* =========================================
@@ -36,10 +38,6 @@ body {
   line-height: 1.7;
   transition: background-color 0.3s; /* Smooth transition when theme changes */
 }
-
-/* =========================================
-   3. NAVBAR (STATIC)
-   ========================================= */
 .nav {
   background-color: var(--bg-nav);
   padding: 15px 0;
@@ -50,7 +48,10 @@ body {
   z-index: 100;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
 }
-
+.nav .selected {
+  color: var(--selected-primary);
+  font-weight: 700;
+}
 .nav a {
   margin: 0 10px;
   color: var(--text-muted);
@@ -64,7 +65,7 @@ body {
 }
 
 .nav a:hover {
-  color: var(--secondary-color); /* Dùng màu phụ khi hover */
+  color: var(--selected-secondary); /* Dùng màu phụ khi hover */
   background-color: rgba(255, 255, 255, 0.05);
 }
 
