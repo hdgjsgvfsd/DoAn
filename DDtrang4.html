@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/DiaDanh.css">
+    <title>Địa danh Miền Nam | Nét Đẹp Việt Nam</title>    
+</head>
+<body>
+
+  <!-- HEADER CHUNG CỦA NHÓM 5 THÀNH VIÊN -->
+  <header class="group-header">
+    <div class="container group-header__inner">
+      <a href="DDtrang1.html" class="brand-logo">
+        <div class="brand-logo__seal">VIỆT<br>NAM</div>
+        <div class="brand-logo__text">NÉT ĐẸP<br>VIỆT NAM</div>
+      </a>
+
+      <ul class="group-nav">
+        <li><a href="DDtrang1.html">TRANG CHỦ</a></li>
+        <li><a href="#">VĂN HÓA</a></li>
+        <li><a href="#">ÂM NHẠC</a></li>
+        <li><a href="#">ẨM THỰC</a></li>
+        <li><a href="DDtrang1.html" class="active">ĐỊA DANH</a></li>
+        <li><a href="#">TRANG PHỤC</a></li>
+      </ul>
+
+      <div class="header-tools">
+        <div class="global-search">
+          <span>🔍</span>
+          <input type="text" id="globalSearchInput" placeholder="Tìm kiếm địa danh...">
+        </div>
+        <span class="lang-badge">VN | EN</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- THANH ĐIỀU HƯỚNG 8 TRANG PHÂN HỆ ĐỊA DANH -->
+  <nav class="sub-nav" aria-label="Điều hướng chuyên mục Địa danh">
+    <div class="container">
+      <ul class="sub-nav__list">
+        <li><a href="DDtrang1.html" class=">01. TỔNG QUAN</a></li>
+        <li><a href="DDtrang2.html" class="">02. MIỀN BẮC</a></li>
+        <li><a href="DDtrang3.html" class="">03. MIỀN TRUNG</a></li>
+        <li><a href="DDtrang4.html" class="active">04. MIỀN NAM</a></li>
+        <li><a href="DDtrang5.html" class="">05. CHI TIẾT ĐỊA DANH</a></li>
+        <li><a href="DDtrang6.html" class="">06. DI SẢN UNESCO</a></li>
+        <li><a href="DDtrang7.html" class="">07. HÀNH TRÌNH</a></li>
+        <li><a href="DDtrang8.html" class="">08. CẨM NANG</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb-bar">
+    <div class="container">Trang chủ &gt; Địa danh &gt; <strong>Miền Nam</strong></div>
+  </div>
+
+  
+  <section class="hero-banner">
+    <div class="hero-banner__bg" style="background-image: url('Images/6.jpg');"></div>
+    <div class="hero-banner__overlay"></div>
+    <div class="container">
+      <div class="hero-banner__content">
+        <h1 class="hero-title">MIỀN NAM</h1>
+        <p class="hero-subtitle">Vùng sông nước trù phú, miệt vườn trĩu quả, di tích lịch sử hào hùng và biển đảo hoang sơ.</p>
+        <div class="hero-stats">
+          <span><strong>8+</strong> Điểm đến đặc sắc</span> •
+          <span><strong>2</strong> Vùng sinh thái</span> •
+          <span><strong>1</strong> Điểm cực Nam Tổ quốc</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container section-block">
+    <div class="filter-tabs">
+      <button class="filter-tab active" data-filter="all">Tất cả địa danh</button>
+      <button class="filter-tab" data-filter="song-nuoc">Sông nước &amp; Miệt vườn</button>
+      <button class="filter-tab" data-filter="bien-dao">Biển đảo &amp; Rừng ngập mặn</button>
+      <button class="filter-tab" data-filter="di-tich">Di tích lịch sử</button>
+      <button class="filter-tab" data-filter="kien-truc">Đô thị &amp; Kiến trúc</button>
+    </div>
+
+    <div class="filter-controls-row">
+      <div class="select-group">
+        <select class="filter-select" data-filter-key="province">
+          <option value="all">Tỉnh thành (Tất cả)</option>
+          <option value="can-tho">Cần Thơ</option>
+          <option value="kien-giang">Kiên Giang</option>
+          <option value="an-giang">An Giang</option>
+          <option value="tphcm">TP. Hồ Chí Minh</option>
+          <option value="ca-mau">Cà Mau</option>
+        </select>
+      </div>
+      <div class="local-search">
+        <span>🔍</span>
+        <input type="text" id="localPlaceSearch" placeholder="Tìm kiếm địa danh miền Nam...">
+      </div>
+    </div>
+
+    <div class="directory-grid-4">
+      <article class="place-card" data-category="song-nuoc" data-province="can-tho">
+        <div class="place-card__img">
+          <span class="badge-tag">Sông nước &amp; Văn hóa</span>
+          <img src="Images/chonoicairang2.jpg" alt="Chợ nổi Cái Răng">
+        </div>
+        <div class="place-card__body">
+          <h3 class="place-card__title">CHỢ NỔI CÁI RĂNG</h3>
+          <div class="place-card__footer">
+            <span>Cần Thơ</span>
+            <a href="DDtrang5.html" class="place-card__link">Xem chi tiết →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="place-card" data-category="bien-dao" data-province="kien-giang">
+        <div class="place-card__img">
+          <span class="badge-tag">Biển đảo thiên nhiên</span>
+          <img src="Images/phuquoc.jpg" alt="Phú Quốc - Đảo Ngọc">
+        </div>
+        <div class="place-card__body">
+          <h3 class="place-card__title">PHÚ QUỐC - ĐẢO NGỌC</h3>
+          <div class="place-card__footer">
+            <span>Kiên Giang</span>
+            <a href="DDtrang5.html" class="place-card__link">Xem chi tiết →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="place-card" data-category="song-nuoc" data-province="an-giang">
+        <div class="place-card__img">
+          <span class="badge-tag">Sinh thái ngập nước</span>
+          <img src="Images/rungtram.jpg" alt="Rừng tràm Trà Sư">
+        </div>
+        <div class="place-card__body">
+          <h3 class="place-card__title">RỪNG TRÀM TRÀ SƯ</h3>
+          <div class="place-card__footer">
+            <span>An Giang</span>
+            <a href="DDtrang5.html" class="place-card__link">Xem chi tiết →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="place-card" data-category="di-tich" data-province="tphcm">
+        <div class="place-card__img">
+          <span class="badge-tag">Di tích lịch sử</span>
+          <img src="Images/dinh.jpg" alt="Dinh Độc Lập">
+        </div>
+        <div class="place-card__body">
+          <h3 class="place-card__title">DINH ĐỘC LẬP</h3>
+          <div class="place-card__footer">
+            <span>TP. Hồ Chí Minh</span>
+            <a href="DDtrang5.html" class="place-card__link">Xem chi tiết →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="place-card" data-category="bien-dao" data-province="ba-ria">
+        <div class="place-card__img">
+          <span class="badge-tag">Di tích &amp; Biển đảo</span>
+          <img src="Images/condao.jpg" alt="Côn Đảo">
+        </div>
+        <div class="place-card__body">
+          <h3 class="place-card__title">CÔN ĐẢO</h3>
+          <div class="place-card__footer">
+            <span>Bà Rịa - Vũng Tàu</span>
+            <a href="DDtrang5.html" class="place-card__link">Xem chi tiết →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="place-card" data-category="bien-dao" data-province="ca-mau">
+        <div class="place-card__img">
+          <span class="badge-tag badge-tag--gold">Điểm cực Nam</span>
+          <img src="Images/camau.png" alt="Mũi Cà Mau">
+        </div>
+        <div class="place-card__body">
+          <h3 class="place-card__title">MŨI CÀ MAU</h3>
+          <div class="place-card__footer">
+            <span>Cà Mau</span>
+            <a href="DDtrang5.html" class="place-card__link">Xem chi tiết →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="place-card" data-category="di-tich" data-province="tphcm">
+        <div class="place-card__img">
+          <span class="badge-tag">Di tích lịch sử</span>
+          <img src="Images/diadaocuchi.jpg" alt="Địa đạo Củ Chi">
+        </div>
+        <div class="place-card__body">
+          <h3 class="place-card__title">ĐỊA ĐẠO CỦ CHI</h3>
+          <div class="place-card__footer">
+            <span>TP. Hồ Chí Minh</span>
+            <a href="DDtrang5.html" class="place-card__link">Xem chi tiết →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="place-card" data-category="kien-truc" data-province="tay-ninh">
+        <div class="place-card__img">
+          <span class="badge-tag">Kiến trúc tôn giáo</span>
+          <img src="Images/tayninh.jpg" alt="Tòa thánh Tây Ninh">
+        </div>
+        <div class="place-card__body">
+          <h3 class="place-card__title">TÒA THÁNH TÂY NINH</h3>
+          <div class="place-card__footer">
+            <span>Tây Ninh</span>
+            <a href="DDtrang5.html" class="place-card__link">Xem chi tiết →</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    
+  </main>
+
+
+  <!-- FOOTER CHUNG -->
+  <footer class="site-footer">
+    <div class="container">
+      Đồ án nhóm Nét Đẹp Việt Nam — Phân hệ Địa danh Việt Nam
+    </div>
+  </footer>
+
+  <script src="JavaScript/DiaDanh.js"></script>
+</body>
+</html>

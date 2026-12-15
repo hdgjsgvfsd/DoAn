@@ -1,1 +1,220 @@
 <!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/DiaDanh.css">
+    <title>Tổng quan Địa danh Việt Nam | Nét Đẹp Việt Nam</title>  
+</head>
+<body>
+
+  <!-- HEADER CHUNG CỦA NHÓM 5 THÀNH VIÊN -->
+  <header class="group-header">
+    <div class="container group-header__inner">
+      <a href="DDtrang1.html" class="brand-logo">
+        <div class="brand-logo__seal">VIỆT<br>NAM</div>
+        <div class="brand-logo__text">NÉT ĐẸP<br>VIỆT NAM</div>
+      </a>
+
+      <ul class="group-nav">
+        <li><a href="DDtrang1.html">TRANG CHỦ</a></li>
+        <li><a href="#">VĂN HÓA</a></li>
+        <li><a href="#">ÂM NHẠC</a></li>
+        <li><a href="#">ẨM THỰC</a></li>
+        <li><a href="DDtrang1.html" class="active">ĐỊA DANH</a></li>
+        <li><a href="#">TRANG PHỤC</a></li>
+      </ul>
+
+      <div class="header-tools">
+        <div class="global-search">
+          <span>🔍</span>
+          <input type="text" id="globalSearchInput" placeholder="Tìm kiếm địa danh...">
+        </div>
+        <span class="lang-badge">VN | EN</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- THANH ĐIỀU HƯỚNG 8 TRANG PHÂN HỆ ĐỊA DANH -->
+  <nav class="sub-nav" aria-label="Điều hướng chuyên mục Địa danh">
+    <div class="container">
+      <ul class="sub-nav__list">
+        <li><a href="DDtrang1.html" class="active">01. TỔNG QUAN</a></li>
+        <li><a href="DDtrang2.html" class="">02. MIỀN BẮC</a></li>
+        <li><a href="DDtrang3.html" class="">03. MIỀN TRUNG</a></li>
+        <li><a href="DDtrang4.html" class="">04. MIỀN NAM</a></li>
+        <li><a href="DDtrang5.html" class="">05. CHI TIẾT ĐỊA DANH</a></li>
+        <li><a href="DDtrang6.html" class="">06. DI SẢN UNESCO</a></li>
+        <li><a href="DDtrang7.html" class="">07. HÀNH TRÌNH</a></li>
+        <li><a href="DDtrang8.html" class="">08. CẨM NANG</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb-bar">
+    <div class="container">Trang chủ &gt; Địa danh &gt; <strong>Tổng quan</strong></div>
+  </div>
+
+  
+  <!-- HERO BANNER -->
+  <section class="hero-banner">
+    <div class="hero-banner__bg" style="background-image: url('Images/2.jpg');"></div>
+    <div class="hero-banner__overlay"></div>
+    <div class="container">
+      <div class="hero-banner__content">
+        <span class="hero-pill">Chuyên mục Địa danh &amp; Cảnh quan</span>
+        <h1 class="hero-title">ĐỊA DANH VIỆT NAM</h1>
+        <p class="hero-subtitle">Hành trình khám phá kỳ quan thiên nhiên &amp; di sản nghìn năm qua ba miền đất nước.</p>
+        <div class="hero-actions">
+          <a href="DDtrang2.html" class="btn btn-gold">KHÁM PHÁ NGAY</a>
+          <a href="#ban-do-tuong-tac" class="btn btn-outline-light">XEM BẢN ĐỒ TƯƠNG TÁC</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container section-block" id="ban-do-tuong-tac">
+    <div class="map-interactive-grid">
+      <!-- BẢN ĐỒ TƯƠNG TÁC 3 MIỀN -->
+      <div class="map-box">
+        <p class="map-hint">Di chuột hoặc bấm vào từng miền trên bản đồ</p>
+        <svg class="vn-svg-map" viewBox="0 0 320 450" aria-label="Bản đồ Việt Nam 3 miền">
+          <!-- Miền Bắc -->
+          <path class="map-region-shape active" data-map-region="bac" data-href="DDtrang2.html"
+                d="M95,28 L155,22 L195,55 L178,108 L145,130 L102,115 L78,72 Z"
+                fill="#1E564F" stroke="#F9F6F0" stroke-width="1.5"/>
+          <circle cx="136" cy="74" r="6" fill="#E5C17B"/>
+          <text x="205" y="78" fill="#1E564F" font-size="13" font-weight="700">MIỀN BẮC</text>
+
+          <!-- Miền Trung & Tây Nguyên -->
+          <path class="map-region-shape" data-map-region="trung" data-href="DDtrang3.html"
+                d="M112,126 L152,134 L198,205 L212,288 L175,305 L155,235 L125,175 Z"
+                fill="#C89D54" stroke="#F9F6F0" stroke-width="1.5"/>
+          <circle cx="176" cy="215" r="6" fill="#1E564F"/>
+          <text x="52" y="218" fill="#24211D" font-size="12.5" font-weight="700">MIỀN TRUNG</text>
+          <text x="42" y="234" fill="#24211D" font-size="12" font-weight="700">&amp; TÂY NGUYÊN</text>
+
+          <!-- Miền Nam -->
+          <path class="map-region-shape" data-map-region="nam" data-href="DDtrang4.html"
+                d="M165,305 L208,296 L216,352 L162,408 L122,385 L138,335 Z"
+                fill="#2B736A" stroke="#F9F6F0" stroke-width="1.5"/>
+          <circle cx="168" cy="355" r="6" fill="#E5C17B"/>
+          <text x="196" y="405" fill="#1E564F" font-size="13" font-weight="700">MIỀN NAM</text>
+        </svg>
+      </div>
+
+      <!-- CỘT PHẢI: THẺ 3 MIỀN & ĐỊA DANH BIỂU TƯỢNG -->
+      <div>
+        <h2 class="section-heading">BẢN ĐỒ TƯƠNG TÁC 3 MIỀN</h2>
+        <div class="region-summary-cards">
+          <div class="region-mini-card active" data-region-card="bac" data-href="DDtrang2.html">
+            <div class="region-mini-card__top">
+              <img src="Images/hoguom.png" alt="Miền Bắc">
+              <div>
+                <h3>MIỀN BẮC</h3>
+                <div class="sub">Non cao &amp; Thung lũng</div>
+                <div class="count">45+ Điểm đến</div>
+              </div>
+            </div>
+            <div class="region-mini-card__foot">Sa Pa, Hạ Long, Hà Giang, Tràng An...</div>
+          </div>
+
+          <div class="region-mini-card" data-region-card="trung" data-href="DDtrang3.html">
+            <div class="region-mini-card__top">
+              <img src="Images/CauVang.jpg" alt="Miền Trung">
+              <div>
+                <h3>MIỀN TRUNG</h3>
+                <div class="sub">Biển biếc &amp; Cố đô</div>
+                <div class="count">38+ Điểm đến</div>
+              </div>
+            </div>
+            <div class="region-mini-card__foot">Huế, Hội An, Phong Nha, Đà Lạt...</div>
+          </div>
+
+          <div class="region-mini-card" data-region-card="nam" data-href="DDtrang4.html">
+            <div class="region-mini-card__top">
+              <img src="Images/songnuoc.jpg" alt="Miền Nam">
+              <div>
+                <h3>MIỀN NAM</h3>
+                <div class="sub">Sông nước &amp; Đảo ngọc</div>
+                <div class="count">28+ Điểm đến</div>
+              </div>
+            </div>
+            <div class="region-mini-card__foot">Cần Thơ, Phú Quốc, Côn Đảo, Trà Sư...</div>
+          </div>
+        </div>
+
+        <h2 class="section-heading">ĐỊA DANH BIỂU TƯỢNG</h2>
+        <div class="iconic-grid-4">
+          <article class="iconic-card">
+            <div class="iconic-card__media">
+              <span class="badge-tag">Di sản Thiên nhiên</span>
+              <img src="Images/vinhhalong.jpg" alt="Vịnh Hạ Long">
+            </div>
+            <div class="iconic-card__body">
+              <div>
+                <h3>Vịnh Hạ Long</h3>
+                <p>Di sản Thiên nhiên thế giới tại Quảng Ninh</p>
+              </div>
+              <a href="DDtrang5.html" class="btn-card-link">Xem chi tiết →</a>
+            </div>
+          </article>
+
+          <article class="iconic-card">
+            <div class="iconic-card__media">
+              <span class="badge-tag badge-tag--gold">Di sản Văn hóa</span>
+              <img src="Images/CodoHue.jpg" alt="Cố đô Huế">
+            </div>
+            <div class="iconic-card__body">
+              <div>
+                <h3>Cố đô Huế</h3>
+                <p>Quần thể di tích kinh đô triều Nguyễn</p>
+              </div>
+              <a href="DDtrang5.html" class="btn-card-link">Xem chi tiết →</a>
+            </div>
+          </article>
+
+          <article class="iconic-card">
+            <div class="iconic-card__media">
+              <span class="badge-tag">Thương cảng cổ</span>
+              <img src="Images/phocohoian.jpg" alt="Phố cổ Hội An">
+            </div>
+            <div class="iconic-card__body">
+              <div>
+                <h3>Phố cổ Hội An</h3>
+                <p>Đô thị cổ bên dòng sông Hoài thơ mộng</p>
+              </div>
+              <a href="DDtrang5.html" class="btn-card-link">Xem chi tiết →</a>
+            </div>
+          </article>
+
+          <article class="iconic-card">
+            <div class="iconic-card__media">
+              <span class="badge-tag badge-tag--gold">Sông nước Nam Bộ</span>
+              <img src="Images/chonoicairang.jpg" alt="Chợ nổi Cái Răng">
+            </div>
+            <div class="iconic-card__body">
+              <div>
+                <h3>Chợ nổi Cái Răng</h3>
+                <p>Nét văn hóa giao thương đặc trưng Cần Thơ</p>
+              </div>
+              <a href="DDtrang5.html" class="btn-card-link">Xem chi tiết →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </main>
+
+
+  <!-- FOOTER CHUNG -->
+  <footer class="site-footer">
+    <div class="container">
+      Đồ án nhóm Nét Đẹp Việt Nam — Phân hệ Địa danh Việt Nam
+    </div>
+  </footer>
+
+ <script src="JavaScript/DiaDanh.js"></script>
+</body>
+</html>
