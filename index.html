@@ -5,12 +5,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title></title>
     <script src="./JavaScript/TrangChuContent.js" defer></script>
+
     <style>
-      a {
-        padding: 10px;
-        border: 1px solid black;
-        color: white;
+      body {
+        background: #fffdd0;
+        font-family: Arial, sans-serif;
+        min-height: 800px;
+      }
+      .nav a:hover {
+        background-color: #d32f2f; /* red */
+        color: #fff8e7; /* cream */
+      }
+
+      .nav a {
+        color: #f9a825; /* yellow */
         text-decoration: none;
+        font-weight: 500;
+        padding: 0.5rem 1rem;
+        border-radius: 16px;
+        transition: all 0.3s ease;
+      }
+      .nav {
+        background-color: #2b2b20; /* cream */
+        padding: 1rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
       }
       .content {
         width: 100px;
@@ -25,7 +46,7 @@
 
       .content:hover {
         width: 250px;
-        height: 25vh;
+        height: auto;
       }
 
       .content .content-img {
@@ -41,34 +62,52 @@
         height: 100%; /* Làm cho phần chữ chiếm hết phần dư trong div content */
         overflow-wrap: break-word; /*Khi chữ quá dài sẽ tự động xuống hàng*/
       }
+      .content .content-text a {
+        display: block;
+        width: 50%;
+        margin: 8px 0 8px 25%;
+        padding: 8px; /* Thêm khoảng cách bên trong nút */
+        background-color: #f9a825; /* Màu nền của nút */
+        color: #fff; /* Màu chữ của nút */
+        border-radius: 4px; /* Bo tròn các góc của nút */
+        text-align: center; /* Căn giữa chữ trong nút */
+        text-decoration: none; /* Bỏ gạch chân của chữ */
+      }
     </style>
   </head>
   <body>
-    <div style="overflow: hidden">
-      <div
-        style="
-          display: flex;
-          justify-content: end;
-          background-color: blue;
-          color: wheat;
-        "
-      >
-        <a href="./HTML/Login.html">Trang phuc</a>
-        <a>Am thuc</a>
-        <a>Dia danh</a>
-        <a>Am nhac</a>
-        <a>Le hoi va phong tuc</a>
-        <a href="./HTML/Login.html">Dang nhap</a>
-        <a href="./HTML/Register.html">Dang ky</a>
+    <div style="overflow: hidden; min-height: 500px">
+      <div class="nav">
+        <a>Trang phục</a>
+        <a>Ẩm thực</a>
+        <a>Địa danh</a>
+        <a>Âm nhạc</a>
+        <a>Lễ hội và phong tục</a>
+        <a href="./HTML/Login.html">Đăng nhập</a>
+        <a href="./HTML/Register.html">Đăng ký</a>
       </div>
       <div>
         <img
           alt=""
-          src="./Images/test.png"
-          style="padding: 0px; margin: 0px; width: 100%; height: 30vh"
+          src="./Images/logo.jpg"
+          style="
+            padding: 0px;
+            margin: 0px;
+            width: 100vw;
+            height: 60vh;
+            object-fit: cover;
+          "
         />
       </div>
-      <div style="width: 100%">
+      <div
+        style="
+          width: 100%;
+          margin: 20px;
+          font-size: 20px;
+          font-weight: bold;
+          color: #f9a825;
+        "
+      >
         <marquee>CÙNG TÌM HIỂU VIỆT NAM VỚI CHÚNG MÌNH NHÉ</marquee>
       </div>
       <div style="display: flex; justify-content: space-around">
@@ -80,7 +119,7 @@
               cum sit dolores deserunt porro reprehenderit vitae quam, dolore
               sint consectetur!
             </div>
-            <button>Khám phá ngay</button>
+            <a href="./HTML/PTTQ/gioi-thieu.html">Khám phá</a>
           </div>
         </div>
         <div class="content">
@@ -91,7 +130,7 @@
               cum sit dolores deserunt porro reprehenderit vitae quam, dolore
               sint consectetur!
             </div>
-            <button>Kham pha</button>
+            <a href="./HTML/PTTQ/gioi-thieu.html">Khám phá</a>
           </div>
         </div>
         <div class="content">
@@ -102,7 +141,7 @@
               cum sit dolores deserunt porro reprehenderit vitae quam, dolore
               sint consectetur!
             </div>
-            <button>Kham pha</button>
+            <a href="./HTML/PTTQ/gioi-thieu.html">Khám phá</a>
           </div>
         </div>
         <div class="content">
@@ -113,18 +152,19 @@
               cum sit dolores deserunt porro reprehenderit vitae quam, dolore
               sint consectetur!
             </div>
-            <button>Kham pha</button>
+            <a href="./HTML/PTTQ/gioi-thieu.html">Khám phá</a>
           </div>
         </div>
         <div class="content">
-          <img src="./Images/test.png" class="content-img" />
+          <img src="./Images/PTTQ_trang_chu.jpg" class="content-img" />
           <div class="content-text">
             <div>
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Corrupti
-              cum sit dolores deserunt porro reprehenderit vitae quam, dolore
-              sint consectetur!
+              Phong tục tập quán Việt Nam là hệ thống các giá trị văn hóa, lối
+              sống và nghi lễ truyền thống được hình thành qua hàng nghìn năm
+              lịch sử, nổi bật với tinh thần gắn kết cộng đồng và lòng hiếu
+              thảo.
             </div>
-            <button>Kham pha</button>
+            <a href="./HTML/PTTQ/gioi-thieu.html">Khám phá</a>
           </div>
         </div>
       </div>
