@@ -11,7 +11,7 @@
         &larr;
       </button>
       <div class="form-container">
-        <div class="form-title">DANG KY</div>
+        <div class="form-title">ĐĂNG KÝ</div>
         <div
           style="
             background: red;
@@ -24,12 +24,12 @@
         ></div>
         <form id="form" novalidate>
           <div class="section">
-            <label for="HoTen"> Ho ten </label>
+            <label for="HoTen"> Họ tên </label>
             <section id="error-HoTen" class="error-section"></section>
             <input type="text" class="text-input" id="HoTen" />
           </div>
           <div class="section">
-            <div>Gioi tinh</div>
+            <div>Giới tính</div>
             <div>
               <label
                 ><input
@@ -39,11 +39,11 @@
                   checked
                 />Nam</label
               >
-              <label><input name="GioiTinh" type="radio" id="radNu" />Nu</label>
+              <label><input name="GioiTinh" type="radio" id="radNu" />Nữ</label>
             </div>
           </div>
           <div class="section">
-            <label for="NgaySinh"> Ngay thang nam sinh </label>
+            <label for="NgaySinh"> Ngày tháng năm sinh </label>
             <section id="error-NgaySinh" class="error-section"></section>
             <input type="date" class="text-input" id="NgaySinh" />
           </div>
@@ -53,24 +53,34 @@
             <input type="email" class="text-input" id="Email" />
           </div>
           <div class="section">
-            <label for="MatKhau"> Mat khau </label>
+            <label for="MatKhau"> Mật khẩu </label>
             <section id="error-MatKhau" class="error-section"></section>
             <input type="password" class="text-input" id="MatKhau" />
           </div>
           <div class="section">
-            <label for="ReMatKhau"> Nhap lai Mat khau </label>
+            <label for="ReMatKhau"> Nhập lại Mật khẩu </label>
             <section id="error-ReMatKhau" class="error-section"></section>
             <input type="password" class="text-input" id="ReMatKhau" />
           </div>
           <div style="display: flex; justify-content: center; margin: 10px">
             <button class="form-btn" type="submit" id="submit-btn">
-              Dang ky
+              Đăng ký
             </button>
           </div>
         </form>
       </div>
     </div>
     <script>
+      function goBack() {
+        window.location.href = "../index.html";
+      }
+    </script>
+    <script type="module">
+      import {
+        registerUser,
+        updateToDoc,
+        deleteFromDoc,
+      } from "../JavaScript/firebase.js";
       const form = document.getElementById("form");
       const HoTen = document.getElementById("HoTen");
       const GTNam = document.getElementById("radNam");
@@ -82,9 +92,7 @@
       const inputs = document.querySelectorAll(".text-input");
       const errorTexts = document.querySelectorAll(".error-section");
       const UserError = document.getElementById("user-error");
-      function goBack() {
-        window.location.href = "../index.html";
-      }
+
       function errorCase(element, errorText) {
         const errorSection = document.getElementById(`error-${element.id}`);
         errorSection.innerText = errorText;
@@ -102,41 +110,42 @@
           errorText.innerText = "";
         });
         if (HoTen.value == "") {
-          errorCase(HoTen, "Yeu cau nhap");
+          errorCase(HoTen, "Yêu cầu nhập");
           valid = false;
         }
         if (NgaySinh.value == "") {
-          errorCase(NgaySinh, "Yeu cau nhap");
+          errorCase(NgaySinh, "Yêu cầu nhập");
           valid = false;
         }
         if (Email.value == "") {
-          errorCase(Email, "Yeu cau nhap");
+          errorCase(Email, "Yêu cầu nhập");
           valid = false;
         } else if (!Email.checkValidity()) {
-          errorCase(Email, "Yeu cau nhap dung email");
+          errorCase(Email, "Yêu cầu nhập đúng email");
           valid = false;
         }
-        if (MatKhau.value == "") {
-          errorCase(MatKhau, "Yeu cau nhap");
+        if (MatKhau.value.length < 6) {
+          errorCase(MatKhau, "Yêu cầu nhập ít nhất 6 ký tự");
           valid = false;
         }
         if (ReMatKhau.value == "") {
-          errorCase(ReMatKhau, "Yeu cau nhap");
+          errorCase(ReMatKhau, "Yêu cầu nhập");
           valid = false;
         }
         if (MatKhau.value != ReMatKhau.value) {
-          errorCase(ReMatKhau, "Mat khau nhap lai sai");
+          errorCase(ReMatKhau, "Mật khẩu nhập lại sai");
           valid = false;
         }
         return valid;
       }
+
       form.addEventListener("submit", (e) => {
         e.preventDefault();
         if (checkForm()) {
           const [year, month, day] = NgaySinh.value.split("-");
           const user = {
             HoTen: HoTen.value,
-            GioiTinh: GTNam.checked,
+            GioiTinh: GTNam.checked ? "Nam" : "Nu",
             NgaySinh: `${year}-${month}-${day}`,
             Email: Email.value,
             MatKhau: MatKhau.value,
@@ -145,27 +154,17 @@
         }
       });
       async function InsertUser(User) {
-        try {
-          const usersJson = await fetch("http://localhost:3000/api/GetUsers", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ Email: User.Email, MatKhau: User.MatKhau }),
-          });
-          const users = await usersJson.json();
-          if (users.length > 0) {
-            UserError.innerText = "Nguoi dung da ton tai";
-            UserError.style.opacity = "0.8";
-            return;
-          }
-          await fetch(`http://localhost:3000/api/InsertUsers`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(User),
-          });
-          goBack();
-        } catch (e) {
-          window.alert(e.message);
+        const registerResult = await registerUser(User);
+        if (registerResult == "auth/email-already-in-use") {
+          UserError.innerText = "Người dùng đã tồn tại";
+          UserError.style.opacity = "0.8";
+          return;
         }
+        if (typeof registerResult == String) {
+          window.alert(registerResult);
+          return;
+        }
+        goBack();
       }
     </script>
   </body>
