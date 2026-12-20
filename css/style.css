@@ -4,21 +4,21 @@
    1. BIẾN MÀU, PHÔNG CHỮ & THIẾT LẬP CƠ BẢN
    ========================================================================== */
 :root {
-  --crimson: #7D191B;       /* Đỏ son đậm */
-  --crimson-hover: #9E2426; /* Đỏ son sáng (hover) */
-  --gold: #C89D54;          /* Vàng đồng */
-  --gold-bright: #E8C872;   /* Vàng sáng */
-  --gold-soft: #DFC79A;     /* Vàng nhạt (viền) */
-  --bg: #F9F6F0;            /* Kem lụa (nền trang) */
-  --surface: #F3ECE0;       /* Kem đậm (card/chữ trên nền đỏ) */
-  --ink: #2C1E16;           /* Nâu đen đậm */
-  --muted: #5C4B41;         /* Nâu xám */
-  --white: #FFFFFF;         /* Trắng */
-  --crimson-dark: #5A1214;  /* Đỏ đậm */
+  --crimson: #7d191b; /* Đỏ son đậm */
+  --crimson-hover: #9e2426; /* Đỏ son sáng (hover) */
+  --gold: #c89d54; /* Vàng đồng */
+  --gold-bright: #e8c872; /* Vàng sáng */
+  --gold-soft: #dfc79a; /* Vàng nhạt (viền) */
+  --bg: #f9f6f0; /* Kem lụa (nền trang) */
+  --surface: #f3ece0; /* Kem đậm (card/chữ trên nền đỏ) */
+  --ink: #2c1e16; /* Nâu đen đậm */
+  --muted: #5c4b41; /* Nâu xám */
+  --white: #ffffff; /* Trắng */
+  --crimson-dark: #5a1214; /* Đỏ đậm */
   --shadow: 0 8px 24px rgba(44, 30, 22, 0.08);
   --shadow-hover: 0 14px 32px rgba(44, 30, 22, 0.14);
-  --font-display: 'Playfair Display', 'Lora', Georgia, serif;
-  --font-body: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  --font-display: "Playfair Display", "Lora", Georgia, serif;
+  --font-body: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
   --max-w: 1140px;
   --header-h: 74px;
   --radius: 8px;
@@ -26,7 +26,9 @@
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 html {
@@ -58,7 +60,10 @@ button {
   font-family: inherit;
   cursor: pointer;
 }
-h1, h2, h3, h4 {
+h1,
+h2,
+h3,
+h4 {
   font-family: var(--font-display);
   font-weight: 700;
   line-height: 1.24;
@@ -78,89 +83,185 @@ p {
    ========================================================================== */
 
 /* 2.1. Khung viền vàng nhạt, bo góc lớn & đổ bóng nhẹ */
-.pager, .intro-panel, .notes-panel, .compare-panel,
-.page-menu-bar, .chapter-menu-bar, .highlight-card, .showcase-card,
-.sidebar-menu, .story-card, .timeline-card, .region-card {
+.pager,
+.intro-panel,
+.notes-panel,
+.compare-panel,
+.page-menu-bar,
+.chapter-menu-bar,
+.highlight-card,
+.showcase-card,
+.sidebar-menu,
+.story-card,
+.timeline-card,
+.region-card {
   border: 1px solid var(--gold-soft);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow);
 }
 
 /* 2.2. Khung lớn bo góc & đổ bóng (có viền/màu riêng) */
-.hero-card, .split-hero-card, .split-hero__media, .video-panel,
-.video-frame, .pull-quote, .chapter-banner, .timeline-media {
+.hero-card,
+.split-hero-card,
+.split-hero__media,
+.video-panel,
+.video-frame,
+.pull-quote,
+.chapter-banner,
+.timeline-media {
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow);
 }
 
 /* 2.3. Hộp con có viền vàng nhạt */
-.highlight-card__badge, .note-item, .spec-box, .video-chip,
-.story-card__media, .chapter-menu-bar a, .ethnic-card, .compare-card {
+.highlight-card__badge,
+.note-item,
+.spec-box,
+.video-chip,
+.story-card__media,
+.chapter-menu-bar a,
+.ethnic-card,
+.compare-card {
   border: 1px solid var(--gold-soft);
 }
 
 /* 2.4. Bo góc vừa (--radius) & bo tròn pill (999px) */
-.skip-link, .btn, .nav-toggle, .toast, .spec-box,
-.sidebar-menu__list a, .video-chip, .story-card__media,
-.region-card__media, .ethnic-card {
+.skip-link,
+.btn,
+.nav-toggle,
+.toast,
+.spec-box,
+.sidebar-menu__list a,
+.video-chip,
+.story-card__media,
+.region-card__media,
+.ethnic-card {
   border-radius: var(--radius);
 }
-.primary-nav a::after, .page-menu-bar__links a, .highlight-card__badge,
-.showcase-card__tag, .video-tag, .chapter-menu-bar a {
+.primary-nav a::after,
+.page-menu-bar__links a,
+.highlight-card__badge,
+.showcase-card__tag,
+.video-tag,
+.chapter-menu-bar a {
   border-radius: 999px;
 }
 
 /* 2.5. Nhóm màu nền: Kem đậm / Trắng / Đỏ son */
-.nav-toggle, .pager, .lightbox-body, .page-menu-bar, .chapter-menu-bar,
-.highlight-card, .showcase-card, .note-item, .split-hero-card,
-.sidebar-menu, .video-panel, .timeline-card, .region-card, .compare-card {
+.nav-toggle,
+.pager,
+.lightbox-body,
+.page-menu-bar,
+.chapter-menu-bar,
+.highlight-card,
+.showcase-card,
+.note-item,
+.split-hero-card,
+.sidebar-menu,
+.video-panel,
+.timeline-card,
+.region-card,
+.compare-card {
   background: var(--surface);
 }
-.site-header, .intro-panel, .notes-panel, .compare-panel,
-.highlight-card__badge, .spec-box, .video-chip, .story-card,
-.chapter-menu-bar a, .ethnic-card, .btn--outline {
+.site-header,
+.intro-panel,
+.notes-panel,
+.compare-panel,
+.highlight-card__badge,
+.spec-box,
+.video-chip,
+.story-card,
+.chapter-menu-bar a,
+.ethnic-card,
+.btn--outline {
   background: var(--white);
 }
-.skip-link, .brand-mark, .subnav-box, .btn--primary, .lightbox-close,
-.site-footer, .toast, .hero-card, .showcase-card--featured,
-.showcase-card__tag, .sidebar-menu__head, .video-tag,
-.video-play-icon, .pull-quote, .timeline-dot {
+.skip-link,
+.brand-mark,
+.subnav-box,
+.btn--primary,
+.lightbox-close,
+.site-footer,
+.toast,
+.hero-card,
+.showcase-card--featured,
+.showcase-card__tag,
+.sidebar-menu__head,
+.video-tag,
+.video-play-icon,
+.pull-quote,
+.timeline-dot {
   background: var(--crimson);
 }
 
 /* 2.6. Ẩn phần tràn khung */
-.lightbox-panel, .hero-card, .showcase-card, .showcase-card__media,
-.split-hero__media, .sidebar-menu, .video-frame, .story-card__media,
-.timeline-media, .region-card__media, .compare-card {
+.lightbox-panel,
+.hero-card,
+.showcase-card,
+.showcase-card__media,
+.split-hero__media,
+.sidebar-menu,
+.video-frame,
+.story-card__media,
+.timeline-media,
+.region-card__media,
+.compare-card {
   overflow: hidden;
 }
 
 /* 2.7. Ảnh/video phủ kín khung & tỷ lệ 4:3 */
-.lightbox-panel img, .hero-card__bg, .showcase-card__media img,
-.split-hero__media img, .story-card__media img, .video-placeholder img,
-.timeline-media img, .region-card__media img, .video-frame video,
-.video-frame iframe, .compare-card img {
+.lightbox-panel img,
+.hero-card__bg,
+.showcase-card__media img,
+.split-hero__media img,
+.story-card__media img,
+.video-placeholder img,
+.timeline-media img,
+.region-card__media img,
+.video-frame video,
+.video-frame iframe,
+.compare-card img {
   object-fit: cover;
 }
-.hero-card__bg, .showcase-card__media img, .split-hero__media img,
-.story-card__media img, .video-placeholder img, .timeline-media img,
-.region-card__media img, .video-frame video, .video-frame iframe {
+.hero-card__bg,
+.showcase-card__media img,
+.split-hero__media img,
+.story-card__media img,
+.video-placeholder img,
+.timeline-media img,
+.region-card__media img,
+.video-frame video,
+.video-frame iframe {
   width: 100%;
   height: 100%;
 }
-.lightbox-panel img, .showcase-card__media, .story-card__media,
-.timeline-media, .region-card__media, .compare-card img {
+.lightbox-panel img,
+.showcase-card__media,
+.story-card__media,
+.timeline-media,
+.region-card__media,
+.compare-card img {
   aspect-ratio: 4 / 3;
 }
 
 /* 2.8. Nhãn in hoa, menu con, icon tròn & lưới 2–4 cột dùng chung */
-.eyebrow, .pager span, .page-menu-bar__label, .highlight-card__badge,
-.showcase-card__tag, .spec-box dt, .sidebar-menu__head,
-.sidebar-menu__footer span, .video-tag, .pull-quote cite, .timeline-era {
+.eyebrow,
+.pager span,
+.page-menu-bar__label,
+.highlight-card__badge,
+.showcase-card__tag,
+.spec-box dt,
+.sidebar-menu__head,
+.sidebar-menu__footer span,
+.video-tag,
+.pull-quote cite,
+.timeline-era {
   font-weight: 700;
   text-transform: uppercase;
 }
-.page-menu-bar, .chapter-menu-bar {
+.page-menu-bar,
+.chapter-menu-bar {
   position: sticky;
   top: var(--header-h);
   z-index: 90;
@@ -169,20 +270,26 @@ p {
   flex-wrap: wrap;
   align-items: center;
 }
-.page-menu-bar__links a, .sidebar-menu__list a, .chapter-menu-bar a {
+.page-menu-bar__links a,
+.sidebar-menu__list a,
+.chapter-menu-bar a {
   transition: 0.2s;
   transition-property: background, color, border-color;
 }
-.brand-mark, .video-play-icon {
+.brand-mark,
+.video-play-icon {
   display: grid;
   place-items: center;
   border-radius: 50%;
 }
-.highlight-grid, .specs-strip {
+.highlight-grid,
+.specs-strip {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
 }
-.notes-grid, .ethnic-cards, .compare-grid {
+.notes-grid,
+.ethnic-cards,
+.compare-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
 }
@@ -394,7 +501,9 @@ p {
   font-weight: 500;
   color: var(--surface);
   white-space: nowrap;
-  transition: color 0.22s var(--ease), background 0.22s var(--ease);
+  transition:
+    color 0.22s var(--ease),
+    background 0.22s var(--ease);
 }
 .subnav-list a::after {
   content: "";
@@ -448,7 +557,7 @@ p {
   opacity: 0.65;
 }
 .breadcrumb-page {
-  color: #4A0F11;
+  color: #4a0f11;
   font-weight: 700;
 }
 .breadcrumb-note {
@@ -573,7 +682,9 @@ p {
   box-shadow: var(--shadow-hover);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.28s var(--ease), transform 0.28s var(--ease);
+  transition:
+    opacity 0.28s var(--ease),
+    transform 0.28s var(--ease);
 }
 .toast.is-visible {
   opacity: 1;
@@ -582,7 +693,9 @@ p {
 .reveal {
   opacity: 0;
   transform: translateY(18px);
-  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+  transition:
+    opacity 0.6s var(--ease),
+    transform 0.6s var(--ease);
 }
 .reveal.is-revealed {
   opacity: 1;
@@ -590,7 +703,7 @@ p {
 }
 
 /* ==========================================================================
-   4. LAYOUT A — SHOWCASE HUB & GALLERY (index.html, phu-kien.html)
+   4. LAYOUT A — SHOWCASE HUB & GALLERY (gioi-thieu.html, phu-kien.html)
    ========================================================================== */
 .hero-card {
   position: relative;
@@ -609,7 +722,12 @@ p {
 .hero-card__scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(95deg, rgba(75, 14, 16, 0.92) 0%, rgba(125, 25, 27, 0.72) 52%, rgba(44, 30, 22, 0.16) 100%);
+  background: linear-gradient(
+    95deg,
+    rgba(75, 14, 16, 0.92) 0%,
+    rgba(125, 25, 27, 0.72) 52%,
+    rgba(44, 30, 22, 0.16) 100%
+  );
 }
 .hero-card__content {
   position: relative;
@@ -618,9 +736,13 @@ p {
   padding: 2.75rem 2.8rem;
 }
 .hero-card__content h1 {
-  font-size: clamp(2.1rem, 4.2vw, 3.25rem); /* cỡ chữ nhỏ lại (cũ: 2.1rem, 4.2vw, 3.25rem) */
-  font-weight: 500;                         /* nét mảnh lại (cũ: kế thừa 700 từ h1) */
-  color: var(--white);                      /* giữ nguyên màu nếu bạn đang dùng .hero-card--light */
+  font-size: clamp(
+    2.1rem,
+    4.2vw,
+    3.25rem
+  ); /* cỡ chữ nhỏ lại (cũ: 2.1rem, 4.2vw, 3.25rem) */
+  font-weight: 500; /* nét mảnh lại (cũ: kế thừa 700 từ h1) */
+  color: var(--white); /* giữ nguyên màu nếu bạn đang dùng .hero-card--light */
   margin-bottom: 0.85rem;
 }
 .hero-card__content p {
@@ -1130,7 +1252,7 @@ p {
    6. LAYOUT C — TIMELINE & PHÂN VÙNG ĐỊA LÝ (lich-su.html, dan-toc.html)
    ========================================================================== */
 .chapter-banner {
-  background: linear-gradient(145deg, #5A1214 0%, #7D191B 58%, #4B0E10 100%);
+  background: linear-gradient(145deg, #5a1214 0%, #7d191b 58%, #4b0e10 100%);
   color: var(--surface);
   text-align: center;
   border: 1.5px solid var(--gold);
@@ -1510,7 +1632,7 @@ p {
     grid-template-columns: 1fr;
   }
 }
-/* Nền dự phòng & chữ đậm cho banner nền sáng ở index.html */
+/* Nền dự phòng & chữ đậm cho banner nền sáng ở gioi-thieu.html */
 .hero-card--light {
   background: var(--surface);
 }
@@ -1530,7 +1652,8 @@ p {
   background: var(--crimson);
   color: var(--white);
 }
-.hero-card__content h1 span {                  /* Chữ "VIỆT" màu vàng */
+.hero-card__content h1 span {
+  /* Chữ "VIỆT" màu vàng */
   color: var(--gold);
 }
 /* Hiện đủ toàn bộ ảnh, không bị cắt */
