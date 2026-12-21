@@ -20,57 +20,57 @@
     <a href="#noi-dung" class="skip-link">Chuyển tới nội dung chính</a>
 
     <!-- HEADER CHUNG NỀN TRẮNG (#FFFFFF) — MENU NGANG 5 MỤC CHÍNH & LOGO VIỀN VÀNG ĐỒNG (#C89D54) -->
-    <header class="site-header">
-      <div class="container header-inner">
+    <header class="dautrang">
+      <div class="container trongdautrang">
         <a
           href="gioi-thieu.html"
-          class="brand"
+          class="thuonghieu"
           aria-label="Về trang Tổng quan Trang phục Việt Nam"
         >
-          <span class="brand-mark" aria-hidden="true">V</span>
+          <span class="huyhieu" aria-hidden="true">V</span>
           <span>
-            <span class="brand-title">Nét Đẹp Việt Nam</span>
-            <span class="brand-sub">Dệt Nên Bản Sắc</span>
+            <span class="tenthuonghieu">Nét Đẹp Việt Nam</span>
+            <span class="phuthuonghieu">Dệt Nên Bản Sắc</span>
           </span>
         </a>
 
         <nav
-          class="primary-nav"
-          id="primary-nav"
-          data-primary-nav
+          class="menuchinh"
+          id="menuchinh"
+          data-menuchinh
           aria-label="Menu ngang chuyển giữa các chuyên mục"
         >
           <a
             href="#van-hoa"
-            data-group-note="Liên kết sang mục Văn hoá — thay href bằng đường dẫn file của mục Văn hoá khi ghép bài nhóm."
+            data-ghichunhom="Liên kết sang mục Văn hoá — thay href bằng đường dẫn file của mục Văn hoá khi ghép bài nhóm."
             >Văn hoá</a
           >
           <a
             href="#am-nhac"
-            data-group-note="Liên kết sang mục Âm nhạc — thay href bằng đường dẫn file của mục Âm nhạc khi ghép bài nhóm."
+            data-ghichunhom="Liên kết sang mục Âm nhạc — thay href bằng đường dẫn file của mục Âm nhạc khi ghép bài nhóm."
             >Âm nhạc</a
           >
           <a
             href="#am-thuc"
-            data-group-note="Liên kết sang mục Ẩm thực — thay href bằng đường dẫn file của mục Ẩm thực khi ghép bài nhóm."
+            data-ghichunhom="Liên kết sang mục Ẩm thực — thay href bằng đường dẫn file của mục Ẩm thực khi ghép bài nhóm."
             >Ẩm thực</a
           >
           <a
             href="#dia-danh"
-            data-group-note="Liên kết sang mục Địa danh — thay href bằng đường dẫn file của mục Địa danh khi ghép bài nhóm."
+            data-ghichunhom="Liên kết sang mục Địa danh — thay href bằng đường dẫn file của mục Địa danh khi ghép bài nhóm."
             >Địa danh</a
           >
-          <a href="gioi-thieu.html" class="is-active" aria-current="page"
+          <a href="gioi-thieu.html" class="dangchon" aria-current="page"
             >Trang phục</a
           >
         </nav>
 
         <button
           type="button"
-          class="nav-toggle"
-          data-nav-toggle
+          class="nutmenu"
+          data-nutmenu
           aria-expanded="false"
-          aria-controls="primary-nav"
+          aria-controls="menuchinh"
           aria-label="Mở menu điều hướng"
         >
           ☰
@@ -78,56 +78,51 @@
       </div>
     </header>
 
-    <!-- KHUNG SUB-NAV ĐỎ SON (#7D191B) + BREADCRUMB VÀNG ĐỒNG (#C89D54) ĐẶT GỌN TRONG CONTAINER -->
-    <div class="container nav-frame">
+    <!-- KHUNG SUB-NAV ĐỎ SON (#7D191B) + BREADCRUMB VÀNG ĐỒNG (#C89D54) -->
+    <div class="container khungdieuhuong">
       <nav
-        class="subnav-box"
-        id="subnav-box"
-        data-subnav-box
-        aria-label="Danh mục 8 trang Trang phục Việt Nam"
+        class="hopmenucon"
+        id="hopmenucon"
+        data-hopmenucon
+        aria-label="Danh mục các trang Trang phục Việt Nam"
       >
-        <div class="subnav-list">
+        <div class="danhsachmenucon">
           <a href="gioi-thieu.html">Tổng quan</a>
           <a href="lich-su.html">Lịch sử & Cổ phục</a>
-          <a href="ao-dai.html" class="is-current" aria-current="page"
-            >Áo Dài</a
-          >
+          <a href="ao-dai.html" class="hientai" aria-current="page">Áo Dài</a>
           <a href="bac-bo.html">Bắc Bộ</a>
           <a href="mien-trung.html">Miền Trung</a>
           <a href="nam-bo.html">Nam Bộ</a>
           <a href="dan-toc.html">Dân tộc thiểu số</a>
           <a href="phu-kien.html">Phụ kiện & Chất liệu</a>
+          <a href="form-trang-phuc.html">Thuê trang phục</a>
         </div>
       </nav>
-      <div class="breadcrumb-bar" aria-label="Đường dẫn trang hiện tại">
-        <div class="breadcrumb-trail">
-          <a href="gioi-thieu.html">Tổng quan</a
-          ><span class="breadcrumb-sep" aria-hidden="true">/</span
-          ><span class="breadcrumb-page">Áo Dài</span>
+      <div class="thanhduongdan" aria-label="Đường dẫn trang hiện tại">
+        <div class="duongdan">
+          <a href="gioi-thieu.html">Tổng quan</a><span class="dauach" aria-hidden="true">/</span><span class="tranghientai">Áo Dài</span>
         </div>
-        <span class="breadcrumb-note"
-          >Biểu tượng quốc phục · Có khung chèn clip</span
-        >
+        <span class="chuthichduongdan">Biểu tượng quốc phục · Có khung chèn clip</span>
       </div>
     </div>
 
     <main id="noi-dung" class="page-main">
       <div class="container">
-        <section class="split-hero-card" id="thong-so">
-          <div class="split-hero__text">
+        <section class="bieubieutach" id="thong-so">
+          <div class="chubieubieu">
             <span class="eyebrow">Biểu tượng quốc phục</span>
             <h1>Áo Dài — Duyên dáng vượt thời gian</h1>
-            <p class="split-hero__lead">
+            <p class="motabieubieu">
               Tà áo dài vừa giữ nét kín đáo Á Đông vừa khéo léo tôn lên đường
               nét mềm mại, trở thành hình ảnh đại diện dễ nhận biết nhất của nét
               đẹp Việt Nam.
             </p>
-            <div class="split-hero__cta">
+            <div class="nutbieubieutach">
               <a href="#clip-ao-dai" class="btn btn--primary">▶ Xem clip</a>
               <a href="#phom-dang" class="btn btn--outline">Xem chi tiết</a>
             </div>
           </div>
-          <div class="split-hero__media">
+          <div class="anhbieubieu">
             <img
               src="../../Images/TrangPhuc/aodai.jpg"
               alt="Áo dài trắng cổ đứng điểm hoa sen"
@@ -135,64 +130,66 @@
           </div>
         </section>
 
-        <dl class="specs-strip">
-          <div class="spec-box">
+        <dl class="daithongso">
+          <div class="othongso">
             <dt>Chất liệu tiêu biểu</dt>
             <dd>Lụa tơ tằm, voan, gấm, đũi mềm</dd>
           </div>
-          <div class="spec-box">
+          <div class="othongso">
             <dt>Màu sắc quen thuộc</dt>
             <dd>Trắng tinh khôi, đỏ son, tím Huế, vàng đồng</dd>
           </div>
-          <div class="spec-box">
+          <div class="othongso">
             <dt>Dịp thường mặc</dt>
             <dd>Lễ Tết, cưới hỏi, học đường, sự kiện trang trọng</dd>
           </div>
-          <div class="spec-box">
+          <div class="othongso">
             <dt>Phụ kiện đi kèm</dt>
             <dd>Nón lá, guốc mộc, quạt giấy, mấn tròn</dd>
           </div>
         </dl>
 
-        <div class="editorial-layout">
-          <aside class="sidebar-menu" aria-label="Menu nội dung trang Áo Dài">
-            <div class="sidebar-menu__head">Menu · Áo Dài</div>
-            <ul class="sidebar-menu__list">
+        <div class="bocultapchi">
+          <aside class="menuben" aria-label="Menu nội dung trang Áo Dài">
+            <div class="dauvenuben">Menu · Áo Dài</div>
+            <ul class="danhsachmenuben">
               <li>
-                <a href="#thong-so" data-section-link>Tổng quan & Thông số</a>
-              </li>
-              <li><a href="#clip-ao-dai" data-section-link>Giới thiệu về Áo Dài</a></li>
-              <li>
-                <a href="#phom-dang" data-section-link>Phom dáng & Cấu trúc</a>
+                <a href="#thong-so" data-linkmuc>Tổng quan & Thông số</a>
               </li>
               <li>
-                <a href="#chat-lieu" data-section-link>Chất liệu & Màu sắc</a>
+                <a href="#clip-ao-dai" data-linkmuc>Giới thiệu về Áo Dài</a>
               </li>
               <li>
-                <a href="#y-nghia" data-section-link>Trong đời sống hôm nay</a>
+                <a href="#phom-dang" data-linkmuc>Phom dáng & Cấu trúc</a>
+              </li>
+              <li>
+                <a href="#chat-lieu" data-linkmuc>Chất liệu & Màu sắc</a>
+              </li>
+              <li>
+                <a href="#y-nghia" data-linkmuc>Trong đời sống hôm nay</a>
               </li>
             </ul>
-            <div class="sidebar-menu__footer">
+            <div class="chanmenuben">
               <span>Chuyển trang nhanh</span>
-              <a href="lich-su.html">← Lịch sử & Cổ phục</a
-              ><a href="bac-bo.html">Bắc Bộ — Tứ thân →</a>
+              <a href="lich-su.html">← Lịch sử & Cổ phục</a>
+              <a href="bac-bo.html">Bắc Bộ — Tứ thân →</a>
             </div>
           </aside>
 
-          <div class="editorial-content">
+          <div class="noidungtapchi">
             <section
-              class="video-panel reveal"
+              class="khungclip hienlen"
               id="clip-ao-dai"
               aria-labelledby="video-title"
             >
-              <div class="video-panel__head">
+              <div class="dauclip">
                 <div>
                   <span class="eyebrow">Tư liệu trình chiếu</span>
                   <h2 id="video-title">Clip giới thiệu tà Áo Dài Việt Nam</h2>
                 </div>
               </div>
 
-              <div class="video-frame">
+              <div class="khungphatclip">
                 <iframe
                   src="https://www.youtube.com/embed/0GGvA32Kzhw"
                   title="Clip giới thiệu Áo Dài Việt Nam"
@@ -210,22 +207,22 @@
                 </iframe>
               </div>
 
-              <div class="video-highlights">
-                <div class="video-chip">
+              <div class="diemclip">
+                <div class="theclip">
                   <strong>01. Chuyển động tà áo</strong>
                   <span
                     >Gợi ý quay cảnh bước đi chậm trong nắng sớm để thấy độ rủ
                     của tơ lụa.</span
                   >
                 </div>
-                <div class="video-chip">
+                <div class="theclip">
                   <strong>02. Kỹ nghệ may đo</strong>
                   <span
                     >Cận cảnh cổ trụ, hàng khuy bấm dọc vai sang sườn và họa
                     tiết thêu sen.</span
                   >
                 </div>
-                <div class="video-chip">
+                <div class="theclip">
                   <strong>03. Dịp lễ &amp; học đường</strong>
                   <span
                     >Khoảnh khắc áo dài trắng sân trường, áo dài gấm đỏ ngày Tết
@@ -235,14 +232,14 @@
               </div>
             </section>
 
-            <article class="story-card reveal" id="phom-dang">
-              <div class="story-card__media">
+            <article class="baiviet hienlen" id="phom-dang">
+              <div class="anhbaiviet">
                 <img
                   src="../../Images/TrangPhuc/tyleaodai.jpg"
                   alt="Đường cong và tỷ lệ cân đối của áo dài"
                 />
               </div>
-              <div class="story-card__body">
+              <div class="noidungbaiviet">
                 <span class="eyebrow">Cấu trúc &amp; đường nét</span>
                 <h2>Tỷ lệ hài hòa giữa kín và mở</h2>
                 <p>
@@ -250,7 +247,7 @@
                   từ ngang hông xuống quá gối, luôn mặc cùng quần ống rộng dài
                   chạm gót.
                 </p>
-                <ul class="story-list">
+                <ul class="danhsachbaiviet">
                   <li>
                     <strong>Cổ áo đứng truyền thống:</strong> Giữ dáng cổ thanh
                     tú, tôn vẻ đoan trang; bản cách tân mở rộng sang cổ tròn, cổ
@@ -268,17 +265,14 @@
               </div>
             </article>
 
-            <article
-              class="story-card story-card--reverse reveal"
-              id="chat-lieu"
-            >
-              <div class="story-card__media">
+            <article class="baiviet baivietdao hienlen" id="chat-lieu">
+              <div class="anhbaiviet">
                 <img
                   src="../../Images/TrangPhuc/vaiaodai.jpg"
                   alt="Sắc lụa mềm mại và họa tiết hoa sen trên áo dài"
                 />
               </div>
-              <div class="story-card__body">
+              <div class="noidungbaiviet">
                 <span class="eyebrow">Chất liệu &amp; họa tiết</span>
                 <h2>Mỗi độ rủ của vải kể một cảm xúc khác nhau</h2>
                 <p>
@@ -295,7 +289,7 @@
               </div>
             </article>
 
-            <aside class="pull-quote reveal">
+            <aside class="trichdan hienlen">
               <blockquote>
                 “Áo dài không chỉ để mặc trong những dịp long trọng, mà còn là
                 cách người Việt giữ lại một dáng vẻ chậm rãi và thanh lịch giữa
@@ -306,12 +300,12 @@
           </div>
         </div>
 
-        <nav class="pager" aria-label="Chuyển trang trước và tiếp theo">
+        <nav class="phantrang" aria-label="Chuyển trang trước và tiếp theo">
           <a href="lich-su.html">
             <span>← Trang trước</span>
             <strong>Lịch sử &amp; Cổ phục</strong>
           </a>
-          <a href="bac-bo.html" class="pager__next">
+          <a href="bac-bo.html" class="trangtiep">
             <span>Trang tiếp theo →</span>
             <strong>Bắc Bộ — Áo Tứ Thân &amp; Yếm đào</strong>
           </a>
@@ -319,9 +313,9 @@
       </div>
     </main>
 
-    <footer class="site-footer">
+    <footer class="chantrang">
       <div class="container">
-        <p class="footer-text">Trang Phục Việt Nam — Dệt Nên Bản Sắc</p>
+        <p class="chuchantrang">Trang Phục Việt Nam — Dệt Nên Bản Sắc</p>
       </div>
     </footer>
 

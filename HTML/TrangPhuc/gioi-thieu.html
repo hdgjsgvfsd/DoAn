@@ -20,57 +20,57 @@
     <a href="#noi-dung" class="skip-link">Chuyển tới nội dung chính</a>
 
     <!-- HEADER CHUNG NỀN TRẮNG (#FFFFFF) — MENU NGANG 5 MỤC CHÍNH & LOGO VIỀN VÀNG ĐỒNG (#C89D54) -->
-    <header class="site-header">
-      <div class="container header-inner">
+    <header class="dautrang">
+      <div class="container trongdautrang">
         <a
           href="gioi-thieu.html"
-          class="brand"
+          class="thuonghieu"
           aria-label="Về trang Tổng quan Trang phục Việt Nam"
         >
-          <span class="brand-mark" aria-hidden="true">V</span>
+          <span class="huyhieu" aria-hidden="true">V</span>
           <span>
-            <span class="brand-title">Nét Đẹp Việt Nam</span>
-            <span class="brand-sub">Dệt Nên Bản Sắc</span>
+            <span class="tenthuonghieu">Nét Đẹp Việt Nam</span>
+            <span class="phuthuonghieu">Dệt Nên Bản Sắc</span>
           </span>
         </a>
 
         <nav
-          class="primary-nav"
-          id="primary-nav"
-          data-primary-nav
+          class="menuchinh"
+          id="menuchinh"
+          data-menuchinh
           aria-label="Menu ngang chuyển giữa các chuyên mục"
         >
           <a
             href="#van-hoa"
-            data-group-note="Liên kết sang mục Văn hoá — thay href bằng đường dẫn file của mục Văn hoá khi ghép bài nhóm."
+            data-ghichunhom="Liên kết sang mục Văn hoá — thay href bằng đường dẫn file của mục Văn hoá khi ghép bài nhóm."
             >Văn hoá</a
           >
           <a
             href="#am-nhac"
-            data-group-note="Liên kết sang mục Âm nhạc — thay href bằng đường dẫn file của mục Âm nhạc khi ghép bài nhóm."
+            data-ghichunhom="Liên kết sang mục Âm nhạc — thay href bằng đường dẫn file của mục Âm nhạc khi ghép bài nhóm."
             >Âm nhạc</a
           >
           <a
             href="#am-thuc"
-            data-group-note="Liên kết sang mục Ẩm thực — thay href bằng đường dẫn file của mục Ẩm thực khi ghép bài nhóm."
+            data-ghichunhom="Liên kết sang mục Ẩm thực — thay href bằng đường dẫn file của mục Ẩm thực khi ghép bài nhóm."
             >Ẩm thực</a
           >
           <a
             href="#dia-danh"
-            data-group-note="Liên kết sang mục Địa danh — thay href bằng đường dẫn file của mục Địa danh khi ghép bài nhóm."
+            data-ghichunhom="Liên kết sang mục Địa danh — thay href bằng đường dẫn file của mục Địa danh khi ghép bài nhóm."
             >Địa danh</a
           >
-          <a href="gioi-thieu.html" class="is-active" aria-current="page"
+          <a href="gioi-thieu.html" class="dangchon" aria-current="page"
             >Trang phục</a
           >
         </nav>
 
         <button
           type="button"
-          class="nav-toggle"
-          data-nav-toggle
+          class="nutmenu"
+          data-nutmenu
           aria-expanded="false"
-          aria-controls="primary-nav"
+          aria-controls="menuchinh"
           aria-label="Mở menu điều hướng"
         >
           ☰
@@ -78,18 +78,16 @@
       </div>
     </header>
 
-    <!-- KHUNG SUB-NAV ĐỎ SON (#7D191B) + BREADCRUMB VÀNG ĐỒNG (#C89D54) ĐẶT GỌN TRONG CONTAINER -->
-    <div class="container nav-frame">
+    <!-- KHUNG SUB-NAV ĐỎ SON (#7D191B) + BREADCRUMB VÀNG ĐỒNG (#C89D54) -->
+    <div class="container khungdieuhuong">
       <nav
-        class="subnav-box"
-        id="subnav-box"
-        data-subnav-box
-        aria-label="Danh mục 8 trang Trang phục Việt Nam"
+        class="hopmenucon"
+        id="hopmenucon"
+        data-hopmenucon
+        aria-label="Danh mục các trang Trang phục Việt Nam"
       >
-        <div class="subnav-list">
-          <a href="gioi-thieu.html" class="is-current" aria-current="page"
-            >Tổng quan</a
-          >
+        <div class="danhsachmenucon">
+          <a href="gioi-thieu.html" class="hientai" aria-current="page">Tổng quan</a>
           <a href="lich-su.html">Lịch sử & Cổ phục</a>
           <a href="ao-dai.html">Áo Dài</a>
           <a href="bac-bo.html">Bắc Bộ</a>
@@ -97,79 +95,81 @@
           <a href="nam-bo.html">Nam Bộ</a>
           <a href="dan-toc.html">Dân tộc thiểu số</a>
           <a href="phu-kien.html">Phụ kiện & Chất liệu</a>
+          <a href="form-trang-phuc.html">Thuê trang phục</a>
         </div>
       </nav>
-      <div class="breadcrumb-bar" aria-label="Đường dẫn trang hiện tại">
-        <div class="breadcrumb-trail">
-          <span class="breadcrumb-page">Tổng quan Trang phục Việt Nam</span>
+      <div class="thanhduongdan" aria-label="Đường dẫn trang hiện tại">
+        <div class="duongdan">
+          <span class="tranghientai">Tổng quan Trang phục Việt Nam</span>
         </div>
-        <span class="breadcrumb-note"
-          >Gồm lịch sử cổ phục, áo dài, 3 miền & dân tộc</span
-        >
+        <span class="chuthichduongdan">Gồm lịch sử cổ phục, áo dài, 3 miền & dân tộc</span>
       </div>
     </div>
 
     <main id="noi-dung" class="page-main">
       <div class="container">
-        <section class="hero-card hero-card--light" id="dau-trang">
+        <section class="bieubieu bieubieusang" id="dau-trang">
           <img
             src="../../Images/TrangPhuc/trang1a.png"
             alt="Trang phục Việt Nam"
-            class="hero-card__bg"
+            class="nenbieubieu"
           />
-          <div class="hero-card__content">
+          <div class="noidungbieubieu">
             <h1>HỒN SẮC<br />TRANG PHỤC <span>VIỆT</span></h1>
             <p>
               Khám phá câu chuyện ngàn năm của dân tộc qua từng lớp áo, sợi chỉ
               thêu từ chốn cung đình xưa đến nếp nhà bình dị.
             </p>
-            <div class="hero-card__actions">
+            <div class="nutbieubieu">
               <a href="#chuyen-muc" class="btn btn--gold">Khám phá ngay ↓</a>
-              <a href="form-trang-phuc.html" class="btn btn--outline-gold">Thuê trang phục</a>
+              <a href="form-trang-phuc.html" class="btn btn--outline-gold"
+                >Thuê trang phục</a
+              >
             </div>
           </div>
         </section>
 
-        <nav class="page-menu-bar" aria-label="Menu mục lục trang Tổng quan">
-          <div class="page-menu-bar__links">
-            <a href="#diem-nhan" data-section-link>Điểm nhấn di sản</a>
-            <a href="#gioi-thieu" data-section-link>Tinh thần trang phục</a>
-            <a href="#chuyen-muc" data-section-link>Các chuyên mục</a>
+        <nav class="thanhmucluc" aria-label="Menu mục lục trang Tổng quan">
+          <span class="nhanmucluc">Trong trang này</span>
+          <div class="linkmucluc">
+            <a href="#diem-nhan" data-linkmuc>Điểm nhấn di sản</a>
+            <a href="#gioi-thieu" data-linkmuc>Tinh thần trang phục</a>
+            <a href="#chuyen-muc" data-linkmuc>Các chuyên mục</a>
           </div>
         </nav>
 
         <section
-          class="highlights-section"
+          class="khuidiemnhan"
           id="diem-nhan"
           aria-label="Điểm nhấn di sản trang phục Việt"
         >
-          <div class="highlight-grid">
-            <article class="highlight-card reveal">
-              <span class="highlight-card__badge">Không gian</span>
+          <div class="luoidiemnhan">
+            <article class="thediemnhan hienlen">
+              <span class="nhandiemnhan">Không gian</span>
               <h3>Ba miền</h3>
               <p>
                 Bắc - Trung - Nam mang dáng áo, độ dày vải và cách phối màu
                 thích ứng riêng với khí hậu từng vùng đất.
               </p>
             </article>
-            <article class="highlight-card reveal">
-              <span class="highlight-card__badge">Chiều sâu</span>
+            <article class="thediemnhan hienlen">
+              <span class="nhandiemnhan">Chiều sâu</span>
               <h3>Ngàn năm</h3>
               <p>
                 Hành trình biến đổi từ áo Giao lĩnh cổ chéo, Tứ thân dân gian
                 đến Ngũ thân, Nhật Bình và Áo dài tân thời.
               </p>
             </article>
-            <article class="highlight-card reveal">
-              <span class="highlight-card__badge">Đa sắc</span>
+            <article class="thediemnhan hienlen">
+              <span class="nhandiemnhan">Đa sắc</span>
               <h3>54 Dân tộc</h3>
               <p>
                 Kho tàng thổ cẩm dệt tay, kỹ thuật nhuộm chàm tự nhiên, vẽ sáp
                 ong và trang sức bạc vùng cao.
               </p>
             </article>
-            <article class="highlight-card reveal">
-              <span class="highlight-card__badge">Tinh xảo</span>
+            <article class="thediemnhan hienlen">
+              <span class="nhandiemnhan">Tinh xảo</span>
               <h3>Thủ công</h3>
               <p>
                 Nét khéo léo kết tinh trong tơ lụa truyền thống, nón lá, nón
@@ -179,8 +179,8 @@
           </div>
         </section>
 
-        <section class="intro-panel reveal" id="gioi-thieu">
-          <div class="intro-panel__rule" aria-hidden="true"></div>
+        <section class="khigioithieu hienlen" id="gioi-thieu">
+          <div class="duongke" aria-hidden="true"></div>
           <span class="eyebrow">Cửa ngõ di sản</span>
           <h2>Mỗi nếp vải là một câu chuyện vùng đất</h2>
           <p>
@@ -191,149 +191,144 @@
           </p>
         </section>
 
-        <section class="hub-section" id="chuyen-muc">
-          <div class="section-heading reveal">
+        <section class="khuchuyenmuc" id="chuyen-muc">
+          <div class="tieudekhu hienlen">
             <span class="eyebrow">Hành trình khám phá</span>
             <h2>Các chuyên mục trang phục nổi bật</h2>
             <p>
-              Đi từ biểu tượng quốc phục, dòng chảy lịch sử, trang phục ba miền cho
-              tới sắc màu dân tộc và tủ phụ kiện thủ công.
+              Đi từ biểu tượng quốc phục, dòng chảy lịch sử, trang phục ba miền
+              cho tới sắc màu dân tộc và tủ phụ kiện thủ công.
             </p>
           </div>
 
-          <div class="card-grid">
+          <div class="luoithe">
             <a
               href="ao-dai.html"
-              class="showcase-card showcase-card--wide showcase-card--featured reveal"
+              class="thetrungbay therong thenoibat hienlen"
             >
-              <div class="showcase-card__media">
+              <div class="anhthe">
                 <img
                   src="../../Images/TrangPhuc/aodai.jpg"
                   alt="Áo dài trắng truyền thống điểm họa tiết hoa sen"
                 />
-                <span class="showcase-card__tag">Nổi bật</span>
+                <span class="nhanthe">Nổi bật</span>
               </div>
-              <div class="showcase-card__body">
+              <div class="noidungthe">
                 <h3>Áo Dài — Biểu tượng vượt thời gian</h3>
                 <p>
                   Hành trình định hình phom dáng thanh lịch từ áo ngũ thân cổ
                   truyền đến biểu tượng quen thuộc trong đời sống hôm nay, kèm
                   khung trình chiếu clip Áo Dài.
                 </p>
-                <span class="showcase-card__more"
-                  >Khám phá ngay →</span
-                >
+                <span class="xemthemthe">Khám phá ngay →</span>
               </div>
             </a>
 
-            <a href="lich-su.html" class="showcase-card reveal">
-              <div class="showcase-card__media">
+            <a href="lich-su.html" class="thetrungbay hienlen">
+              <div class="anhthe">
                 <img
                   src="../../Images/TrangPhuc/lichsu.jpg"
                   alt="Áo ngũ thân lập lĩnh triều Nguyễn"
                 />
-                <span class="showcase-card__tag">Dòng chảy lịch sử</span>
+                <span class="nhanthe">Dòng chảy lịch sử</span>
               </div>
-              <div class="showcase-card__body">
+              <div class="noidungthe">
                 <h3>Lịch sử &amp; Cổ phục</h3>
                 <p>
                   Theo dấu tiến trình từ Giao lĩnh, Tứ thân, Ngũ thân, Nhật Bình
                   tới Áo dài tân thời.
                 </p>
-                <span class="showcase-card__more">Xem trục thời gian →</span>
+                <span class="xemthemthe">Xem trục thời gian →</span>
               </div>
             </a>
 
-            <a href="bac-bo.html" class="showcase-card reveal">
-              <div class="showcase-card__media">
+            <a href="bac-bo.html" class="thetrungbay hienlen">
+              <div class="anhthe">
                 <img
                   src="../../Images/TrangPhuc/bacboaotuthan.png"
                   alt="Áo tứ thân, yếm đào và nón quai thao Bắc Bộ"
                 />
-                <span class="showcase-card__tag">Đồng bằng Bắc Bộ</span>
+                <span class="nhanthe">Đồng bằng Bắc Bộ</span>
               </div>
-              <div class="showcase-card__body">
+              <div class="noidungthe">
                 <h3>Bắc Bộ — Áo Tứ Thân &amp; Yếm đào</h3>
                 <p>
                   Nét duyên mộc mạc của bốn tà áo nâu, dải thắt lưng xanh đỏ và
                   nón quai thao hội làng.
                 </p>
-                <span class="showcase-card__more">Khám phá Bắc Bộ →</span>
+                <span class="xemthemthe">Khám phá Bắc Bộ →</span>
               </div>
             </a>
 
-            <a href="mien-trung.html" class="showcase-card reveal">
-              <div class="showcase-card__media">
+            <a href="mien-trung.html" class="thetrungbay hienlen">
+              <div class="anhthe">
                 <img
                   src="../../Images/TrangPhuc/aonhatbinh.png"
                   alt="Áo Nhật Bình cung đình Huế màu đỏ thêu viền vàng"
                 />
-                <span class="showcase-card__tag">Cố đô Huế</span>
+                <span class="nhanthe">Cố đô Huế</span>
               </div>
-              <div class="showcase-card__body">
+              <div class="noidungthe">
                 <h3>Miền Trung — Vàng son Cung đình</h3>
                 <p>
                   Cổ áo chữ nhật Nhật Bình, dải màu ngũ sắc và kỹ thuật thêu
                   tinh xảo chốn cố đô.
                 </p>
-                <span class="showcase-card__more">Khám phá miền Trung →</span>
+                <span class="xemthemthe">Khám phá miền Trung →</span>
               </div>
             </a>
 
-            <a href="nam-bo.html" class="showcase-card reveal">
-              <div class="showcase-card__media">
+            <a href="nam-bo.html" class="thetrungbay hienlen">
+              <div class="anhthe">
                 <img
                   src="../../Images/TrangPhuc/aobaba.jpg"
                   alt="Áo bà ba và khăn rằn Nam Bộ"
                 />
-                <span class="showcase-card__tag">Sông nước Nam Bộ</span>
+                <span class="nhanthe">Sông nước Nam Bộ</span>
               </div>
-              <div class="showcase-card__body">
+              <div class="noidungthe">
                 <h3>Nam Bộ — Áo Bà Ba &amp; Khăn Rằn</h3>
                 <p>
                   Sự giản dị, thoáng nhẹ và tinh thần phóng khoáng gắn liền với
                   miền sông nước phương Nam.
                 </p>
-                <span class="showcase-card__more">Khám phá Nam Bộ →</span>
+                <span class="xemthemthe">Khám phá Nam Bộ →</span>
               </div>
             </a>
 
-            <a
-              href="dan-toc.html"
-              class="showcase-card showcase-card--wide reveal"
-            >
-              <div class="showcase-card__media">
+            <a href="dan-toc.html" class="thetrungbay therong hienlen">
+              <div class="anhthe">
                 <img
                   src="../../Images/TrangPhuc/dantoc.jpg"
                   alt="Họa tiết thổ cẩm rực rỡ vùng Tây Bắc"
                 />
-                <span class="showcase-card__tag">Vùng cao &amp; Đa sắc</span>
+                <span class="nhanthe">Vùng cao &amp; Đa sắc</span>
               </div>
-              <div class="showcase-card__body">
+              <div class="noidungthe">
                 <h3>Sắc màu Dân tộc thiểu số</h3>
                 <p>
                   Dải màu trải dài từ chàm xanh Việt Bắc, thổ cẩm rực rỡ Tây Bắc
                   đến nét dệt mạnh mẽ vùng Tây Nguyên và Tây Nam Bộ.
                 </p>
-                <span class="showcase-card__more">Xem theo vùng địa lý →</span>
+                <span class="xemthemthe">Xem theo vùng địa lý →</span>
               </div>
             </a>
 
-            <a href="phu-kien.html" class="showcase-card reveal">
-              <div class="showcase-card__media">
+            <a href="phu-kien.html" class="thetrungbay hienlen">
+              <div class="anhthe">
                 <img
                   src="../../Images/TrangPhuc/nonla.jpg"
                   alt="Nón lá truyền thống Việt Nam"
                 />
-                <span class="showcase-card__tag">Nghề thủ công</span>
+                <span class="nhanthe">Nghề thủ công</span>
               </div>
-              <div class="showcase-card__body">
+              <div class="noidungthe">
                 <h3>Phụ kiện &amp; Chất liệu</h3>
                 <p>
                   Nón lá, nón quai thao, guốc mộc, khăn rằn, lụa tơ tằm và vải
                   dệt thổ cẩm thủ công.
                 </p>
-                <span class="showcase-card__more">Khám phá ngay →</span>
+                <span class="xemthemthe">Khám phá ngay →</span>
               </div>
             </a>
           </div>
@@ -341,9 +336,9 @@
       </div>
     </main>
 
-    <footer class="site-footer">
+    <footer class="chantrang">
       <div class="container">
-        <p class="footer-text">Trang Phục Việt Nam — Dệt Nên Bản Sắc</p>
+        <p class="chuchantrang">Trang Phục Việt Nam — Dệt Nên Bản Sắc</p>
       </div>
     </footer>
 
