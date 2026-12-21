@@ -79,7 +79,27 @@
         margin-right: 8px; /* thêm một khoảng bên phải của hình để nó không dính với phần chữ */
         margin-bottom: 4px; /* thêm một khoảng bên dưới của hình để nó không dính với phần chữ */
       }
-
+      #not-login-error {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        height: 12vh;
+        background: red;
+        margin: 8px;
+        opacity: 0;
+      }
+      .animateSlideTop {
+        animation: slideFromTop 0.5s ease-in-out;
+      }
+      @keyframes slideFromTop {
+        from {
+          transform: translateY(-100%);
+        }
+        to {
+          opacity: 1;
+        }
+      }
       .content .content-text {
         height: 100%; /* Làm cho phần chữ chiếm hết phần dư trong div content */
         overflow-wrap: break-word; /*Khi chữ quá dài sẽ tự động xuống hàng*/
@@ -99,13 +119,13 @@
   </head>
   <body>
     <div style="overflow: hidden; min-height: 500px">
+      <div id="not-login-error">XIN HÃY ĐĂNG NHẬP TRƯỚC</div>
       <div class="nav">
         <a>Trang phục</a>
         <a>Ẩm thực</a>
         <a>Địa danh</a>
-        <a>Âm nhạc</a>
-        <a>Lễ hội và phong tục</a>
-
+        <a href="./HTML/AmNhac/gioithieu.html">Âm nhạc</a>
+        <a href="./HTML/PTTQ/gioithieu.html">Lễ hội và phong tục</a>
         <button
           popovertarget="user-menu"
           style="
@@ -216,9 +236,24 @@
     <script type="module">
       import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-auth.js";
       import { LogOut, auth } from "./JavaScript/firebase.js";
-      const testBtn = document.getElementById("test-btn");
       const avatar = document.getElementById("avatar");
       const userMenu = document.getElementById("user-menu");
+      const notLoginError = document.getElementById("not-login-error");
+      const links = document.querySelectorAll(".nav > a");
+      links.forEach((link) => {
+        link.addEventListener("click", (e) => {
+          if (auth.currentUser == null) {
+            e.preventDefault();
+            animateSlideTop(notLoginError);
+            notLoginError.style.opacity = 1;
+          }
+        });
+      });
+      function animateSlideTop(element) {
+        element.classList.remove("animateSlideTop");
+        void element.offsetHeight;
+        element.classList.add("animateSlideTop");
+      }
       function loadUserMenu(isSignedIn) {
         userMenu.replaceChildren();
         if (isSignedIn) {
@@ -250,9 +285,6 @@
         loadUserMenu(user);
       });
       window.addEventListener("load", () => {});
-      testBtn.addEventListener("click", async () => {
-        loadUserMenu(null);
-      });
     </script>
   </body>
 </html>
