@@ -141,7 +141,7 @@
       });
     });
   }
-  // 6. Ghi nhận yêu cầu thuê trang phục (thue-trang-phuc.html)
+  // 6. Ghi nhận yêu cầu thuê trang phục (form-trang-phuc.html)
   const rentalForm = document.getElementById("rentalForm");
   if (rentalForm) {
     const startEl = document.getElementById("startDate");
@@ -156,24 +156,20 @@
 
     rentalForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      if (startEl.value && endEl.value && new Date(endEl.value) < new Date(startEl.value)) {
+
+      const invalidDate =
+        startEl.value && endEl.value && new Date(endEl.value) < new Date(startEl.value);
+
+      if (!rentalForm.checkValidity() || invalidDate) {
         successBox.innerHTML =
-          `<h3>Vui lòng kiểm tra lại ngày thuê</h3>` +
-          `<p>Ngày trả đồ cần từ ngày nhận đồ trở đi.</p>`;
+          "<strong>Chưa gửi được yêu cầu.</strong> Vui lòng kiểm tra lại thông tin đã nhập.";
         successBox.hidden = false;
-        endEl.focus();
+        successBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
         return;
       }
 
-      const name = document.getElementById("fullName").value.trim();
-      const phone = document.getElementById("phone").value.trim();
-      const costume = document.getElementById("costume").value;
-      const size = document.getElementById("size").value;
-      const qty = document.getElementById("quantity").value;
-      const chosenAcc = Array.from(rentalForm.querySelectorAll('input[name="acc"]:checked')).map((c) => c.value);
-
       successBox.innerHTML =
-        "Yêu cầu đăng ký thuê trang phục của bạn đã được ghi nhận. Chúng tôi sẽ chuyển thông tin đến đơn vị cho thuê và liên hệ xác nhận với bạn trong thời gian sớm nhất.";
+        "<strong>Đã gửi yêu cầu.</strong> Yêu cầu đăng ký thuê trang phục của bạn đã được ghi nhận. Chúng tôi sẽ chuyển thông tin đến đơn vị cho thuê và liên hệ xác nhận với bạn trong thời gian sớm nhất.";
       successBox.hidden = false;
       successBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
