@@ -11,7 +11,7 @@
         &larr;
       </button>
       <div class="form-container">
-        <div class="form-title">DANG NHAP</div>
+        <div class="form-title">ĐĂNG NHẬP</div>
         <div
           style="
             background: red;
@@ -29,57 +29,64 @@
             <input type="email" class="text-input" id="Email" />
           </div>
           <div class="section">
-            <label for="MatKhau"> Mat khau </label>
+            <label for="MatKhau"> Mật khẩu </label>
 
             <input type="password" class="text-input" id="MatKhau" />
           </div>
           <div style="display: flex; justify-content: center; margin: 10px">
             <button class="form-btn" type="submit" id="submit-btn">
-              Dang nhap
+              Đăng nhập
             </button>
           </div>
         </form>
       </div>
     </div>
     <script>
+      function goBack() {
+        window.location.href = "../index.html";
+      }
+    </script>
+    <script type="module">
+      import { LogInEmailPass } from "../JavaScript/firebase.js";
       const form = document.getElementById("form");
       const Email = document.getElementById("Email");
       const MatKhau = document.getElementById("MatKhau");
       const ErrorMsg = document.getElementById("login-error");
-      async function GetUser(Email, MatKhau) {
-        try {
-          const usersJson = await fetch("http://localhost:3000/api/GetUsers", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              Email: Email,
-              MatKhau: MatKhau,
-            }),
-          });
-          const users = await usersJson.json();
-          return users;
-        } catch (e) {
-          window.alert(e.message);
-          return null;
+      function validate() {
+        if (Email.value == "") {
+          ErrorMsg.innerText = "Nhập Email";
+          ErrorMsg.style.opacity = "0.8";
+          return false;
         }
+        if (!Email.checkValidity()) {
+          ErrorMsg.innerText = "Không phải định dạng Email";
+          ErrorMsg.style.opacity = "0.8";
+          return false;
+        }
+        if (MatKhau.value == "") {
+          ErrorMsg.innerText = "Nhập Mật Khẩu";
+          ErrorMsg.style.opacity = "0.8";
+          return false;
+        }
+        return true;
       }
-      function goBack() {
-        window.location.href = "../index.html";
-      }
+
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
         ErrorMsg.innerText = "";
         ErrorMsg.style.opacity = "0";
-        const users = await GetUser(Email.value, MatKhau.value);
-        if (users.length == 0 || users == null) {
-          ErrorMsg.innerHTML = "Khong tim thay nguoi dung";
+        if (!validate()) return;
+        const loginRes = await LogInEmailPass(Email.value, MatKhau.value);
+        if (loginRes == "auth/invalid-login-credentials") {
+          ErrorMsg.innerText = "Không tìm thấy tài khoảng";
           ErrorMsg.style.opacity = "0.8";
-          console.log(ErrorMsg);
-          console.log(users);
-        } else {
-          localStorage.setItem("User", JSON.stringify(users[0]));
-          goBack();
+          return;
+        } else if (typeof loginRes == String) {
+          ErrorMsg.innerText = "Lỗi đăng nhập";
+          ErrorMsg.style.opacity = "0.8";
+          return;
         }
+        goBack();
       });
     </script>
   </body>

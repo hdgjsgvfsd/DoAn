@@ -4,8 +4,6 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title></title>
-    <script src="./JavaScript/TrangChuContent.js" defer></script>
-
     <style>
       body {
         background: #fffdd0;
@@ -43,7 +41,31 @@
           /*làm cho việc thay đổi chiều rộng và chiều dài của div content nó mượt*/
           height 0.3s ease;
       }
-
+      #user-menu:popover-open {
+        display: grid;
+        position: fixed;
+        position-anchor: --avatar;
+        position-area: bottom;
+        margin-top: 8px;
+        width: auto;
+        background-color: #25251b;
+      }
+      #user-menu button {
+        color: orange;
+        border-radius: 5px;
+        transition:
+          background 0.3s ease,
+          color 0.3s ease;
+      }
+      #user-menu button:hover {
+        background: black;
+        color: white;
+        opacity: 0.4;
+      }
+      #user-menu :is(a, button) {
+        background-color: #151510;
+        margin: 10px;
+      }
       .content:hover {
         width: 250px;
         height: auto;
@@ -83,8 +105,27 @@
         <a>Địa danh</a>
         <a>Âm nhạc</a>
         <a>Lễ hội và phong tục</a>
-        <a href="./HTML/Login.html">Đăng nhập</a>
-        <a href="./HTML/Register.html">Đăng ký</a>
+
+        <button
+          popovertarget="user-menu"
+          style="
+            background: none;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            anchor-name: --avatar;
+          "
+        >
+          <img
+            id="avatar"
+            src="./Images/defaultAvatar.jpg"
+            style="display: block; width: 50px; border-radius: 12px"
+          />
+        </button>
+        <div id="user-menu" popover="auto">
+          <a href="./HTML/Login.html">Đăng nhập</a>
+          <a href="./HTML/Register.html">Đăng ký</a>
+        </div>
       </div>
       <div>
         <img
@@ -110,9 +151,10 @@
       >
         <marquee>CÙNG TÌM HIỂU VIỆT NAM VỚI CHÚNG MÌNH NHÉ</marquee>
       </div>
+
       <div style="display: flex; justify-content: space-around">
         <div class="content">
-          <img src="./Images/test.png" class="content-img" />
+          <img src="" class="content-img" />
           <div class="content-text">
             <div>
               Lorem ipsum dolor sit amet consectetur adipisicing elit. Corrupti
@@ -123,7 +165,7 @@
           </div>
         </div>
         <div class="content">
-          <img src="./Images/test.png" class="content-img" />
+          <img src="" class="content-img" />
           <div class="content-text">
             <div>
               Lorem ipsum dolor sit amet consectetur adipisicing elit. Corrupti
@@ -134,7 +176,7 @@
           </div>
         </div>
         <div class="content">
-          <img src="./Images/test.png" class="content-img" />
+          <img src="" class="content-img" />
           <div class="content-text">
             <div>
               Lorem ipsum dolor sit amet consectetur adipisicing elit. Corrupti
@@ -156,6 +198,7 @@
             <a href="./HTML/AmNhac/gioithieu.html">Khám phá</a>
           </div>
         </div>
+
         <div class="content">
           <img src="./Images/PTTQ/PTTQ_trang_chu.jpg" class="content-img" />
           <div class="content-text">
@@ -170,10 +213,46 @@
         </div>
       </div>
     </div>
-    <script>
-      function test() {
-        console.log(JSON.parse(localStorage.getItem("User")));
+    <script type="module">
+      import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-auth.js";
+      import { LogOut, auth } from "./JavaScript/firebase.js";
+      const testBtn = document.getElementById("test-btn");
+      const avatar = document.getElementById("avatar");
+      const userMenu = document.getElementById("user-menu");
+      function loadUserMenu(isSignedIn) {
+        userMenu.replaceChildren();
+        if (isSignedIn) {
+          avatar.src = "./Images/defaultAvatar.jpg";
+          const info = document.createElement("a");
+          info.innerText = "Cài đặt tài khoản";
+          info.href = "./HTML/ThongTinNguoiDung.html";
+          userMenu.appendChild(info);
+          const signOut = document.createElement("button");
+          signOut.innerText = "Đăng xuất";
+          signOut.addEventListener("click", async (e) => {
+            e.preventDefault();
+            await LogOut();
+          });
+          userMenu.appendChild(signOut);
+        } else {
+          avatar.src = "./Images/addUser.png";
+          const register = document.createElement("a");
+          register.href = "./HTML/Register.html";
+          register.innerText = "Đăng ký";
+          userMenu.appendChild(register);
+          const login = document.createElement("a");
+          login.href = "./HTML/Login.html";
+          login.innerText = "Đăng nhập";
+          userMenu.appendChild(login);
+        }
       }
+      onAuthStateChanged(auth, async (user) => {
+        loadUserMenu(user);
+      });
+      window.addEventListener("load", () => {});
+      testBtn.addEventListener("click", async () => {
+        loadUserMenu(null);
+      });
     </script>
   </body>
 </html>
