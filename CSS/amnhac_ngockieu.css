@@ -1,0 +1,333 @@
+/* ================= 1. CÀI ĐẶT CHUNG CHO TOÀN BỘ TRANG WEB ================= */
+html {
+    /* Tạo hiệu ứng cuộn trang mượt mà khi bấm vào các nút nhảy mục lục (#bo-day, #mien-bac...) */
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif; /* Phông chữ chính không chân, dễ đọc */
+    background-color: #eaf3ff;      /* Màu nền xanh dương nhạt dịu mắt */
+    color: #1e293b;                 /* Màu chữ mặc định (xám đen đậm) */
+    margin: 0;                      /* Xóa khoảng trống viền mặc định của trình duyệt */
+    padding: 0;
+    line-height: 1.6;               /* Khoảng cách giữa các dòng chữ giúp dễ đọc hơn */
+}
+
+h1 {
+    text-align: center;             /* Căn giữa tiêu đề chính */
+    color: #facc15;                 /* Màu vàng nghệ nổi bật trên nền xanh đậm */
+    font-size: 28px;
+    margin: 10px 0;
+    text-transform: uppercase;      /* Tự động viết hoa toàn bộ chữ */
+}
+
+h2 {
+    text-align: center;
+    color: #0b2447;                 /* Màu xanh navy đậm */
+    font-size: 22px;
+    border-bottom: 2px solid #d4a359; /* Đường gạch chân màu vàng đồng dưới tiêu đề mục */
+    padding-bottom: 8px;
+    margin-bottom: 20px;
+}
+
+h3 {
+    color: #1d4ed8;                 /* Màu xanh dương tươi cho tiêu đề phụ */
+    margin-top: 0;
+}
+
+a {
+    text-decoration: none;          /* Bỏ gạch chân mặc định của thẻ liên kết <a> */
+    color: #1e3a8a;
+    transition: 0.3s;               /* Tạo hiệu ứng chuyển màu mượt trong 0.3 giây */
+}
+
+a:hover {
+    color: #b45309;                 /* Đổi sang màu nâu vàng khi di chuột qua link */
+}
+
+/* ================= 2. HEADER & MENU CHÍNH TRÊN CÙNG ================= */
+.header-chinh {
+    background-color: #0b2447;      /* Nền xanh navy đậm cho thanh đầu trang */
+    border-bottom: 3px solid #d4a359; /* Viền dưới màu vàng đồng tạo điểm nhấn */
+}
+
+.logo-nhom {
+    color: #facc15;                 /* Tên website màu vàng sáng */
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 1px;            /* Giãn khoảng cách giữa các chữ cái */
+}
+
+.menu-tren a {
+    color: white;                   /* Chữ menu màu trắng */
+    font-weight: bold;
+    font-size: 14px;
+    padding: 8px 12px;              /* Tạo vùng đệm xung quanh chữ để dễ bấm */
+    border-radius: 5px;             /* Bo tròn nhẹ 4 góc nút menu */
+}
+
+.menu-tren a:hover {
+    background-color: #19376d;      /* Đổi màu nền nút khi di chuột vào */
+    color: #facc15;
+}
+
+.menu-tren a.dang-chon {
+    /* Đánh dấu mục "ÂM NHẠC" đang được mở trên thanh menu chính */
+    background-color: #1d4ed8;
+    color: #facc15;
+    border: 1px solid #d4a359;
+}
+
+/* ================= 3. THANH MENU NGANG CHUYỂN 8 TRANG CON ================= */
+.thanh-menu-con {
+    background-color: #19376d;      /* Màu xanh đậm vừa phải, phân biệt với Header */
+    padding: 8px 10px;
+    text-align: center;             /* Căn giữa toàn bộ 8 nút trang con */
+    border-bottom: 2px solid #d4a359;
+}
+
+.thanh-menu-con a {
+    color: #e2e8f0;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 6px 12px;
+    margin: 0 3px;
+    border-radius: 15px;            /* Bo tròn dạng viên thuốc (pill button) */
+    display: inline-block;          /* Giúp các nút nằm ngang hàng và nhận padding chuẩn */
+}
+
+.thanh-menu-con a:hover {
+    background-color: #0b2447;
+    color: #facc15;
+}
+
+.thanh-menu-con a.trang-hien-tai {
+    /* Nút của trang hiện tại đang xem sẽ sáng màu vàng đồng */
+    background-color: #d4a359;
+    color: #0b2447;
+}
+
+/* ================= 4. MENU LỌC BÊN TRÁI (DÙNG CHO LAYOUT 2) ================= */
+.menu-trai {
+    background-color: white;
+    border: 1px solid #1d4ed8;
+    border-radius: 8px;
+    overflow: hidden;               /* Cắt gọn góc nhọn của bảng bên trong theo viền bo tròn */
+    box-shadow: 0 2px 8px rgba(11, 36, 71, 0.12); /* Đổ bóng nhẹ tạo chiều sâu */
+}
+
+.menu-trai td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #e2e8f0; /* Đường kẻ phân cách từng dòng menu */
+}
+
+.menu-trai tr:hover td {
+    background-color: #eff6ff;      /* Đổi màu nền dòng khi rê chuột qua */
+}
+
+.tieu-de-menu {
+    background-color: #0b2447;      /* Tiêu đề của hộp menu bên trái */
+    color: #facc15;
+    font-weight: bold;
+    font-size: 15px;
+    text-align: center;
+}
+
+/* ================= 5. DÒNG CHỮ CHẠY CHÀO MỪNG (MARQUEE) ================= */
+.chu-chay {
+    background-color: #dbeafe;
+    color: #0b2447;
+    font-weight: bold;
+    padding: 8px;
+    border-radius: 6px;
+    border-left: 4px solid #1d4ed8; /* Thanh nhấn màu xanh bên trái */
+    margin-bottom: 15px;
+}
+
+/* ================= 6. KHUNG NỘI DUNG CHÍNH & BANNER ================= */
+.khung-noi-dung {
+    background-color: white;        /* Khung trắng chứa toàn bộ nội dung chính */
+    padding: 25px;
+    border-radius: 10px;
+    border-top: 4px solid #1d4ed8;
+    box-shadow: 0 4px 12px rgba(11, 36, 71, 0.12);
+}
+
+.banner-am-nhac {
+    background-color: #0b2447;      /* Khối banner giới thiệu đầu mỗi trang */
+    color: white;
+    padding: 25px;
+    border-radius: 10px;
+    border: 2px solid #d4a359;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.banner-am-nhac p {
+    color: #cbd5e1;
+    font-size: 15px;
+}
+
+/* ================= 7. THẺ TRƯNG BÀY NHẠC CỤ & DI SẢN ================= */
+.the-nhac-cu {
+    background-color: #f8fafc;      /* Nền xám trắng nhẹ cho từng thẻ sản phẩm/nhạc cụ */
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.the-nhac-cu:hover {
+    /* Hiệu ứng nổi bật khi di chuột vào thẻ nhạc cụ */
+    background-color: #eff6ff;
+    border-color: #d4a359;
+    box-shadow: 0 6px 15px rgba(29, 78, 216, 0.18);
+}
+
+.the-nhac-cu img {
+    border-radius: 8px;
+    border: 1px solid #94a3b8;
+    object-fit: cover;              /* Giúp ảnh tự căn đầy khung mà không bị méo hình */
+}
+
+.ten-muc {
+    color: #0b2447;
+    font-size: 17px;
+    font-weight: bold;
+    margin: 10px 0 5px 0;
+}
+
+.mo-ta-ngan {
+    color: #475569;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+audio, video {
+    width: 100%;                    /* Trình phát nhạc/video tự co giãn vừa khít chiều rộng thẻ */
+    margin-top: 6px;
+    border-radius: 6px;
+}
+
+audio {
+    height: 36px;                   /* Chiều cao gọn gàng cho thanh phát nhạc */
+}
+
+/* ================= 8. KHUNG TRÍCH DẪN & SƠ ĐỒ (DÙNG CHO LAYOUT 3) ================= */
+.khung-trich-dan {
+    background-color: #eff6ff;
+    border-left: 5px solid #d4a359; /* Viền dày bên trái kiểu trích dẫn tạp chí */
+    padding: 15px 20px;
+    margin: 15px 0;
+    font-style: italic;             /* Chữ in nghiêng */
+    color: #1e3a8a;
+    border-radius: 0 8px 8px 0;
+}
+
+.so-do-cau-tao {
+    background-color: #0b2447;      /* Hộp tóm tắt kiến thức nền xanh đậm */
+    color: white;
+    padding: 18px;
+    border-radius: 8px;
+    border: 1px solid #d4a359;
+    margin-top: 15px;
+}
+
+.so-do-cau-tao b {
+    color: #facc15;                 /* Tô vàng các từ khóa quan trọng trong hộp tóm tắt */
+}
+
+/* ================= 9. CÁC LOẠI NÚT BẤM (BUTTON) ================= */
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    background-color: #1d4ed8;      /* Nút xanh dương mặc định */
+    font-weight: bold;
+    cursor: pointer;                /* Đổi con trỏ chuột thành hình bàn tay khi rê vào */
+    margin: 4px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #0b2447;
+    color: #facc15;
+}
+
+.nut-vang {
+    background-color: #d4a359;      /* Nút màu vàng đồng nổi bật */
+    color: #0b2447;
+}
+
+.nut-vang:hover {
+    background-color: #facc15;
+    color: #0b2447;
+}
+
+button[type="reset"] {
+    background-color: #64748b;      /* Nút làm mới Form có màu xám trung tính */
+}
+
+button[type="reset"]:hover {
+    background-color: #475569;
+    color: white;
+}
+
+/* ================= 10. FORM NHẬP LIỆU & BẢNG KẾT QUẢ (TRANG 8) ================= */
+form {
+    width: 92%;
+    margin: 15px auto;
+    background-color: #f8fafc;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="number"],
+select {
+    width: 95%;                     /* Ô nhập liệu rộng 95% cột chứa nó */
+    padding: 10px;
+    border: 1px solid #94a3b8;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="number"]:focus {
+    border-color: #1d4ed8;          /* Đổi màu viền xanh khi người dùng bấm chuột vào ô nhập */
+    outline: none;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    margin: 8px 6px;
+    accent-color: #1d4ed8;          /* Tô màu xanh cho dấu tích của radio và checkbox */
+}
+
+#result {
+    /* Khung hiển thị kết quả sau khi bấm nút Gửi dữ liệu */
+    width: 92%;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #eff6ff;
+    border: 1px solid #1d4ed8;
+    border-radius: 10px;
+    line-height: 1.8;
+}
+
+/* ================= 11. CHÂN TRANG (FOOTER) ================= */
+.footer-chinh {
+    background-color: #0b2447;
+    color: white;
+    text-align: center;
+    padding: 18px;
+    border-top: 3px solid #d4a359;
+    margin-top: 20px;
+    font-size: 14px;
+}
