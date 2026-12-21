@@ -1,153 +1,226 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
-<head>
-    <meta charset="UTF-8">
+  <head>
+    <meta charset="UTF-8" />
     <title>Câu lạc bộ Nhạc cụ Dân tộc - Trang 8</title>
-    <link rel="stylesheet" href="../../CSS/amnhac_ngockieu.css">
+    <link rel="stylesheet" href="../../CSS/amnhac_ngockieu.css" />
 
     <!-- KHỐI MÃ JAVASCRIPT KIỂM TRA DỮ LIỆU ĐĂNG KÝ THÀNH VIÊN CLB -->
     <script language="JavaScript">
-        function processData() {
-            // 1. Lấy dữ liệu người dùng nhập từ các ô trong Form
-            var name = document.getElementById("name").value.trim();
-            var email = document.getElementById("email").value.trim();
-            var age = parseInt(document.getElementById("age").value);
-            var instrument = document.getElementById("instrument").value.trim();
+      function processData() {
+        // 1. Lấy dữ liệu người dùng nhập từ các ô trong Form
+        var name = document.getElementById("name").value.trim();
+        var email = document.getElementById("email").value.trim();
+        var age = parseInt(document.getElementById("age").value);
+        var instrument = document.getElementById("instrument").value.trim();
 
-            // Biến lưu thông báo lỗi nếu nhập thiếu hoặc sai quy định
-            var error = "";
+        // Biến lưu thông báo lỗi nếu nhập thiếu hoặc sai quy định
+        var error = "";
 
-            // 2. KIỂM TRA TÍNH HỢP LỆ (VALIDATE)
-            if (name.length < 5) error += "Họ tên phải từ 5 ký tự trở lên.<br>";
-            if (!email.match(/^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/)) error += "Email không hợp lệ.<br>";
-            if (isNaN(age) || age < 18 || age > 60) error += "Tuổi tham gia CLB phải từ 18 đến 60.<br>";
-            if (instrument.length < 2) error += "Vui lòng nhập tên nhạc cụ bạn muốn tìm hiểu.<br>";
+        // 2. KIỂM TRA TÍNH HỢP LỆ (VALIDATE)
+        if (name.length < 5) error += "Họ tên phải từ 5 ký tự trở lên.<br>";
+        if (!email.match(/^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/))
+          error += "Email không hợp lệ.<br>";
+        if (isNaN(age) || age < 18 || age > 60)
+          error += "Tuổi tham gia CLB phải từ 18 đến 60.<br>";
+        if (instrument.length < 2)
+          error += "Vui lòng nhập tên nhạc cụ bạn muốn tìm hiểu.<br>";
 
-            // Nếu có lỗi thì in danh sách lỗi màu đỏ ra khung kết quả và dừng lại
-            if (error !== "") {
-                document.getElementById("result").innerHTML = "<span style='color:red'>" + error + "</span>";
-                return;
-            }
-
-            // 3. PHÂN NHÓM SINH HOẠT THEO ĐỘ TUỔI
-            var group = "";
-            if (age <= 25) group = "Nhóm Sinh viên & Thanh niên";
-            else if (age <= 40) group = "Nhóm Trung niên trẻ";
-            else group = "Nhóm Trung niên";
-
-            // 4. XUẤT PHIẾU XÁC NHẬN ĐĂNG KÝ RA KHUNG BÊN PHẢI (<div id="result">)
-            document.getElementById("result").innerHTML =
-                "<font color='green'><b>&#10004; ĐĂNG KÝ THAM GIA CLB THÀNH CÔNG!</b></font><br>" +
-                "<b>Họ và tên:</b> " + name + "<br>" +
-                "<b>Email nhận lịch:</b> " + email + "<br>" +
-                "<b>Độ tuổi:</b> " + age + " (" + group + ")<br>" +
-                "<b>Nhạc cụ muốn tìm hiểu:</b> <font color='#1d4ed8'><b>" + instrument + "</b></font>";
+        // Nếu có lỗi thì in danh sách lỗi màu đỏ ra khung kết quả và dừng lại
+        if (error !== "") {
+          document.getElementById("result").innerHTML =
+            "<span style='color:red'>" + error + "</span>";
+          return;
         }
+
+        // 3. PHÂN NHÓM SINH HOẠT THEO ĐỘ TUỔI
+        var group = "";
+        if (age <= 25) group = "Nhóm Sinh viên & Thanh niên";
+        else if (age <= 40) group = "Nhóm Trung niên trẻ";
+        else group = "Nhóm Trung niên";
+
+        // 4. XUẤT PHIẾU XÁC NHẬN ĐĂNG KÝ RA KHUNG BÊN PHẢI (<div id="result">)
+        document.getElementById("result").innerHTML =
+          "<font color='green'><b>&#10004; ĐĂNG KÝ THAM GIA CLB THÀNH CÔNG!</b></font><br>" +
+          "<b>Họ và tên:</b> " +
+          name +
+          "<br>" +
+          "<b>Email nhận lịch:</b> " +
+          email +
+          "<br>" +
+          "<b>Độ tuổi:</b> " +
+          age +
+          " (" +
+          group +
+          ")<br>" +
+          "<b>Nhạc cụ muốn tìm hiểu:</b> <font color='#1d4ed8'><b>" +
+          instrument +
+          "</b></font>";
+      }
     </script>
-</head>
-<body>
-
-<table width="1280" align="center" border="0" cellspacing="0" cellpadding="0">
-    <!-- HEADER CHUNG -->
-    <tr class="header-chinh">
+  </head>
+  <body>
+    <table
+      width="1280"
+      align="center"
+      border="0"
+      cellspacing="0"
+      cellpadding="0"
+    >
+      <!-- HEADER CHUNG -->
+      <tr class="header-chinh">
         <td>
-            <table width="100%" border="0" cellspacing="0" cellpadding="14">
-                <tr>
-                    <td width="30%" class="logo-nhom">&#9835; HỒN VIỆT</td>
-                    <td width="70%" align="right" class="menu-tren">
-                        <a href="index.html" target="_blank">TRANG CHỦ</a>
-                        <a href="../van-hoa.html" target="_blank">VĂN HÓA</a>
-                        <a href="amnhactrang1.html" class="dang-chon">ÂM NHẠC</a>
-                        <a href="../am-thuc.html" target="_blank">ẨM THỰC</a>
-                        <a href="../dia-danh.html" target="_blank">ĐỊA DANH</a>
-                        <a href="../trang-phuc.html" target="_blank">TRANG PHỤC</a>
-                    </td>
-                </tr>
-            </table>
+          <table width="100%" border="0" cellspacing="0" cellpadding="14">
+            <tr>
+              <td width="30%" class="logo-nhom">&#9835; HỒN VIỆT</td>
+              <td width="70%" align="right" class="menu-tren">
+                <a href="../../index.html">TRANG CHỦ</a>
+                <a href="../van-hoa.html">VĂN HÓA</a>
+                <a href="amnhactrang1.html" class="dang-chon">ÂM NHẠC</a>
+                <a href="../am-thuc.html">ẨM THỰC</a>
+                <a href="../dia-danh.html">ĐỊA DANH</a>
+                <a href="../trang-phuc.html">TRANG PHỤC</a>
+              </td>
+            </tr>
+          </table>
         </td>
-    </tr>
+      </tr>
 
-    <!-- THANH MENU NGANG 8 TRANG -->
-    <tr>
+      <!-- THANH MENU NGANG 8 TRANG -->
+      <tr>
         <td class="thanh-menu-con">
-            <a href="amnhactrang1.html">1. Tổng quan</a>
-            <a href="amnhactrang2.html">2. Di sản UNESCO</a>
-            <a href="amnhactrang3.html">3. Kho tàng Nhạc cụ</a>
-            <a href="amnhactrang4.html">4. Chi tiết Đàn Bầu</a>
-            <a href="amnhactrang5.html">5. Âm nhạc 3 Miền</a>
-            <a href="amnhactrang6.html">6. Giai điệu Đương đại</a>
-            <a href="amnhactrang7.html">7. Nghệ nhân &amp; Sân khấu</a>
-            <a href="amnhactrang8.html" class="trang-hien-tai">8. CLB Nhạc cụ</a>
+          <a href="amnhactrang1.html">1. Tổng quan</a>
+          <a href="amnhactrang2.html">2. Di sản UNESCO</a>
+          <a href="amnhactrang3.html">3. Kho tàng Nhạc cụ</a>
+          <a href="amnhactrang4.html">4. Chi tiết Đàn Bầu</a>
+          <a href="amnhactrang5.html">5. Âm nhạc 3 Miền</a>
+          <a href="amnhactrang6.html">6. Giai điệu Đương đại</a>
+          <a href="amnhactrang7.html">7. Nghệ nhân &amp; Sân khấu</a>
+          <a href="amnhactrang8.html" class="trang-hien-tai">8. CLB Nhạc cụ</a>
         </td>
-    </tr>
+      </tr>
 
-    <tr><td height="12"></td></tr>
+      <tr>
+        <td height="12"></td>
+      </tr>
 
-    <!-- NỘI DUNG LAYOUT 3: CHIA ĐÔI 2 CỘT SONG SONG (55% TRÁI - 45% PHẢI) -->
-    <tr>
+      <!-- NỘI DUNG LAYOUT 3: CHIA ĐÔI 2 CỘT SONG SONG (55% TRÁI - 45% PHẢI) -->
+      <tr>
         <td>
-            <div class="khung-noi-dung">
-                <div class="banner-am-nhac">
-                    <h1>CÂU LẠC BỘ NHẠC CỤ DÂN TỘC</h1>
-                    <p>Đăng ký trải nghiệm nhạc cụ truyền thống miễn phí và kết nối cộng đồng yêu nhạc Việt</p>
-                </div>
-
-                <table width="100%" border="0" cellspacing="15" cellpadding="0">
-                    <tr valign="top">
-                        <!-- CỘT TRÁI (55%): FORM ĐĂNG KÝ THAM GIA CLB -->
-                        <td width="55%">
-                            <h2>PHIẾU ĐĂNG KÝ TRẢI NGHIỆM</h2>
-                            <!-- Khi bấm Làm mới Form sẽ đưa khung kết quả về trạng thái ban đầu -->
-                            <form id="myForm" onreset="document.getElementById('result').innerHTML = 'Phiếu xác nhận đăng ký thành viên CLB sẽ hiển thị tại đây.';">
-                                <table align="center" cellpadding="8" width="100%">
-                                    <tr>
-                                        <td width="34%"><b>Họ và tên:</b></td>
-                                        <td><input type="text" id="name" placeholder="Nhập họ và tên (từ 5 ký tự)"></td>
-                                    </tr>
-                                    <tr>
-                                        <td><b>Email liên hệ:</b></td>
-                                        <td><input type="email" id="email" placeholder="Nhập email nhận lịch sinh hoạt"></td>
-                                    </tr>
-                                    <tr>
-                                        <td><b>Độ tuổi:</b></td>
-                                        <td><input type="number" id="age" placeholder="Nhập tuổi (18 - 60)"></td>
-                                    </tr>
-                                    <tr>
-                                        <td><b>Nhạc cụ muốn tìm hiểu:</b></td>
-                                        <td><input type="text" id="instrument" placeholder="Nhập tên nhạc cụ"></td>
-                                    </tr>
-                                    <tr>
-                                        <td colspan="2" align="center">
-                                            <button type="button" onclick="processData()">Đăng ký tham gia</button>
-                                            <button type="reset">Làm mới Form</button>
-                                        </td>
-                                    </tr>
-                                </table>
-                            </form>
-                        </td>
-
-                        <!-- CỘT PHẢI (45%): THÔNG TIN SINH HOẠT CLB & PHIẾU XÁC NHẬN -->
-                        <td width="45%">
-                            <h2>LỊCH SINH HOẠT &amp; XÁC NHẬN</h2>
-                            <div class="the-nhac-cu">
-                                <img src="../../images/images_AMNHAC/dan-bau.jpg" width="100%" height="150" alt="CLB Nhạc cụ dân tộc">
-                                <div class="ten-muc">CLB Giao lưu Nhạc cụ Truyền thống</div>
-                                <p class="mo-ta-ngan">Sinh hoạt định kỳ <b>Chủ nhật hàng tuần (8h30 – 11h00)</b> — Hỗ trợ sẵn nhạc cụ thực hành tại chỗ.</p>
-                                <audio controls><source src="../../audio/audio_AMNHAC/dan-bau.mp3" type="audio/mpeg"></audio>
-                            </div>
-
-                            <br>
-                            <!-- Khung nhận thông tin phiếu đăng ký từ JavaScript -->
-                            <div id="result">Phiếu xác nhận đăng ký thành viên CLB sẽ hiển thị tại đây.</div>
-                        </td>
-                    </tr>
-                </table>
+          <div class="khung-noi-dung">
+            <div class="banner-am-nhac">
+              <h1>CÂU LẠC BỘ NHẠC CỤ DÂN TỘC</h1>
+              <p>
+                Đăng ký trải nghiệm nhạc cụ truyền thống miễn phí và kết nối
+                cộng đồng yêu nhạc Việt
+              </p>
             </div>
+
+            <table width="100%" border="0" cellspacing="15" cellpadding="0">
+              <tr valign="top">
+                <!-- CỘT TRÁI (55%): FORM ĐĂNG KÝ THAM GIA CLB -->
+                <td width="55%">
+                  <h2>PHIẾU ĐĂNG KÝ TRẢI NGHIỆM</h2>
+                  <!-- Khi bấm Làm mới Form sẽ đưa khung kết quả về trạng thái ban đầu -->
+                  <form
+                    id="myForm"
+                    onreset="
+                      document.getElementById('result').innerHTML =
+                        'Phiếu xác nhận đăng ký thành viên CLB sẽ hiển thị tại đây.'
+                    "
+                  >
+                    <table align="center" cellpadding="8" width="100%">
+                      <tr>
+                        <td width="34%"><b>Họ và tên:</b></td>
+                        <td>
+                          <input
+                            type="text"
+                            id="name"
+                            placeholder="Nhập họ và tên (từ 5 ký tự)"
+                          />
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><b>Email liên hệ:</b></td>
+                        <td>
+                          <input
+                            type="email"
+                            id="email"
+                            placeholder="Nhập email nhận lịch sinh hoạt"
+                          />
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><b>Độ tuổi:</b></td>
+                        <td>
+                          <input
+                            type="number"
+                            id="age"
+                            placeholder="Nhập tuổi (18 - 60)"
+                          />
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><b>Nhạc cụ muốn tìm hiểu:</b></td>
+                        <td>
+                          <input
+                            type="text"
+                            id="instrument"
+                            placeholder="Nhập tên nhạc cụ"
+                          />
+                        </td>
+                      </tr>
+                      <tr>
+                        <td colspan="2" align="center">
+                          <button type="button" onclick="processData()">
+                            Đăng ký tham gia
+                          </button>
+                          <button type="reset">Làm mới Form</button>
+                        </td>
+                      </tr>
+                    </table>
+                  </form>
+                </td>
+
+                <!-- CỘT PHẢI (45%): THÔNG TIN SINH HOẠT CLB & PHIẾU XÁC NHẬN -->
+                <td width="45%">
+                  <h2>LỊCH SINH HOẠT &amp; XÁC NHẬN</h2>
+                  <div class="the-nhac-cu">
+                    <img
+                      src="../../images/images_AMNHAC/dan-bau.jpg"
+                      width="100%"
+                      height="150"
+                      alt="CLB Nhạc cụ dân tộc"
+                    />
+                    <div class="ten-muc">CLB Giao lưu Nhạc cụ Truyền thống</div>
+                    <p class="mo-ta-ngan">
+                      Sinh hoạt định kỳ
+                      <b>Chủ nhật hàng tuần (8h30 – 11h00)</b> — Hỗ trợ sẵn nhạc
+                      cụ thực hành tại chỗ.
+                    </p>
+                    <audio controls>
+                      <source
+                        src="../../audio/audio_AMNHAC/dan-bau.mp3"
+                        type="audio/mpeg"
+                      />
+                    </audio>
+                  </div>
+
+                  <br />
+                  <!-- Khung nhận thông tin phiếu đăng ký từ JavaScript -->
+                  <div id="result">
+                    Phiếu xác nhận đăng ký thành viên CLB sẽ hiển thị tại đây.
+                  </div>
+                </td>
+              </tr>
+            </table>
+          </div>
         </td>
-    </tr>
+      </tr>
 
-    <tr><td class="footer-chinh"><b>HỒN VIỆT</b> — Chuyên mục Âm nhạc</td></tr>
-</table>
-
-</body>
+      <tr>
+        <td class="footer-chinh"><b>HỒN VIỆT</b> — Chuyên mục Âm nhạc</td>
+      </tr>
+    </table>
+  </body>
 </html>
