@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thuê trang phục — Dệt Nên Bản Sắc</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../Css/TrangPhuc.css">
+</head>
+<body>
+  <a href="#noi-dung" class="skip-link">Chuyển tới nội dung chính</a>
+
+  <!-- HEADER CHUNG -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="gioi-thieu.html" class="brand" aria-label="Về trang Tổng quan Trang phục Việt Nam">
+        <span class="brand-mark" aria-hidden="true">V</span>
+        <span>
+          <span class="brand-title">Nét Đẹp Việt Nam</span>
+          <span class="brand-sub">Dệt Nên Bản Sắc</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" id="primary-nav" data-primary-nav aria-label="Menu ngang chuyển giữa các chuyên mục">
+        <a href="#van-hoa" data-group-note="Liên kết sang mục Văn hoá — thay href bằng đường dẫn file thực tế khi ghép bài nhóm.">Văn hoá</a>
+        <a href="#am-nhac" data-group-note="Liên kết sang mục Âm nhạc — thay href bằng đường dẫn file thực tế khi ghép bài nhóm.">Âm nhạc</a>
+        <a href="#am-thuc" data-group-note="Liên kết sang mục Ẩm thực — thay href bằng đường dẫn file thực tế khi ghép bài nhóm.">Ẩm thực</a>
+        <a href="#dia-danh" data-group-note="Liên kết sang mục Địa danh — thay href bằng đường dẫn file thực tế khi ghép bài nhóm.">Địa danh</a>
+        <a href="gioi-thieu.html" class="is-active" aria-current="page">Trang phục</a>
+      </nav>
+
+      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="Mở menu điều hướng">☰</button>
+    </div>
+  </header>
+
+  <!-- SUB-NAV & BREADCRUMB -->
+  <div class="container nav-frame">
+    <nav class="subnav-box" aria-label="Danh mục các trang Trang phục Việt Nam">
+      <div class="subnav-list">
+        <a href="gioi-thieu.html">Tổng quan</a>
+        <a href="lich-su.html">Lịch sử &amp; Cổ phục</a>
+        <a href="ao-dai.html">Áo Dài</a>
+        <a href="bac-bo.html">Bắc Bộ</a>
+        <a href="mien-trung.html">Miền Trung</a>
+        <a href="nam-bo.html">Nam Bộ</a>
+        <a href="dan-toc.html">Dân tộc thiểu số</a>
+        <a href="phu-kien.html">Phụ kiện &amp; Chất liệu</a>
+        <a href="thue-trang-phuc.html" class="is-current" aria-current="page">Thuê trang phục</a>
+      </div>
+    </nav>
+    <div class="breadcrumb-bar" aria-label="Đường dẫn trang hiện tại">
+      <div class="breadcrumb-trail">
+        <a href="gioi-thieu.html">Tổng quan</a>
+        <span class="breadcrumb-sep" aria-hidden="true">/</span>
+        <span class="breadcrumb-page">Thuê trang phục</span>
+      </div>
+      <span class="breadcrumb-note">Đăng ký thuê y phục truyền thống</span>
+    </div>
+  </div>
+
+  <main id="noi-dung" class="page-main">
+    <div class="container">
+      <section class="chapter-banner">
+        <span class="eyebrow eyebrow--gold">Dịch vụ trải nghiệm</span>
+        <h1>Đăng Ký Thuê Trang Phục</h1>
+        <p>Điền thông tin mẫu trang phục, kích cỡ và ngày thuê dự kiến để giữ lịch thử đồ tại tiệm.</p>
+      </section>
+
+      <section class="rental-card">
+        <form id="rentalForm" class="rental-form">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="fullName">Họ và tên <span class="req">*</span></label>
+              <input type="text" id="fullName" name="fullName" placeholder="Ví dụ: Nguyễn Minh Anh" required>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Số điện thoại <span class="req">*</span></label>
+              <input type="tel" id="phone" name="phone" placeholder="Ví dụ: 0901234567" pattern="[0-9]{9,11}" required>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email liên hệ</label>
+              <input type="email" id="email" name="email" placeholder="ten@email.com">
+            </div>
+
+            <div class="form-group">
+              <label for="costume">Loại trang phục <span class="req">*</span></label>
+              <select id="costume" name="costume" required>
+                <option value="">-- Chọn trang phục --</option>
+                <option value="Áo Dài truyền thống">Áo Dài truyền thống</option>
+                <option value="Áo Tứ Thân & Yếm đào">Áo Tứ Thân &amp; Yếm đào</option>
+                <option value="Áo Nhật Bình cung đình Huế">Áo Nhật Bình cung đình Huế</option>
+                <option value="Áo Ngũ Thân / Áo Tấc">Áo Ngũ Thân / Áo Tấc</option>
+                <option value="Áo Bà Ba & Khăn Rằn">Áo Bà Ba &amp; Khăn Rằn</option>
+                <option value="Trang phục Dân tộc thiểu số">Trang phục Dân tộc thiểu số</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="size">Kích cỡ (Size) <span class="req">*</span></label>
+              <select id="size" name="size" required>
+                <option value="S">Size S</option>
+                <option value="M" selected>Size M</option>
+                <option value="L">Size L</option>
+                <option value="XL">Size XL</option>
+                <option value="XXL">Size XXL</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="quantity">Số lượng <span class="req">*</span></label>
+              <input type="number" id="quantity" name="quantity" min="1" max="20" value="1" required>
+            </div>
+
+            <div class="form-group">
+              <label for="startDate">Ngày nhận đồ <span class="req">*</span></label>
+              <input type="date" id="startDate" name="startDate" required>
+            </div>
+
+            <div class="form-group">
+              <label for="endDate">Ngày trả đồ <span class="req">*</span></label>
+              <input type="date" id="endDate" name="endDate" required>
+            </div>
+
+            <div class="form-group form-group--full">
+              <label>Phụ kiện đi kèm (tùy chọn)</label>
+              <div class="check-row">
+                <label class="check-item"><input type="checkbox" name="acc" value="Nón lá"> Nón lá</label>
+                <label class="check-item"><input type="checkbox" name="acc" value="Nón quai thao"> Nón quai thao</label>
+                <label class="check-item"><input type="checkbox" name="acc" value="Guốc mộc"> Guốc mộc</label>
+                <label class="check-item"><input type="checkbox" name="acc" value="Khăn rằn"> Khăn rằn</label>
+                <label class="check-item"><input type="checkbox" name="acc" value="Mấn tròn"> Mấn tròn</label>
+              </div>
+            </div>
+
+            <div class="form-group form-group--full">
+              <label for="note">Ghi chú thêm</label>
+              <textarea id="note" name="note" rows="3" placeholder="Màu sắc mong muốn, số đo riêng hoặc yêu cầu thử đồ..."></textarea>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn--primary">Gửi yêu cầu thuê</button>
+            <button type="reset" class="btn btn--outline">Nhập lại</button>
+          </div>
+        </form>
+
+        <div id="rentalSuccess" class="rental-success" hidden></div>
+
+        <div id="rentalSuccess" class="rental-success" hidden></div>
+      </section>
+
+      <nav class="pager" aria-label="Chuyển trang">
+        <a href="gioi-thieu.html">
+          <span>← Quay lại</span>
+          <strong>Tổng quan Trang phục</strong>
+        </a>
+        <a href="phu-kien.html" class="pager__next">
+          <span>Xem thêm →</span>
+          <strong>Phụ kiện &amp; Chất liệu</strong>
+        </a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-text">Trang Phục Việt Nam — Dệt Nên Bản Sắc</p>
+    </div>
+  </footer>
+
+  <script src="../../JavaScript/TrangPhuc.js></script>
+</body>
+</html>

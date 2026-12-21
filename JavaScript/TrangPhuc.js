@@ -141,4 +141,42 @@
       });
     });
   }
+  // 6. Ghi nhận yêu cầu thuê trang phục (thue-trang-phuc.html)
+  const rentalForm = document.getElementById("rentalForm");
+  if (rentalForm) {
+    const startEl = document.getElementById("startDate");
+    const endEl = document.getElementById("endDate");
+    const successBox = document.getElementById("rentalSuccess");
+
+    rentalForm.addEventListener("reset", () => {
+      setTimeout(() => {
+        successBox.hidden = true;
+      }, 0);
+    });
+
+    rentalForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (startEl.value && endEl.value && new Date(endEl.value) < new Date(startEl.value)) {
+        successBox.innerHTML =
+          `<h3>Vui lòng kiểm tra lại ngày thuê</h3>` +
+          `<p>Ngày trả đồ cần từ ngày nhận đồ trở đi.</p>`;
+        successBox.hidden = false;
+        endEl.focus();
+        return;
+      }
+
+      const name = document.getElementById("fullName").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const costume = document.getElementById("costume").value;
+      const size = document.getElementById("size").value;
+      const qty = document.getElementById("quantity").value;
+      const chosenAcc = Array.from(rentalForm.querySelectorAll('input[name="acc"]:checked')).map((c) => c.value);
+
+      successBox.innerHTML =
+        "Yêu cầu đăng ký thuê trang phục của bạn đã được ghi nhận. Chúng tôi sẽ chuyển thông tin đến đơn vị cho thuê và liên hệ xác nhận với bạn trong thời gian sớm nhất.";
+      successBox.hidden = false;
+      successBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  }
 })();
+
