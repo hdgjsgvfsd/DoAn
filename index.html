@@ -34,7 +34,8 @@
       .content {
         width: 100px;
         height: 100px;
-        border: 1px solid black;
+        border: 2px solid orange;
+        border-radius: 16px;
         overflow: hidden; /*Giấu những phần bị tràn ra ngoài cái div content*/
         transition:
           width 0.3s ease,
@@ -53,6 +54,7 @@
       #user-menu button {
         color: orange;
         border-radius: 5px;
+
         transition:
           background 0.3s ease,
           color 0.3s ease;
@@ -65,6 +67,22 @@
       #user-menu :is(a, button) {
         background-color: #151510;
         margin: 10px;
+      }
+      #user-menu {
+        border: 2px solid orange;
+        border-radius: 8px;
+      }
+      #avatar-btn {
+        background: none;
+        border: none;
+        padding: 0;
+        cursor: pointer;
+        border: 2px solid orange;
+        border-radius: 14px;
+        anchor-name: --avatar;
+      }
+      #user-menu button {
+        font-size: medium;
       }
       .content:hover {
         width: 250px;
@@ -119,23 +137,14 @@
   </head>
   <body>
     <div style="overflow: hidden; min-height: 500px">
-      <div id="not-login-error">XIN HÃY ĐĂNG NHẬP TRƯỚC</div>
+      <div id="not-login-error" tabindex="-1">XIN HÃY ĐĂNG NHẬP TRƯỚC</div>
       <div class="nav">
         <a>Trang phục</a>
         <a>Ẩm thực</a>
         <a>Địa danh</a>
         <a href="./HTML/AmNhac/gioithieu.html">Âm nhạc</a>
         <a href="./HTML/PTTQ/gioithieu.html">Lễ hội và phong tục</a>
-        <button
-          popovertarget="user-menu"
-          style="
-            background: none;
-            border: none;
-            padding: 0;
-            cursor: pointer;
-            anchor-name: --avatar;
-          "
-        >
+        <button id="avatar-btn" popovertarget="user-menu">
           <img
             id="avatar"
             src="./Images/defaultAvatar.jpg"
@@ -181,7 +190,7 @@
               cum sit dolores deserunt porro reprehenderit vitae quam, dolore
               sint consectetur!
             </div>
-            <a href="./HTML/PTTQ/gioithieu.html">Khám phá</a>
+            <a href="./HTML/PTTQ/gioithieu.html" class="nav-btn">Khám phá</a>
           </div>
         </div>
         <div class="content">
@@ -192,7 +201,7 @@
               ngọt, đắng), nhiều rau xanh, ít lạm dụng dầu mỡ và mang đậm tính
               cộng đồng qua bữa cơm gia đình
             </div>
-            <a href="./HTML/AmThuc/gioithieu.html">Khám phá</a>
+            <a href="./HTML/AmThuc/gioithieu.html" class="nav-btn">Khám phá</a>
           </div>
         </div>
         <div class="content">
@@ -203,7 +212,7 @@
               cum sit dolores deserunt porro reprehenderit vitae quam, dolore
               sint consectetur!
             </div>
-            <a href="./HTML/PTTQ/gioithieu.html">Khám phá</a>
+            <a href="./HTML/PTTQ/gioithieu.html" class="nav-btn">Khám phá</a>
           </div>
         </div>
         <div class="content">
@@ -215,7 +224,7 @@
               đồng các dân tộc, với nhiều loại hình đã được UNESCO ghi danh là
               Di sản văn hóa phi vật thể.
             </div>
-            <a href="./HTML/AmNhac/gioithieu.html">Khám phá</a>
+            <a href="./HTML/AmNhac/gioithieu.html" class="nav-btn">Khám phá</a>
           </div>
         </div>
 
@@ -228,7 +237,7 @@
               lịch sử, nổi bật với tinh thần gắn kết cộng đồng và lòng hiếu
               thảo.
             </div>
-            <a href="./HTML/PTTQ/gioithieu.html">Khám phá</a>
+            <a href="./HTML/PTTQ/gioithieu.html" class="nav-btn">Khám phá</a>
           </div>
         </div>
       </div>
@@ -239,15 +248,21 @@
       const avatar = document.getElementById("avatar");
       const userMenu = document.getElementById("user-menu");
       const notLoginError = document.getElementById("not-login-error");
+      const navBtns = document.querySelectorAll(".nav-btn");
       const links = document.querySelectorAll(".nav > a");
+      function handleCheckNotLoginError(e) {
+        if (auth.currentUser == null) {
+          e.preventDefault();
+          animateSlideTop(notLoginError);
+          notLoginError.style.opacity = 1;
+          notLoginError.focus();
+        }
+      }
+      navBtns.forEach((navBtn) => {
+        navBtn.addEventListener("click", handleCheckNotLoginError);
+      });
       links.forEach((link) => {
-        link.addEventListener("click", (e) => {
-          if (auth.currentUser == null) {
-            e.preventDefault();
-            animateSlideTop(notLoginError);
-            notLoginError.style.opacity = 1;
-          }
-        });
+        link.addEventListener("click", handleCheckNotLoginError);
       });
       function animateSlideTop(element) {
         element.classList.remove("animateSlideTop");
