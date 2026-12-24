@@ -1,235 +1,294 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../../css/DiaDanh.css">
-    <title>Địa danh Miền Bắc </title>  
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../../css/DiaDanh.css" />
+    <title>Địa danh Miền Bắc</title>
+  </head>
+  <body>
+    <!-- HEADER CHUNG CỦA NHÓM 5 THÀNH VIÊN -->
+    <header class="group-header">
+      <div class="container group-header__inner">
+        <a href="gioithieu.html" class="brand-logo">
+          <div class="brand-logo__seal">VIỆT<br />NAM</div>
+          <div class="brand-logo__text">HỒN VIỆT</div>
+        </a>
 
-  <!-- HEADER CHUNG CỦA NHÓM 5 THÀNH VIÊN -->
-  <header class="group-header">
-    <div class="container group-header__inner">
-      <a href="DDtrang1.html" class="brand-logo">
-        <div class="brand-logo__seal">VIỆT<br>NAM</div>
-        <div class="brand-logo__text">HỒN VIỆT</div>
-      </a>
+        <ul class="group-nav">
+          <li><a href="gioithieu.html">TRANG CHỦ</a></li>
+          <li><a href="../VanHoa/gioithieu.html">VĂN HÓA</a></li>
+          <li><a href="../Amhac/gioithieu.html">ÂM NHẠC</a></li>
+          <li><a href="../AmThuc/gioithieu.html">ẨM THỰC</a></li>
+          <li><a href="gioithieu.html" class="active">ĐỊA DANH</a></li>
+          <li><a href="../TrangPhuc/gioithieu.html">TRANG PHỤC</a></li>
+        </ul>
 
-      <ul class="group-nav">
-        <li><a href="DDtrang1.html">TRANG CHỦ</a></li>
-        <li><a href="#">VĂN HÓA</a></li>
-        <li><a href="#">ÂM NHẠC</a></li>
-        <li><a href="#">ẨM THỰC</a></li>
-        <li><a href="DDtrang1.html" class="active">ĐỊA DANH</a></li>
-        <li><a href="#">TRANG PHỤC</a></li>
-      </ul>
+        <div class="header-tools">
+          <div class="global-search">
+            <span>🔍</span>
+            <input
+              type="text"
+              id="globalSearchInput"
+              placeholder="Tìm kiếm địa danh..."
+            />
+          </div>
+          <span class="lang-badge">VN | EN</span>
+        </div>
+      </div>
+    </header>
 
-      <div class="header-tools">
-        <div class="global-search">
+    <!-- THANH ĐIỀU HƯỚNG 8 TRANG PHÂN HỆ ĐỊA DANH -->
+    <nav class="sub-nav" aria-label="Điều hướng chuyên mục Địa danh">
+      <div class="container">
+        <ul class="sub-nav__list">
+          <li><a href="gioithieu.html" class="">01. TỔNG QUAN</a></li>
+          <li><a href="DDtrang2.html" class="active">02. MIỀN BẮC</a></li>
+          <li><a href="DDtrang3.html" class="">03. MIỀN TRUNG</a></li>
+          <li><a href="DDtrang4.html" class="">04. MIỀN NAM</a></li>
+          <li><a href="DDtrang5.html" class="">05. CHI TIẾT ĐỊA DANH</a></li>
+          <li><a href="DDtrang6.html" class="">06. DI SẢN UNESCO</a></li>
+          <li><a href="DDtrang7.html" class="">07. HÀNH TRÌNH</a></li>
+          <li><a href="DDtrang8.html" class="">08. CẨM NANG</a></li>
+          <li><a href="DDtrang9.html" class="">09. LIÊN HỆ</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb-bar">
+      <div class="container">
+        Trang chủ > Địa danh > <strong>Miền Bắc</strong>
+      </div>
+    </div>
+
+    <section class="hero-banner">
+      <div
+        class="hero-banner__bg"
+        style="background-image: url(&quot;Images/3.jpg&quot;)"
+      ></div>
+      <div class="hero-banner__overlay"></div>
+      <div class="container">
+        <div class="hero-banner__content">
+          <h1 class="hero-title">MIỀN BẮC</h1>
+          <p class="hero-subtitle">
+            Kỳ quan thiên nhiên, núi rừng hùng vĩ và chiều sâu di sản ngàn năm
+            văn hiến.
+          </p>
+          <div class="hero-stats">
+            <span><strong>8+</strong> Điểm đến nổi tiếng</span> •
+            <span><strong>3</strong> Di sản UNESCO</span> •
+            <span><strong>4</strong> Vùng địa hình</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main class="container section-block">
+      <div class="filter-tabs">
+        <button class="filter-tab active" data-filter="all">
+          Tất cả địa điểm
+        </button>
+        <button class="filter-tab" data-filter="nui-rung">
+          Núi rừng và Cao nguyên
+        </button>
+        <button class="filter-tab" data-filter="bien-dao">
+          Biển đảo và Vịnh
+        </button>
+        <button class="filter-tab" data-filter="di-tich">
+          Di tích lịch sử
+        </button>
+        <button class="filter-tab" data-filter="song-ho">
+          Sông hồ và Thác nước
+        </button>
+      </div>
+
+      <div class="filter-controls-row">
+        <div class="select-group">
+          <select class="filter-select" data-filter-key="province">
+            <option value="all">Tỉnh thành (Tất cả)</option>
+            <option value="quang-ninh">Quảng Ninh</option>
+            <option value="lao-cai">Lào Cai</option>
+            <option value="ha-giang">Hà Giang</option>
+            <option value="ninh-binh">Ninh Bình</option>
+            <option value="ha-noi">Hà Nội</option>
+          </select>
+          <select class="filter-select" data-filter-key="badge">
+            <option value="all">Danh hiệu (Tất cả)</option>
+            <option value="unesco">Di sản UNESCO</option>
+            <option value="quoc-gia">Di tích Quốc gia</option>
+          </select>
+        </div>
+        <div class="local-search">
           <span>🔍</span>
-          <input type="text" id="globalSearchInput" placeholder="Tìm kiếm địa danh...">
-        </div>
-        <span class="lang-badge">VN | EN</span>
-      </div>
-    </div>
-  </header>
-
-  <!-- THANH ĐIỀU HƯỚNG 8 TRANG PHÂN HỆ ĐỊA DANH -->
-  <nav class="sub-nav" aria-label="Điều hướng chuyên mục Địa danh">
-    <div class="container">
-      <ul class="sub-nav__list">       
-        <li><a href="DDtrang1.html" class="">01. TỔNG QUAN</a></li>
-        <li><a href="DDtrang2.html" class="active">02. MIỀN BẮC</a></li>
-        <li><a href="DDtrang3.html" class="">03. MIỀN TRUNG</a></li>
-        <li><a href="DDtrang4.html" class="">04. MIỀN NAM</a></li>
-        <li><a href="DDtrang5.html" class="">05. CHI TIẾT ĐỊA DANH</a></li>
-        <li><a href="DDtrang6.html" class="">06. DI SẢN UNESCO</a></li>
-        <li><a href="DDtrang7.html" class="">07. HÀNH TRÌNH</a></li>
-        <li><a href="DDtrang8.html" class="">08. CẨM NANG</a></li>
-        <li><a href="DDtrang9.html" class="">09. LIÊN HỆ</a></li>
-      </ul>
-    </div>
-  </nav>
-
-  <!-- BREADCRUMB -->
-  <div class="breadcrumb-bar">
-    <div class="container">Trang chủ > Địa danh > <strong>Miền Bắc</strong></div>
-  </div>
-
-  
-  <section class="hero-banner">
-    <div class="hero-banner__bg" style="background-image: url('Images/3.jpg');"></div>
-    <div class="hero-banner__overlay"></div>
-    <div class="container">
-      <div class="hero-banner__content">
-        <h1 class="hero-title">MIỀN BẮC</h1>
-        <p class="hero-subtitle">Kỳ quan thiên nhiên, núi rừng hùng vĩ và chiều sâu di sản ngàn năm văn hiến.</p>
-        <div class="hero-stats">
-          <span><strong>8+</strong> Điểm đến nổi tiếng</span> •
-          <span><strong>3</strong> Di sản UNESCO</span> •
-          <span><strong>4</strong> Vùng địa hình</span>
+          <input
+            type="text"
+            id="localPlaceSearch"
+            placeholder="Tìm kiếm địa danh miền Bắc..."
+          />
         </div>
       </div>
-    </div>
-  </section>
 
-  <main class="container section-block">
-    <div class="filter-tabs">
-      <button class="filter-tab active" data-filter="all">Tất cả địa điểm</button>
-      <button class="filter-tab" data-filter="nui-rung">Núi rừng và Cao nguyên</button>
-      <button class="filter-tab" data-filter="bien-dao">Biển đảo và Vịnh</button>
-      <button class="filter-tab" data-filter="di-tich">Di tích lịch sử</button>
-      <button class="filter-tab" data-filter="song-ho">Sông hồ và Thác nước</button>
-    </div>
+      <div class="directory-grid-4">
+        <article
+          class="place-card"
+          data-category="bien-dao"
+          data-province="quang-ninh"
+          data-badge="unesco"
+        >
+          <div class="place-card__img">
+            <span class="badge-tag">Di sản UNESCO</span>
+            <img src="../../Images/vinhhalong2.jpg" alt="Vịnh Hạ Long" />
+          </div>
+          <div class="place-card__body">
+            <h3 class="place-card__title">VỊNH HẠ LONG</h3>
+            <div class="place-card__footer">
+              <span>Quảng Ninh</span>
+            </div>
+          </div>
+        </article>
 
-    <div class="filter-controls-row">
-      <div class="select-group">
-        <select class="filter-select" data-filter-key="province">
-          <option value="all">Tỉnh thành (Tất cả)</option>
-          <option value="quang-ninh">Quảng Ninh</option>
-          <option value="lao-cai">Lào Cai</option>
-          <option value="ha-giang">Hà Giang</option>
-          <option value="ninh-binh">Ninh Bình</option>
-          <option value="ha-noi">Hà Nội</option>
-        </select>
-        <select class="filter-select" data-filter-key="badge">
-          <option value="all">Danh hiệu (Tất cả)</option>
-          <option value="unesco">Di sản UNESCO</option>
-          <option value="quoc-gia">Di tích Quốc gia</option>
-        </select>
+        <article
+          class="place-card"
+          data-category="nui-rung"
+          data-province="lao-cai"
+          data-badge="quoc-gia"
+        >
+          <div class="place-card__img">
+            <span class="badge-tag">Núi rừng và Cao nguyên</span>
+            <img src="../../Images/Sapa.png" alt="Sa Pa & Đỉnh Fansipan" />
+          </div>
+          <div class="place-card__body">
+            <h3 class="place-card__title">SA PA và ĐỈNH FANSIPAN</h3>
+            <div class="place-card__footer">
+              <span>Lào Cai</span>
+            </div>
+          </div>
+        </article>
+
+        <article
+          class="place-card"
+          data-category="nui-rung"
+          data-province="ha-giang"
+          data-badge="unesco"
+        >
+          <div class="place-card__img">
+            <span class="badge-tag">Công viên Địa chất</span>
+            <img
+              src="../../Images/caonguyen.jpg"
+              alt="Cao nguyên đá Đồng Văn"
+            />
+          </div>
+          <div class="place-card__body">
+            <h3 class="place-card__title">CAO NGUYÊN ĐÁ ĐỒNG VĂN</h3>
+            <div class="place-card__footer">
+              <span>Hà Giang</span>
+            </div>
+          </div>
+        </article>
+
+        <article
+          class="place-card"
+          data-category="song-ho"
+          data-province="ninh-binh"
+          data-badge="unesco"
+        >
+          <div class="place-card__img">
+            <span class="badge-tag badge-tag--gold">Di sản Thế giới kép</span>
+            <img src="../../Images/trangan.jpg" alt="Quần thể Tràng An" />
+          </div>
+          <div class="place-card__body">
+            <h3 class="place-card__title">QUẦN THỂ TRÀNG AN</h3>
+            <div class="place-card__footer">
+              <span>Ninh Bình</span>
+            </div>
+          </div>
+        </article>
+
+        <article
+          class="place-card"
+          data-category="di-tich"
+          data-province="ha-noi"
+          data-badge="unesco"
+        >
+          <div class="place-card__img">
+            <span class="badge-tag">Di tích lịch sử</span>
+            <img
+              src="../../Images/thanglong.jpg"
+              alt="Hoàng thành Thăng Long"
+            />
+          </div>
+          <div class="place-card__body">
+            <h3 class="place-card__title">HOÀNG THÀNH THĂNG LONG</h3>
+            <div class="place-card__footer">
+              <span>Hà Nội</span>
+            </div>
+          </div>
+        </article>
+
+        <article
+          class="place-card"
+          data-category="song-ho"
+          data-province="cao-bang"
+          data-badge="quoc-gia"
+        >
+          <div class="place-card__img">
+            <span class="badge-tag">Thác nước hùng vĩ</span>
+            <img src="../../Images/thacbangioc.png" alt="Thác Bản Giốc" />
+          </div>
+          <div class="place-card__body">
+            <h3 class="place-card__title">THÁC BẢN GIỐC</h3>
+            <div class="place-card__footer">
+              <span>Cao Bằng</span>
+            </div>
+          </div>
+        </article>
+
+        <article
+          class="place-card"
+          data-category="nui-rung"
+          data-province="yen-bai"
+          data-badge="quoc-gia"
+        >
+          <div class="place-card__img">
+            <span class="badge-tag badge-tag--gold"
+              >Di tích quốc gia đặc biệt</span
+            >
+            <img src="../../Images/mucangchai.jpg" alt="Mù Cang Chải" />
+          </div>
+          <div class="place-card__body">
+            <h3 class="place-card__title">MÙ CANG CHẢI</h3>
+            <div class="place-card__footer">
+              <span>Yên Bái</span>
+            </div>
+          </div>
+        </article>
+
+        <article
+          class="place-card"
+          data-category="song-ho"
+          data-province="bac-kan"
+          data-badge="quoc-gia"
+        >
+          <div class="place-card__img">
+            <span class="badge-tag">Hồ nước tự nhiên</span>
+            <img src="../../Images/hobabe.jpg" Hồ Ba Bể />
+          </div>
+          <div class="place-card__body">
+            <h3 class="place-card__title">HỒ BA BỂ</h3>
+            <div class="place-card__footer">
+              <span>Bắc Kạn</span>
+            </div>
+          </div>
+        </article>
       </div>
-      <div class="local-search">
-        <span>🔍</span>
-        <input type="text" id="localPlaceSearch" placeholder="Tìm kiếm địa danh miền Bắc...">
-      </div>
-    </div>
+    </main>
 
-    <div class="directory-grid-4">
-      <article class="place-card" data-category="bien-dao" data-province="quang-ninh" data-badge="unesco">
-        <div class="place-card__img">
-          <span class="badge-tag">Di sản UNESCO</span>
-          <img src="../../Images/vinhhalong2.jpg" alt="Vịnh Hạ Long">
-        </div>
-        <div class="place-card__body">
-          <h3 class="place-card__title">VỊNH HẠ LONG</h3>
-          <div class="place-card__footer">
-            <span>Quảng Ninh</span>
-            
-          </div>
-        </div>
-      </article>
+    <!-- FOOTER CHUNG -->
+    <footer class="site-footer">
+      <div class="container">Những nét Đẹp Việt Nam — Chuyên mục Địa danh</div>
+    </footer>
 
-      <article class="place-card" data-category="nui-rung" data-province="lao-cai" data-badge="quoc-gia">
-        <div class="place-card__img">
-          <span class="badge-tag">Núi rừng và Cao nguyên</span>
-          <img src="../../Images/Sapa.png" alt="Sa Pa & Đỉnh Fansipan">
-        </div>
-        <div class="place-card__body">
-          <h3 class="place-card__title">SA PA và ĐỈNH FANSIPAN</h3>
-          <div class="place-card__footer">
-            <span>Lào Cai</span>
-            
-          </div>
-        </div>
-      </article>
-
-      <article class="place-card" data-category="nui-rung" data-province="ha-giang" data-badge="unesco">
-        <div class="place-card__img">
-          <span class="badge-tag">Công viên Địa chất</span>
-          <img src="../../Images/caonguyen.jpg" alt="Cao nguyên đá Đồng Văn">
-        </div>
-        <div class="place-card__body">
-          <h3 class="place-card__title">CAO NGUYÊN ĐÁ ĐỒNG VĂN</h3>
-          <div class="place-card__footer">
-            <span>Hà Giang</span>
-           
-          </div>
-        </div>
-      </article>
-
-      <article class="place-card" data-category="song-ho" data-province="ninh-binh" data-badge="unesco">
-        <div class="place-card__img">
-          <span class="badge-tag badge-tag--gold">Di sản Thế giới kép</span>
-          <img src="../../Images/trangan.jpg" alt="Quần thể Tràng An">
-        </div>
-        <div class="place-card__body">
-          <h3 class="place-card__title">QUẦN THỂ TRÀNG AN</h3>
-          <div class="place-card__footer">
-            <span>Ninh Bình</span>
-            
-          </div>
-        </div>
-      </article>
-
-      <article class="place-card" data-category="di-tich" data-province="ha-noi" data-badge="unesco">
-        <div class="place-card__img">
-          <span class="badge-tag">Di tích lịch sử</span>
-          <img src="../../Images/thanglong.jpg" alt="Hoàng thành Thăng Long">
-        </div>
-        <div class="place-card__body">
-          <h3 class="place-card__title">HOÀNG THÀNH THĂNG LONG</h3>
-          <div class="place-card__footer">
-            <span>Hà Nội</span>
-            
-          </div>
-        </div>
-      </article>
-
-      <article class="place-card" data-category="song-ho" data-province="cao-bang" data-badge="quoc-gia">
-        <div class="place-card__img">
-          <span class="badge-tag">Thác nước hùng vĩ</span>
-          <img src="../../Images/thacbangioc.png" alt="Thác Bản Giốc">
-        </div>
-        <div class="place-card__body">
-          <h3 class="place-card__title">THÁC BẢN GIỐC</h3>
-          <div class="place-card__footer">
-            <span>Cao Bằng</span>
-            
-          </div>
-        </div>
-      </article>
-
-      <article class="place-card" data-category="nui-rung" data-province="yen-bai" data-badge="quoc-gia">
-        <div class="place-card__img">
-          <span class="badge-tag badge-tag--gold">Di tích quốc gia đặc biệt</span>
-          <img src="../../Images/mucangchai.jpg" alt="Mù Cang Chải">
-        </div>
-        <div class="place-card__body">
-          <h3 class="place-card__title">MÙ CANG CHẢI</h3>
-          <div class="place-card__footer">
-            <span>Yên Bái</span>
-            
-          </div>
-        </div>
-      </article>
-
-      <article class="place-card" data-category="song-ho" data-province="bac-kan" data-badge="quoc-gia">
-        <div class="place-card__img">
-          <span class="badge-tag">Hồ nước tự nhiên</span>
-          <img src="../../Images/hobabe.jpg"Hồ Ba Bể>
-        </div>
-        <div class="place-card__body">
-          <h3 class="place-card__title">HỒ BA BỂ</h3>
-          <div class="place-card__footer">
-            <span>Bắc Kạn</span>
-            
-          </div>
-        </div>
-      </article>
-    </div>
-
-    
-  </main>
-
-
-  <!-- FOOTER CHUNG -->
-  <footer class="site-footer">
-    <div class="container">
-      Những nét Đẹp Việt Nam — Chuyên mục Địa danh 
-    </div>
-  </footer>
-
-  <script src="../../JavaScript/DiaDanh.js"></script>
-</body>
+    <script src="../../JavaScript/DiaDanh.js"></script>
+  </body>
 </html>
