@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../../css/DiaDanh.css" />
+    <title>Hành trình 4 Mùa Sắc Cảnh </title>
+  </head>
+  <body>
+    <!-- HEADER CHUNG CỦA NHÓM 5 THÀNH VIÊN -->
+    <header class="group-header">
+      <div class="container group-header__inner">
+        <a href="DDtrang1.html" class="brand-logo">
+          <div class="brand-logo__seal">VIỆT<br />NAM</div>
+          <div class="brand-logo__text">HỒN VIỆT</div>
+        </a>
+
+        <ul class="group-nav">
+          <li><a href="DDtrang1.html">TRANG CHỦ</a></li>
+          <li><a href="#">VĂN HÓA</a></li>
+          <li><a href="#">ÂM NHẠC</a></li>
+          <li><a href="#">ẨM THỰC</a></li>
+          <li><a href="DDtrang1.html" class="active">ĐỊA DANH</a></li>
+          <li><a href="#">TRANG PHỤC</a></li>
+        </ul>
+
+        <div class="header-tools">
+          <div class="global-search">
+            <span>🔍</span>
+            <input
+              type="text"
+              id="globalSearchInput"
+              placeholder="Tìm kiếm địa danh..."
+            />
+          </div>
+          <span class="lang-badge">VN | EN</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- THANH ĐIỀU HƯỚNG 8 TRANG PHÂN HỆ ĐỊA DANH -->
+    <nav class="sub-nav" aria-label="Điều hướng chuyên mục Địa danh">
+      <div class="container">
+        <ul class="sub-nav__list">
+          <li><a href="DDtrang1.html" class="">01. TỔNG QUAN</a></li>
+          <li><a href="DDtrang2.html" class="">02. MIỀN BẮC</a></li>
+          <li><a href="DDtrang3.html" class="">03. MIỀN TRUNG</a></li>
+          <li><a href="DDtrang4.html" class="">04. MIỀN NAM</a></li>
+          <li><a href="DDtrang5.html" class="">05. CHI TIẾT ĐỊA DANH</a></li>
+          <li><a href="DDtrang6.html" class="">06. DI SẢN UNESCO</a></li>
+          <li><a href="DDtrang7.html" class="active">07. HÀNH TRÌNH</a></li>
+          <li><a href="DDtrang8.html" class="">08. CẨM NANG</a></li>
+          <li><a href="DDtrang9.html" class="">09. LIÊN HỆ</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb-bar">
+      <div class="container">
+        Trang chủ > Địa danh > <strong>Hành trình 4 Mùa Sắc Cảnh</strong>
+      </div>
+    </div>
+
+    <section class="hero-banner hero-banner--center">
+      <div
+        class="hero-banner__bg"
+        style="background-image: url('Images/8.jpg')"
+      ></div>
+      <div class="hero-banner__overlay"></div>
+      <div class="container">
+        <div class="hero-banner__content">
+          <h1 class="hero-title">HÀNH TRÌNH 4 MÙA SẮC CẢNH</h1>
+          <p class="hero-subtitle">
+            Khám phá vẻ đẹp chuyển mình của thiên nhiên kỳ vĩ xuyên Việt qua
+            Xuân - Hạ - Thu - Đông.
+          </p>
+          <div class="hero-stats">
+            <span class="hero-stat-pill"
+              >Khám phá 4 mùa di sản • 12 Điểm đến đặc trưng</span
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main class="container editorial-grid">
+      <!-- CỘT TRÁI: CHỌN 4 MÙA -->
+      <aside class="sticky-sidebar">
+        <div class="sidebar-card">
+          <h3>🌸 CHỌN MÙA KHÁM PHÁ</h3>
+          <div class="toc-list">
+            <button type="button" class="toc-btn active" data-season-btn="xuan">
+              01. Mùa Xuân — Sắc Hoa và Lễ Hội
+            </button>
+            <button type="button" class="toc-btn" data-season-btn="ha">
+              02. Mùa Hạ — Biển Xanh và Nước Đổ
+            </button>
+            <button type="button" class="toc-btn" data-season-btn="thu">
+              03. Mùa Thu — Mùa Vàng và Nước Nổi
+            </button>
+            <button type="button" class="toc-btn" data-season-btn="dong">
+              04. Mùa Đông — Săn Mây và Hoa Đá
+            </button>
+          </div>
+        </div>
+
+        <!-- HỘP THÔNG TIN THEO MÙA -->
+        <div class="sidebar-card" data-season-info="xuan">
+          <h3>🌤 THÔNG TIN MÙA XUÂN</h3>
+          <ul class="fact-list">
+            <li><strong>Thời gian:</strong> Tháng 1 - Tháng 3</li>
+            <li><strong>Khí hậu:</strong> Ấm áp, mưa xuân nhẹ</li>
+            <li>
+              <strong>Trải nghiệm:</strong> Ngắm hoa mận, hoa ban, trẩy hội đầu
+              xuân
+            </li>
+          </ul>
+        </div>
+
+        <div class="sidebar-card" data-season-info="ha" style="display: none">
+          <h3>☀️ THÔNG TIN MÙA HẠ</h3>
+          <ul class="fact-list">
+            <li><strong>Thời gian:</strong> Tháng 5 - Tháng 8</li>
+            <li><strong>Khí hậu:</strong> Nắng rực rỡ, biển xanh êm sóng</li>
+            <li>
+              <strong>Trải nghiệm:</strong> Ngắm ruộng bậc thang mùa nước đổ, du
+              lịch biển đảo
+            </li>
+          </ul>
+        </div>
+
+        <div class="sidebar-card" data-season-info="thu" style="display: none">
+          <h3>🍂 THÔNG TIN MÙA THU</h3>
+          <ul class="fact-list">
+            <li><strong>Thời gian:</strong> Tháng 9 - Tháng 11</li>
+            <li><strong>Khí hậu:</strong> Mát mẻ, trời trong nắng vàng</li>
+            <li>
+              <strong>Trải nghiệm:</strong> Săn mùa lúa chín Tây Bắc, khám phá
+              mùa nước nổi miền Tây
+            </li>
+          </ul>
+        </div>
+
+        <div class="sidebar-card" data-season-info="dong" style="display: none">
+          <h3>❄️ THÔNG TIN MÙA ĐÔNG</h3>
+          <ul class="fact-list">
+            <li><strong>Thời gian:</strong> Tháng 12 - Tháng 2</li>
+            <li>
+              <strong>Khí hậu:</strong> Se lạnh vùng cao, biển mây bồng bềnh
+            </li>
+            <li>
+              <strong>Trải nghiệm:</strong> Săn mây đại ngàn, ngắm hoa tam giác
+              mạch
+            </li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- CỘT PHẢI: NỘI DUNG TỪNG MÙA -->
+      <div class="editorial-main">
+        <!-- PANEL 1: MÙA XUÂN -->
+        <div class="season-panel active" data-season-panel="xuan">
+          <section class="editorial-section">
+            <h2>TIÊU ĐIỂM MÙA XUÂN: SẮC HOA TÂY BẮC và DI SẢN TRÀNG AN</h2>
+
+            <article class="route-card">
+              <div>
+                <h3>Cao nguyên Mộc Châu (Sơn La)</h3>
+                <p>
+                  Mùa hoa mận, hoa đào nở trắng rừng Tây Bắc, thung lũng phủ
+                  sương sớm và những bản làng bình yên.
+                </p>
+              </div>
+              <img
+                src="../../Images/mocchau.jpg"
+                alt="Mộc Châu mùa xuân"
+              />
+            </article>
+
+            <article class="route-card">
+              <div>
+                <h3>Núi rừng Điện Biên</h3>
+                <p>
+                  Sắc trắng tinh khôi của hoa ban ngập tràn khắp triền núi Tây
+                  Bắc, hòa quyện cùng lễ hội truyền thống đặc sắc.
+                </p>
+              </div>
+              <img
+                src="../../Images/hoaban.jpg"
+                alt="Hoa ban Điện Biên"
+              />
+            </article>
+
+            <article class="route-card">
+              <div>
+                <h3>Quần thể Tràng An (Ninh Bình)</h3>
+                <p>
+                  Du xuân vãn cảnh, chèo thuyền qua các hang động karst kỳ vĩ và
+                  quần thể đền đài cổ kính giữa làn nước biếc.
+                </p>
+              </div>
+              <img
+                src="../../Images/tranggan.jpg"
+                alt="Tràng An mùa xuân"
+              />
+            </article>
+          </section>
+        </div>
+
+        <!-- PANEL 2: MÙA HẠ -->
+        <div class="season-panel" data-season-panel="ha">
+          <section class="editorial-section">
+            <h2>TIÊU ĐIỂM MÙA HẠ: BIỂN XANH ĐẢO NGỌC và MÙA NƯỚC ĐỔ</h2>
+
+            <article class="route-card">
+              <div>
+                <h3>Mù Cang Chải Mùa Nước Đổ (Yên Bái)</h3>
+                <p>
+                  Những thửa ruộng bậc thang loang loáng nước phản chiếu mây
+                  trời như những tấm gương khổng lồ giữa đại ngàn.
+                </p>
+              </div>
+              <img
+                src="../../Images/mucangchaynuocdo.jpg"
+                alt="Mù Cang Chải mùa nước đổ"
+              />
+            </article>
+
+            <article class="route-card">
+              <div>
+                <h3>Đảo Lý Sơn (Quảng Ngãi)</h3>
+                <p>
+                  Làn nước biển trong vắt nhìn thấu đáy, vách đá núi lửa triệu
+                  năm kỳ vĩ và dấu ấn văn hóa đội Hoàng Sa.
+                </p>
+              </div>
+              <img
+                src="../../Images/daolyson.jpg"
+                alt="Đảo Lý Sơn"
+              />
+            </article>
+
+            <article class="route-card">
+              <div>
+                <h3>Đảo Ngọc Phú Quốc (Kiên Giang)</h3>
+                <p>
+                  Bãi cát trắng mịn màng, rừng nguyên sinh xanh thẳm và hoàng
+                  hôn rực rỡ trên vùng biển Tây Nam.
+                </p>
+              </div>
+              <img
+                src="../../Images/phuquocmuahe.jpg"
+                alt="Phú Quốc mùa hè"
+              />
+            </article>
+          </section>
+        </div>
+
+        <!-- PANEL 3: MÙA THU -->
+        <div class="season-panel" data-season-panel="thu">
+          <section class="editorial-section">
+            <h2>TIÊU ĐIỂM MÙA THU: MÙA VÀNG LÚA CHÍN và MÙA NƯỚC NỔI</h2>
+
+            <article class="route-card">
+              <div>
+                <h3>Ruộng bậc thang Hoàng Su Phì (Hà Giang)</h3>
+                <p>
+                  Sắc vàng óng ả trải dài bất tận trên các sườn núi cao, tỏa
+                  hương lúa mới quyện trong làn gió thu se mát.
+                </p>
+              </div>
+              <img
+                src="../../Images/hoangsuphi.jpg"
+                alt="Hoàng Su Phì mùa lúa chín"
+              />
+            </article>
+
+            <article class="route-card">
+              <div>
+                <h3>Rừng tràm Trà Sư (An Giang)</h3>
+                <p>
+                  Mùa nước nổi phủ kín thảm bèo xanh mướt trên mặt nước, nơi trú
+                  ngụ của hàng trăm loài chim quý miền Tây.
+                </p>
+              </div>
+              <img
+                src="../../Images/rungtramtrasu.jpg"
+                alt="Rừng tràm Trà Sư"
+              />
+            </article>
+
+            <article class="route-card">
+              <div>
+                <h3>Cố đô Huế Mùa Thu</h3>
+                <p>
+                  Không gian trầm mặc, dịu dàng bên dòng sông Hương và những
+                  lăng tẩm rợp bóng cây cổ thụ.
+                </p>
+              </div>
+              <img
+                src="../../Images/huemuathu.jpg"
+                alt="Huế mùa thu"
+              />
+            </article>
+          </section>
+        </div>
+
+        <!-- PANEL 4: MÙA ĐÔNG -->
+        <div class="season-panel" data-season-panel="dong">
+          <section class="editorial-section">
+            <h2>
+              TIÊU ĐIỂM MÙA ĐÔNG: SĂN MÂY ĐẠI NGÀN và HOA TAM GIÁC MẠCH
+            </h2>
+
+            <article class="route-card">
+              <div>
+                <h3>Thiên đường mây Tà Xùa (Sơn La)</h3>
+                <p>
+                  Biển mây trắng bồng bềnh cuồn cuộn trôi qua sống lưng khủng
+                  long mỗi buổi sớm mai vùng cao Tây Bắc.
+                </p>
+              </div>
+              <img
+                src="../../Images/sanmay.jpg"
+                alt="Săn mây Tà Xùa"
+              />
+            </article>
+
+            <article class="route-card">
+              <div>
+                <h3>Cao nguyên đá Đồng Văn (Hà Giang)</h3>
+                <p>
+                  Những thảm hoa tam giác mạch hồng tím nở rộ trên nền đá tai
+                  mèo xám hùng vĩ nơi địa đầu Tổ quốc.
+                </p>
+              </div>
+              <img
+                src="../../Images/hoatamgiacmach.jpeg"
+                alt="Đồng Văn mùa đông"
+              />
+            </article>
+
+            <article class="route-card">
+              <div>
+                <h3>Cao nguyên Đà Lạt (Lâm Đồng)</h3>
+                <p>
+                  Mùa hoa dã quỳ vàng rực bên sườn đồi và những rừng thông bảng
+                  lảng sương mù trong tiết trời se lạnh.
+                </p>
+              </div>
+              <img
+                src="../../Images/hoadaquy.jpg"
+                alt="Đà Lạt mùa đông"
+              />
+            </article>
+          </section>
+        </div>
+
+        <!-- KHỐI CHUYỂN NHANH 4 MÙA Ở CUỐI TRANG -->
+        <section class="editorial-section">
+          <h2>CHUYỂN NHANH CÁC MÙA TRONG NĂM</h2>
+          <div class="cards-row-3">
+            <div class="info-mini-card" data-jump-season="ha">
+              <h4>☀️ Mùa Hạ: Mù Cang Chải và Lý Sơn</h4>
+              <p>Nước đổ Tây Bắc và Đảo ngọc biển xanh • Tháng 5 - 8</p>
+            </div>
+            <div class="info-mini-card" data-jump-season="thu">
+              <h4>🍂 Mùa Thu: Hoàng Su Phì và Trà Sư</h4>
+              <p>Lúa chín vàng rực và Rừng tràm nước nổi • Tháng 9 - 11</p>
+            </div>
+            <div class="info-mini-card" data-jump-season="dong">
+              <h4>❄️ Mùa Đông: Tà Xùa và Hà Giang</h4>
+              <p>Săn mây đại ngàn và Hoa tam giác mạch • Tháng 12 - 2</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- FOOTER CHUNG -->
+    <footer class="site-footer">
+      <div class="container">
+        Những nét Đẹp Việt Nam — Chuyên mục Địa danh 
+      </div>
+    </footer>
+
+    <script src="../../JavaScript/DiaDanh.js"></script>
+  </body>
+</html>
