@@ -1,0 +1,305 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title></title>
+    <style>
+      body {
+        background: #fffdd0;
+        font-family: Arial, sans-serif;
+        min-height: 800px;
+      }
+      .nav a:hover {
+        background-color: #d32f2f; /* red */
+        color: #fff8e7; /* cream */
+      }
+
+      .nav a {
+        color: #f9a825; /* yellow */
+        text-decoration: none;
+        font-weight: 500;
+        padding: 0.5rem 1rem;
+        border-radius: 16px;
+        transition: all 0.3s ease;
+      }
+      .nav {
+        background-color: #2b2b20; /* cream */
+        padding: 1rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+      .content {
+        width: 100px;
+        height: 100px;
+        border: 2px solid orange;
+        border-radius: 16px;
+        overflow: hidden; /*Giấu những phần bị tràn ra ngoài cái div content*/
+        transition:
+          width 0.3s ease,
+          /*làm cho việc thay đổi chiều rộng và chiều dài của div content nó mượt*/
+          height 0.3s ease;
+      }
+      #user-menu:popover-open {
+        display: grid;
+        position: fixed;
+        position-anchor: --avatar;
+        position-area: bottom;
+        margin-top: 8px;
+        width: auto;
+        background-color: #25251b;
+      }
+      #user-menu button {
+        color: orange;
+        border-radius: 5px;
+
+        transition:
+          background 0.3s ease,
+          color 0.3s ease;
+      }
+      #user-menu button:hover {
+        background: black;
+        color: white;
+        opacity: 0.4;
+      }
+      #user-menu :is(a, button) {
+        background-color: #151510;
+        margin: 10px;
+      }
+      #user-menu {
+        border: 2px solid orange;
+        border-radius: 8px;
+      }
+      #avatar-btn {
+        background: none;
+        border: none;
+        padding: 0;
+        cursor: pointer;
+        border: 2px solid orange;
+        border-radius: 14px;
+        anchor-name: --avatar;
+      }
+      #user-menu button {
+        font-size: medium;
+      }
+      .content:hover {
+        width: 250px;
+        height: auto;
+      }
+
+      .content .content-img {
+        float: left; /* làm cho hình dính ở bên trái khi mở rộng và cho phép phần chữ chiếm phần bên dưới của hình  */
+        width: 100px;
+        height: 100px;
+        object-fit: cover; /*Giữ cho hình không bị kéo dãn*/
+        margin-right: 8px; /* thêm một khoảng bên phải của hình để nó không dính với phần chữ */
+        margin-bottom: 4px; /* thêm một khoảng bên dưới của hình để nó không dính với phần chữ */
+      }
+      #not-login-error {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        height: 12vh;
+        background: red;
+        margin: 8px;
+        opacity: 0;
+      }
+      .animateSlideTop {
+        animation: slideFromTop 0.5s ease-in-out;
+      }
+      @keyframes slideFromTop {
+        from {
+          transform: translateY(-100%);
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      .content .content-text {
+        height: 100%; /* Làm cho phần chữ chiếm hết phần dư trong div content */
+        overflow-wrap: break-word; /*Khi chữ quá dài sẽ tự động xuống hàng*/
+      }
+      .content .content-text a {
+        display: block;
+        width: 50%;
+        margin: 8px 0 8px 25%;
+        padding: 8px; /* Thêm khoảng cách bên trong nút */
+        background-color: #f9a825; /* Màu nền của nút */
+        color: #fff; /* Màu chữ của nút */
+        border-radius: 4px; /* Bo tròn các góc của nút */
+        text-align: center; /* Căn giữa chữ trong nút */
+        text-decoration: none; /* Bỏ gạch chân của chữ */
+      }
+    </style>
+  </head>
+  <body>
+    <div style="overflow: hidden; min-height: 500px">
+      <div id="not-login-error" tabindex="-1">XIN HÃY ĐĂNG NHẬP TRƯỚC</div>
+      <div class="nav">
+        <a>Trang phục</a>
+        <a>Ẩm thực</a>
+        <a>Địa danh</a>
+        <a href="./HTML/AmNhac/gioithieu.html">Âm nhạc</a>
+        <a href="./HTML/PTTQ/gioithieu.html">Lễ hội và phong tục</a>
+        <button id="avatar-btn" popovertarget="user-menu">
+          <img
+            id="avatar"
+            src="./Images/defaultAvatar.jpg"
+            style="display: block; width: 50px; border-radius: 12px"
+          />
+        </button>
+        <div id="user-menu" popover="auto">
+          <a href="./HTML/Login.html">Đăng nhập</a>
+          <a href="./HTML/Register.html">Đăng ký</a>
+        </div>
+      </div>
+      <div>
+        <img
+          alt=""
+          src="./Images/logo.jpg"
+          style="
+            padding: 0px;
+            margin: 0px;
+            width: 100vw;
+            height: 60vh;
+            object-fit: cover;
+          "
+        />
+      </div>
+      <div
+        style="
+          width: 100%;
+          margin: 20px;
+          font-size: 20px;
+          font-weight: bold;
+          color: #f9a825;
+        "
+      >
+        <marquee>CÙNG TÌM HIỂU VIỆT NAM VỚI CHÚNG MÌNH NHÉ</marquee>
+      </div>
+
+      <div style="display: flex; justify-content: space-around">
+        <div class="content">
+          <img src="" class="content-img" />
+          <div class="content-text">
+            <div>
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Corrupti
+              cum sit dolores deserunt porro reprehenderit vitae quam, dolore
+              sint consectetur!
+            </div>
+            <a href="./HTML/PTTQ/gioithieu.html" class="nav-btn">Khám phá</a>
+          </div>
+        </div>
+        <div class="content">
+          <img src="./Images/AmThuc/banh_chung.jpg" class="content-img" />
+          <div class="content-text">
+            <div>
+              Ẩm thực Việt Nam nổi bật nhờ sự cân bằng hương vị (chua, cay, mặn,
+              ngọt, đắng), nhiều rau xanh, ít lạm dụng dầu mỡ và mang đậm tính
+              cộng đồng qua bữa cơm gia đình
+            </div>
+            <a href="./HTML/AmThuc/gioithieu.html" class="nav-btn">Khám phá</a>
+          </div>
+        </div>
+        <div class="content">
+          <img src="" class="content-img" />
+          <div class="content-text">
+            <div>
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Corrupti
+              cum sit dolores deserunt porro reprehenderit vitae quam, dolore
+              sint consectetur!
+            </div>
+            <a href="./HTML/PTTQ/gioithieu.html" class="nav-btn">Khám phá</a>
+          </div>
+        </div>
+        <div class="content">
+          <img src="./Images/images_AMNHAC/dan-ty-ba.jpg" class="content-img" />
+          <div class="content-text">
+            <div>
+              Âm nhạc truyền thống Việt Nam là kho tàng nghệ thuật lâu đời gắn
+              với lao động, lễ hội, tín ngưỡng và đời sống tinh thần của cộng
+              đồng các dân tộc, với nhiều loại hình đã được UNESCO ghi danh là
+              Di sản văn hóa phi vật thể.
+            </div>
+            <a href="./HTML/AmNhac/gioithieu.html" class="nav-btn">Khám phá</a>
+          </div>
+        </div>
+
+        <div class="content">
+          <img src="./Images/PTTQ/PTTQ_trang_chu.jpg" class="content-img" />
+          <div class="content-text">
+            <div>
+              Phong tục tập quán Việt Nam là hệ thống các giá trị văn hóa, lối
+              sống và nghi lễ truyền thống được hình thành qua hàng nghìn năm
+              lịch sử, nổi bật với tinh thần gắn kết cộng đồng và lòng hiếu
+              thảo.
+            </div>
+            <a href="./HTML/PTTQ/gioithieu.html" class="nav-btn">Khám phá</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module">
+      import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-auth.js";
+      import { LogOut, auth } from "./JavaScript/firebase.js";
+      const avatar = document.getElementById("avatar");
+      const userMenu = document.getElementById("user-menu");
+      const notLoginError = document.getElementById("not-login-error");
+      const navBtns = document.querySelectorAll(".nav-btn");
+      const links = document.querySelectorAll(".nav > a");
+      function handleCheckNotLoginError(e) {
+        if (auth.currentUser == null) {
+          e.preventDefault();
+          animateSlideTop(notLoginError);
+          notLoginError.style.opacity = 1;
+          notLoginError.focus();
+        }
+      }
+      navBtns.forEach((navBtn) => {
+        navBtn.addEventListener("click", handleCheckNotLoginError);
+      });
+      links.forEach((link) => {
+        link.addEventListener("click", handleCheckNotLoginError);
+      });
+      function animateSlideTop(element) {
+        element.classList.remove("animateSlideTop");
+        void element.offsetHeight;
+        element.classList.add("animateSlideTop");
+      }
+      function loadUserMenu(isSignedIn) {
+        userMenu.replaceChildren();
+        if (isSignedIn) {
+          avatar.src = "./Images/defaultAvatar.jpg";
+          const info = document.createElement("a");
+          info.innerText = "Cài đặt tài khoản";
+          info.href = "./HTML/ThongTinNguoiDung.html";
+          userMenu.appendChild(info);
+          const signOut = document.createElement("button");
+          signOut.innerText = "Đăng xuất";
+          signOut.addEventListener("click", async (e) => {
+            e.preventDefault();
+            await LogOut();
+          });
+          userMenu.appendChild(signOut);
+        } else {
+          avatar.src = "./Images/addUser.png";
+          const register = document.createElement("a");
+          register.href = "./HTML/Register.html";
+          register.innerText = "Đăng ký";
+          userMenu.appendChild(register);
+          const login = document.createElement("a");
+          login.href = "./HTML/Login.html";
+          login.innerText = "Đăng nhập";
+          userMenu.appendChild(login);
+        }
+      }
+      onAuthStateChanged(auth, async (user) => {
+        loadUserMenu(user);
+      });
+      window.addEventListener("load", () => {});
+    </script>
+  </body>
+</html>

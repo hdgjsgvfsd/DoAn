@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title></title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+      <link rel="stylesheet" type="text/css" href="../Css/Auth.css" />
+      <style>
+        #delete-btn{
+            
+            background-color: red;
+        }
+        #delete-btn:enabled:hover{
+            background: black;
+            color: red;
+        }
+        .passWordDiv{
+            display: flex;
+           
+        }
+        #MatKhau{
+            width: 100%;
+        }
+        .form-btn{
+            width: 100px;
+            margin: 5px;
+        }
+      </style>
+    </head>
+    <body>
+        <div id="container">
+            <button onclick="goBack()" class="back-btn" style="cursor: pointer">
+        &larr;
+      </button>
+             <div class="form-container">
+        <div class="form-title">THÔNG TIN NGƯỜI DÙNG</div>
+       <dialog id="error-dialog" style="width: 30%; text-align: center;background-color: red;">
+        
+        <h1><p id="error-description">KHÔNG TÌM THẤY NGƯỜI DÙNG</p></h1>
+        <button id="error-btn"  class="form-btn">ok</button>
+       </dialog>
+
+        <dialog id="confirm-dialog" style="width: 30%; text-align: center">
+        
+        <h1><p>BẠN CÓ CHẮC KHÔNG</p></h1>
+        <p id="confirm-description"></p>
+        <button  class="form-btn" id="yes-btn">ok</button>
+        <button  class="form-btn" id="no-btn">hủy</button>
+       </dialog>
+       <dialog id="loading-dialog" style="background: transparent;">
+        <h1>LOADING...</h1>
+       </dialog>
+        <form id="form" novalidate>
+          <div class="section">
+            <label for="HoTen"> Họ tên </label>
+            <input type="text" class="text-input info" id="HoTen" />
+          </div>
+          <div class="section">
+            <div>Giới tính</div>
+            <div>
+              <label
+                ><input
+                class="info"
+                  name="GioiTinh"
+                  type="radio"
+                  id="radNam"
+                />Nam</label
+              >
+              <label><input name="GioiTinh"  class="info" type="radio" id="radNu" />Nữ</label>
+            </div>
+          </div>
+          <div class="section">
+            <label for="NgaySinh"> Ngày tháng năm sinh </label>
+            <input type="date" class="text-input info" id="NgaySinh" />
+          </div>
+          <div class="section">
+            <label for="Email"> Email </label>
+            <input type="email" class="text-input info" id="Email" />
+          </div>
+          <div class="section" >
+            <label for="MatKhau" > Mật khẩu </label>
+            <div class="passWordDiv">
+                 <input type="password" class="text-input info" id="MatKhau"/>
+                    <label style="display: flex; font-size: smaller;"><input type="checkbox" style="width: 15px" id="showPassState" checked/>Ẩn</label> 
+            </div>
+          </div>
+         
+          <div style="display: flex; justify-content: center; margin: 10px">
+            <button class="form-btn" type="button" id="write-btn">
+              Ghi
+            </button>
+            <button class="form-btn" type="button" id="update-btn" disabled>
+              Cập nhập
+            </button>
+            <button class="form-btn" type="button" id="delete-btn">
+              Xóa Người dùng
+            </button>
+          </div>
+        </form>
+      </div>
+        </div>
+        <script>
+            function goBack(){
+                window.location.href = "../index.html"
+            }
+        </script>
+        <script type="module">
+            import { 
+              onAuthStateChanged,
+              deleteUser,
+              EmailAuthProvider, 
+              reauthenticateWithCredential,
+              updateProfile,
+            } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-auth.js";
+            import {  getUser,auth,deleteFromDoc,updateToDoc } from "../JavaScript/firebase.js";
+      const HoTen = document.getElementById("HoTen");
+      const GTNam = document.getElementById("radNam");
+      const GTNu = document.getElementById("radNu");
+      const NgaySinh = document.getElementById("NgaySinh");
+      const Email = document.getElementById("Email");
+      const MatKhau = document.getElementById("MatKhau");
+      const showPassState = document.getElementById("showPassState");
+      const errorDialog = document.getElementById("error-dialog");
+      const confirmDialog = document.getElementById("confirm-dialog");
+      const deleteBtn = document.getElementById("delete-btn");
+      const updateBtn = document.getElementById("update-btn");
+      const yesBtn = document.getElementById("yes-btn");
+      const noBtn = document.getElementById("no-btn");
+      const errorBtn = document.getElementById("error-btn")
+      const loadingDialog = document.getElementById("loading-dialog")
+      const confirmDialogDesc = document.getElementById("confirm-description")
+      const errorDialogDesc = document.getElementById("error-description")
+      const writeBtn = document.getElementById("write-btn");
+      
+      
+      function switchWriteState(isWriting){
+        updateBtn.disabled = !isWriting;
+        const infoElements = document.querySelectorAll(".info")
+        infoElements.forEach((e)=>{
+          e.disabled = !isWriting;
+        })
+        deleteBtn.disabled = isWriting;
+        writeBtn.disabled = isWriting;
+      }
+      switchWriteState(false);
+      writeBtn.addEventListener("click",()=>{switchWriteState(true)})
+      showPassState.addEventListener("change",(e)=>{
+        if(e.target.checked){
+            MatKhau.type = "password";
+        }
+        else{
+            MatKhau.type = "text";
+        }
+      })
+      function showConfirmDialog(description){
+        confirmDialogDesc.innerText = description;
+        confirmDialog.showModal();
+      }
+      function showErrorDialog(description){
+        errorDialogDesc.innerText = description;
+        errorDialog.showModal();
+      }
+      errorBtn.addEventListener("click",(e)=>{
+        e.preventDefault();
+        errorDialog.close();
+      })
+      yesBtn.addEventListener("click",(e)=>{
+        e.preventDefault();
+        confirmDialog.close();
+      })
+      noBtn.addEventListener("click",(e)=>{
+        e.preventDefault();
+        confirmDialog.close();
+      })
+      deleteBtn.addEventListener("click",(e)=>{
+        e.preventDefault();
+        showConfirmDialog("Bạn không thể khôi phục thông tin sau khi xóa");
+        yesBtn.addEventListener("click",handleDelete)
+      })
+      
+         function checkForm() {
+        if (HoTen.value == "") {
+          showErrorDialog( "Yêu cầu nhập Họ Tên");
+          return false;
+        }
+        if (NgaySinh.value == "") {
+          showErrorDialog( "Yêu cầu nhập Ngay Sinh");
+          return false;
+        }
+        if (Email.value == "") {
+          showErrorDialog( "Yêu cầu nhập Email");
+          return false;
+        } else if (!Email.checkValidity()) {
+          showErrorDialog( "Yêu cầu nhập đúng định dạng Email");
+          return false;
+        }
+        if (MatKhau.value.length < 6) {
+         showErrorDialog( "Yêu cầu nhập Mật Khẩu");
+         return false;
+        }
+        return true;
+      }
+      updateBtn.addEventListener("click",async(e)=>{
+
+        if(!checkForm()) return;
+        
+        showConfirmDialog("Bạn có muốn cập nhật không")
+         
+        yesBtn.addEventListener("click",handleUpdate)
+      })
+      function clearData(){
+        HoTen.value ="";
+        
+        Email.value = "";
+        GTNam.checked = true;
+        NgaySinh.value = new Date().toLocaleDateString('en-CA');
+        MatKhau.value = "";
+      }
+      async function handleUpdate(){
+        switchWriteState(false);
+        yesBtn.removeEventListener("click",handleUpdate)
+        const newUser={
+            HoTen:HoTen.value,
+            Email:Email.value,
+            NgaySinh:NgaySinh.value,
+            GioiTinh:GTNam.checked ? "Nam" :"Nữ",
+            MatKhau:MatKhau.value
+        };
+        await updateToDoc("Users",auth.currentUser.uid,newUser)
+       clearData();
+         setTimeout(async()=>{
+            await loadData();
+            
+          
+           
+         },2000)
+         
+      }
+      async function handleDelete(){
+      
+        loadingDialog.showModal();
+        await deleteFromDoc("Users",auth.currentUser.uid);
+        try{
+          await deleteUser(auth.currentUser);
+        }
+        catch(e){
+          if(e.code == "auth/requires-recent-login"){
+            const credential = EmailAuthProvider.credential(Email.value,MatKhau.value);
+            await reauthenticateWithCredential(auth.currentUser,credential);
+            await deleteUser(auth.currentUser);
+          }
+          else{
+            console.error(e.message);
+          }
+        }
+        
+        loadingDialog.close();
+        goBack();
+      }
+      async function loadData(){
+        if(auth.currentUser == null){
+           showErrorDialog("KHÔNG TÌM THẤY NGƯỜI DÙNG")
+            errorBtn.addEventListener("click",goBack);
+            return;
+        }
+        loadingDialog.showModal();
+        const user = await getUser(auth.currentUser.uid);
+        loadingDialog.close();
+        if(user == null) {
+            errorDialog.showModal("KHÔNG TÌM THẤY NGƯỜI DÙNG");
+            errorBtn.addEventListener("click",goBack());
+            return;
+        }
+        const isChecked = user.GioiTinh == "Nam" ? true : false;
+        HoTen.value = user.HoTen;
+        Email.value = user.Email;
+        NgaySinh.value = user.NgaySinh;
+        MatKhau.value = user.MatKhau;
+        GTNam.checked = isChecked;
+        GTNu.checked = !isChecked;
+      }
+      onAuthStateChanged(auth,(auth)=>{
+        loadData();
+      })
+        </script>
+    </body>
+</html>

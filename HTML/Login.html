@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title></title>
+  </head>
+  <link rel="stylesheet" type="text/css" href="../Css/Auth.css" />
+  <body>
+    <div id="container">
+      <button onclick="goBack()" class="back-btn" style="cursor: pointer">
+        &larr;
+      </button>
+      <div class="form-container">
+        <div class="form-title">ĐĂNG NHẬP</div>
+        <div
+          style="
+            background: red;
+            margin: 10px;
+            padding: 10px;
+            opacity: 0;
+            color: white;
+          "
+          id="login-error"
+        ></div>
+        <form id="form" novalidate>
+          <div class="section">
+            <label for="Email"> Email </label>
+
+            <input type="email" class="text-input" id="Email" />
+          </div>
+          <div class="section">
+            <label for="MatKhau"> Mật khẩu </label>
+
+            <input type="password" class="text-input" id="MatKhau" />
+          </div>
+          <div style="display: flex; justify-content: center; margin: 10px">
+            <button class="form-btn" type="submit" id="submit-btn">
+              Đăng nhập
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <script>
+      function goBack() {
+        window.location.href = "../index.html";
+      }
+    </script>
+    <script type="module">
+      import { LogInEmailPass } from "../JavaScript/firebase.js";
+      const form = document.getElementById("form");
+      const Email = document.getElementById("Email");
+      const MatKhau = document.getElementById("MatKhau");
+      const ErrorMsg = document.getElementById("login-error");
+      function validate() {
+        if (Email.value == "") {
+          ErrorMsg.innerText = "Nhập Email";
+          ErrorMsg.style.opacity = "0.8";
+          return false;
+        }
+        if (!Email.checkValidity()) {
+          ErrorMsg.innerText = "Không phải định dạng Email";
+          ErrorMsg.style.opacity = "0.8";
+          return false;
+        }
+        if (MatKhau.value == "") {
+          ErrorMsg.innerText = "Nhập Mật Khẩu";
+          ErrorMsg.style.opacity = "0.8";
+          return false;
+        }
+        return true;
+      }
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        ErrorMsg.innerText = "";
+        ErrorMsg.style.opacity = "0";
+        if (!validate()) return;
+        const loginRes = await LogInEmailPass(Email.value, MatKhau.value);
+        if (loginRes == "auth/invalid-login-credentials") {
+          ErrorMsg.innerText = "Không tìm thấy tài khoảng";
+          ErrorMsg.style.opacity = "0.8";
+          return;
+        } else if (typeof loginRes == String) {
+          ErrorMsg.innerText = "Lỗi đăng nhập";
+          ErrorMsg.style.opacity = "0.8";
+          return;
+        }
+        goBack();
+      });
+    </script>
+  </body>
+</html>
